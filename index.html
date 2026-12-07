@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>KazeMarket Analytics</title><style>body{background:#101622;color:#e5edf8;font:15px system-ui;margin:0}header,main{padding:22px;max-width:1450px;margin:auto}header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}h1{margin:0;color:#78e1be}h2{font-size:19px}button,input,select{background:#263449;color:white;border:1px solid #45566e;padding:9px;border-radius:6px}button{cursor:pointer}button.primary{background:#087e68}section{background:#182232;border:1px solid #304057;border-radius:10px;padding:18px;margin:12px 0;overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{padding:9px;text-align:right;border-bottom:1px solid #304057}td:first-child,th:first-child{text-align:left}th{cursor:pointer;color:#a8bed6}tr:hover{background:#263449}small,.muted{color:#a8bed6}.good{color:#78e1be}.bad{color:#ff9b9b}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px}canvas{width:100%;height:220px}a{color:#78e1be}nav{display:flex;gap:8px;flex-wrap:wrap}#status{white-space:pre-wrap}th{position:sticky;top:0;background:#202e40;user-select:none}th:focus{outline:2px solid #78e1be}th[aria-sort=ascending]::after{content:' ▲'}th[aria-sort=descending]::after{content:' ▼'}dialog{background:#182232;color:#e5edf8;border:1px solid #45566e;border-radius:12px;width:min(1100px,90vw);max-height:90vh}dialog::backdrop{background:#000b}dialog canvas{height:420px;touch-action:none}canvas{cursor:zoom-in}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.kpis{display:flex;gap:12px;flex-wrap:wrap}.kpis span{padding:12px;background:#263449;border-radius:8px}button:hover{filter:brightness(1.2)} 
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>KazeMarket Trader</title><style>body{background:#101622;color:#e5edf8;font:15px system-ui;margin:0}header,main{padding:22px;max-width:1450px;margin:auto}header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}h1{margin:0;color:#78e1be}h2{font-size:19px}button,input,select{background:#263449;color:white;border:1px solid #45566e;padding:9px;border-radius:6px}button{cursor:pointer}button.primary{background:#087e68}section{background:#182232;border:1px solid #304057;border-radius:10px;padding:18px;margin:12px 0;overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{padding:9px;text-align:right;border-bottom:1px solid #304057}td:first-child,th:first-child{text-align:left}th{cursor:pointer;color:#a8bed6}tr:hover{background:#263449}small,.muted{color:#a8bed6}.good{color:#78e1be}.bad{color:#ff9b9b}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px}canvas{width:100%;height:220px}a{color:#78e1be}nav{display:flex;gap:8px;flex-wrap:wrap}#status{white-space:pre-wrap}th{position:sticky;top:0;background:#202e40;user-select:none}th:focus{outline:2px solid #78e1be}th[aria-sort=ascending]::after{content:' ▲'}th[aria-sort=descending]::after{content:' ▼'}dialog{background:#182232;color:#e5edf8;border:1px solid #45566e;border-radius:12px;width:min(1100px,90vw);max-height:90vh}dialog::backdrop{background:#000b}dialog canvas{height:420px;touch-action:none}canvas{cursor:zoom-in}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.kpis{display:flex;gap:12px;flex-wrap:wrap}.kpis span{padding:12px;background:#263449;border-radius:8px}button:hover{filter:brightness(1.2)}
 :root{color-scheme:dark;--bg:#0b1019;--panel:#141e2c;--control:#202e40;--line:#34465b;--fg:#e5edf8;--muted:#a8bed6;--accent:#78e1be;--primary:#087e68;--bad:#ff9b9b;--secondary:#ffbf70;--head:#1c2a3c}
 :root[data-theme=light]{color-scheme:light;--bg:#eef2f7;--panel:#fff;--control:#edf2f8;--line:#c7d2df;--fg:#17283b;--muted:#52677d;--accent:#087e68;--primary:#087e68;--bad:#b42336;--secondary:#a65b00;--head:#e2eaf3}
 :root[data-theme=royal]{--bg:#0a1427;--panel:#14243d;--control:#203654;--line:#405a80;--fg:#e9f2ff;--muted:#a9c5e8;--accent:#a9dcff;--primary:#245b94;--bad:#ff9eae;--secondary:#f4d18a;--head:#203451}
@@ -22,9 +22,475 @@ body{font-family:Segoe UI,system-ui,sans-serif;line-height:1.5}header{position:s
 /* UI consistency: item navigation is distinct from actions and sort controls. */
 button.item-link,button.sort-link{background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;padding:4px 6px!important;min-height:0!important;color:var(--text, var(--fg))!important;font:inherit;text-align:left;white-space:normal;overflow-wrap:anywhere;max-width:100%;border-radius:5px;cursor:pointer}
 button.item-link:hover,button.sort-link:hover{background:var(--panel)!important;text-decoration:underline;border-color:var(--muted)!important}button.item-link:focus-visible,button.sort-link:focus-visible{outline:2px solid #65d9c7;outline-offset:2px}button.sort-link{font-weight:600;white-space:normal} .ux-tag{display:inline-block;margin:3px 6px;padding:2px 6px;border:1px solid var(--muted);border-radius:5px;font-size:11px;vertical-align:middle}.wish-overview{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;padding:8px 0 12px}.wish-overview strong{font-size:1.2rem}.wish-overview span{color:var(--muted)}.wish-top{gap:12px}.wish-details summary{padding:8px 0;cursor:pointer}#pulseGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}#pulseGrid>div{min-width:0;padding:14px}#pulseGrid table{table-layout:fixed;width:100%}#pulseGrid td:first-child{width:62%;text-align:left}#pulseGrid td:last-child{width:38%;text-align:right;white-space:normal;font-variant-numeric:tabular-nums}#pulseGrid td:last-child strong,#pulseGrid td:last-child small{display:block;line-height:1.5}#pulseGrid td:last-child small{color:var(--muted);font-size:11px}#pulseGrid td{padding:8px 6px}#pulseGrid h3{min-height:2.5em;margin-bottom:8px}#craftIntelPage summary{cursor:pointer;padding:4px 6px} .workspace .results{overflow-x:auto}
-</style><header><h1>KazeMarket Trader <small>Portable v0.18.1</small></h1><select id="market"></select><button class="primary" id="refresh">↻ Actualiser</button><label><input id="auto" type="checkbox" checked> Auto / heure</label><div class="preferences"><label>Thème <select id="theme"><option value="dark">Obsidian</option><option value="light">Clair</option><option value="royal">Hiver Royal</option><option value="ember">Automne</option><option value="midnight">Midnight</option></select></label><label><input type="checkbox" id="compact"> Compact</label></div><span id="status">Initialisation…</span></header><main><nav><button onclick="show('screen')">Marché</button><button onclick="show('detail')">Analyse item</button><button onclick="show('portfolio')">Portefeuille</button><button onclick="show('craft')">Crafts</button><button onclick="show('wishlist');renderWish()">Wishlist</button><button onclick="show('guide')">Guide</button><label>Mode <select id="learningMode"><option value="simple">Simple</option><option value="expert">Expert</option></select></label><button onclick="show('pulse')">Market Pulse</button><button onclick="show('settings')">Paramètres</button><button onclick="show('sector')">Secteurs</button><button onclick="show('alerts')">Alertes</button><button onclick="show('paper')">Paper trading</button></nav><section id="credits">Sources : <a href="https://auctionhouse.tk.gg/data/" target="_blank">AuctionHouse.tk.gg</a> · <a href="https://ahledger.com" target="_blank">Prices from AHledger</a>. Ventes inférées, dont « sure » (corroborées, pas confirmées par Blizzard). Prix affichés, pas garanties de vente. Commission simulée 5%.</section><div id="dashboard" hidden><div class="page-head"><div><h2>Tableau de bord</h2><p>Vue d’ensemble du marché et de tes investissements.</p></div><button onclick="refresh()">Actualiser les cotations</button></div><div id="dashKpis" class="ux-kpis dash-kpi"></div><div class="dash-grid"><section><h3>Opportunités · médiane AHledger 7j</h3><div id="dashOpp"></div><button onclick="show('screen')">Explorer le marché →</button></section><section><h3>Principales expositions</h3><div id="dashExposure"></div><button onclick="show('portfolio')">Portefeuille complet →</button></section><section><h3>Wishlist</h3><div id="dashWish"></div><button onclick="show('wishlist');renderWish()">Ouvrir la wishlist →</button></section><section><h3>Outils d’analyse</h3><p class="muted">Prévisions expérimentales, simulations et données locales. Aucun ordre réel.</p><div class="toolbar"><button onclick="craftIntelligence()">Craft Intelligence</button></div></section></div></div><div id="craftIntelPage" hidden></div><div id="screen"><section><h2>Market Screener</h2><div class="toolbar"><input id="search" placeholder="Nom ou ID"><select id="scope"><option value="all">Marché complet</option><option value="tracked">Mes objets suivis</option><option value="default">Watchlist stratégique</option><option value="wish">Wishlist</option></select><button onclick="trackVisible()">Suivre les résultats filtrés</button><button onclick="seedTracks()">Ajouter la watchlist stratégique</button><button onclick="clearTracks()">Vider mon suivi</button><button onclick="download()">Exporter CSV</button></div><p class="muted">Clique sur un item pour ses graphiques. Signal = décote vs médiane temporelle AHledger 7j, si disponible et fraîche. Aucun mélange des volumes.</p><details class="filters" open><summary>Filtres du marché</summary><div class="toolbar"><select id="signalFilter"><option value="">Tous les signaux</option><option>Achat à étudier</option><option>Revente à étudier</option><option>Attendre</option></select><label><input id="liquid" type="checkbox"> Ventes estimées positives</label></div><div class="toolbar"><select id="classFilter" aria-label="Catégorie"></select><select id="subFilter" aria-label="Sous-catégorie"></select><select id="qualityFilter" aria-label="Rareté"></select><label>Niv. objet min <input id="levelMin" type="number" min="0" style="width:75px"></label><label>Niv. max <input id="levelMax" type="number" min="0" style="width:75px"></label><button onclick="resetMeta()">Réinitialiser catégories</button></div><p id="metaCoverage" class="muted"></p></details><details class="filters"><summary>Colonnes visibles</summary><div id="columnOptions"></div><button id="resetColumns">Tout afficher</button></details><div id="kpis" class="kpis"></div><div id="table"></div><div class="toolbar"><button onclick="pageMove(-1)">← Précédent</button><span id="pageInfo"></span><button onclick="pageMove(1)">Suivant →</button><select id="pageSize"><option>100</option><option>250</option><option>500</option></select></div></section></div><div id="detail" hidden><section><h2 id="itemtitle">Choisir un item dans le marché</h2><div id="info"></div><button onclick="toggleTrack(selected)">★ Suivre / retirer du marché</button><button onclick="addWish(selected)">☆ Ajouter à la wishlist</button><h3>Projections 2–24h</h3><div id="forecast"></div><div class="grid"><div><h3>Prix horaire (g)</h3><canvas id="price"></canvas><label>Moyenne mobile (relevés) <select id="maPeriod" onchange="chartExtras()"><option>5</option><option>20</option><option>50</option></select></label><button onclick="chartExtras()">Calculer</button><div id="maResult"></div></div><div><h3>Stock</h3><canvas id="stock"></canvas></div><div><h3>Ventes estimées / corroborées</h3><canvas id="sales"></canvas></div><div><h3>Cycle horaire (heure locale)</h3><canvas id="hour"></canvas></div><div><h3>Cycle hebdomadaire</h3><canvas id="day"></canvas></div></div><details><summary>Indicateurs et notes</summary><button onclick="indicators()">Calculer RSI / Bollinger</button><p id="indicatorOut"></p><textarea id="itemNote" placeholder="Note personnelle"></textarea><button onclick="noteSave()">Sauvegarder</button><button onclick="$('itemNote').value=prefs.notes?.[$('market').value+'/'+selected]||''">Charger</button></details><details><summary>Backtest expérimental</summary><p>Achat si retour à la médiane des 48h précédentes implique ≥10% net. Vente après horizon, au premier relevé disponible. Commission 5%, sans slippage. Aucun chevauchement.</p><select id="btHours"><option>2</option><option>4</option><option>8</option><option>16</option><option selected>24</option></select><button onclick="backtest()">Tester</button><p id="btOut"></p></details><div id="timing"></div><h3>Créneaux par jour (médianes, ≥3 observations)</h3><div id="weekday"></div><h3>Carnet d'ordres</h3><div id="wallDetail"></div><div id="book"></div></section></div><div id="portfolio" hidden><section><h2>Positions locales</h2><input id="pn" placeholder="Item ID"><input id="pq" type="number" placeholder="Quantité"><input id="pp" type="number" step="any" placeholder="Prix unitaire g"><button onclick="addPosition()">Enregistrer achat</button><button onclick="sellPosition()">Enregistrer vente</button><p>Transactions réelles saisies manuellement, distinctes du paper trading. Ventes au coût moyen pondéré.</p><div id="positions"></div></section></div><div id="craft" hidden><section><h2>Rentabilité des crafts</h2><button onclick="loadCraft()">Charger les recettes du broker</button><p class="muted">Recettes Blizzard via TK. Prix minimum affiché, vendeur PNJ si disponible. Hors profondeur, cooldowns et invendus.</p><div class="toolbar"><input id="craftSearch" placeholder="Recette, métier, composant ou ID"><label><input type="checkbox" id="craftProfit"> Rentables uniquement</label><select id="craftLimit"><option>200</option><option>500</option><option>2000</option></select></div><div id="craftrows"></div></section></div><div id="wishlist" hidden><section><h2>Wishlist personnelle</h2><input id="wishQuery" placeholder="Nom exact ou ID"><button onclick="addWishQuery()">Ajouter</button><button onclick="renderWish()">Actualiser les analyses</button><p class="muted">Médianes par jour, minimum 3 dates distinctes. Projections indicatives, pas des garanties.</p><div id="wishRows"></div></section></div><div id="guide" hidden><section><h2>KazeMarket Trading Academy</h2><p>Apprends à lire le marché sans risquer tes golds. Tous les exemples du guide sont fictifs.</p><div id="academyProgress"></div><div class="toolbar" id="academyNav"></div><article id="academyLesson"></article></section></div><div id="pulse" hidden><section><h2>Market Pulse</h2><p class="muted">Classements du dernier relevé TK.GG et médiane AHledger si disponible. Ventes inférées, pas garanties.</p><label>Ventes estimées minimum <input id="pulseMin" type="number" min="0" value="100" onchange="renderPulse()"></label><div class="grid" id="pulseGrid"></div></section></div><div id="settings" hidden><section><h2>Fonctionnalités</h2><div class="toolbar"><button onclick="profile(false)">Minimaliste</button><button onclick="profile(true)">Complet</button></div><div id="featureOptions"></div><label>Objectif net (%) <input id="targetROI" type="number" min="0" max="100" step="1" onchange="changeTarget()"></label><p class="muted">Les modules désactivés sont masqués. Les projections et cycles désactivés ne sont pas calculés dans la wishlist. Les données personnelles sont conservées.</p></section></div><div id="sector" hidden><section><h2>Secteurs</h2><button onclick="sectorRender()">Actualiser</button><div id="sectorOut"></div></section></div><div id="alerts" hidden><section><h2>Alertes</h2><input id="alertItem" placeholder="Nom exact ou ID"><input id="alertMax" type="number" step="any" placeholder="Prix max g"><input id="alertQty" type="number" value="1" min="1"><button onclick="addAlert()">Ajouter</button><button onclick="alertsRender()">Vérifier</button><p>Alertes visuelles sur le dernier relevé. La profondeur 5% ne garantit pas la quantité au prix cible.</p><div id="alertsOut"></div></section></div><div id="paper" hidden><section><h2>Paper trading</h2><p>Portefeuille fictif 1000g. Exécution simulée au prix affiché, sans garantie de liquidité ni slippage.</p><input id="paperItem" placeholder="Nom exact ou ID"><input id="paperQty" type="number" min="1" value="1"><button onclick="paperTrade('achat')">Acheter fictivement</button><button onclick="paperTrade('vente')">Vendre fictivement</button><button onclick="paperRender()">Afficher</button><div id="paperOut"></div></section></div></main><dialog id="chartModal"><div class="toolbar"><h2 id="chartTitle"></h2><button onclick="$('chartModal').close()">Fermer ✕</button></div><div class="toolbar" id="chartRanges"></div><div id="chartModeModal"></div><canvas id="zoomChart"></canvas><div class="toolbar"><button onclick="shiftChart(-1)">← Précédent</button><button onclick="shiftChart(1)">Suivant →</button><button onclick="zoomChartBy(.5)">Zoom +</button><button onclick="zoomChartBy(2)">Zoom −</button><button onclick="exportChart()">CSV</button><span id="chartWindow"></span></div><input id="chartSlider" type="range" min="0" max="100" value="100" style="width:95%"><p class="muted">Molette : zoom · curseur : déplacement · survol : valeurs.</p><div id="chartHover"></div></dialog><script>
-const $=id=>document.getElementById(id), watchNames=['Arcane Crystal','Death Lotus','Black Lotus','Essence of Water','Dreamfoil','Elemental Fire','Small Flame Sac','Mountain Silversage','Plaguebloom','Fel Crystal','Thorium Ore','Gromsblood','Large Brilliant Shard','Greater Eternal Essence','Arcanite Bar','Raw Winter Squid','Grilled Squid','Raw Nightfin Snapper','Nightfin Soup','Stonescale Eel','Stonescale Oil'];let houses=[],rows=[],positions=[],last={},busy=false,sort='name',asc=true,selected=null;const gold=v=>v==null?'—':(v/10000).toFixed(4),num=v=>v==null?'—':v.toLocaleString('fr-FR'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), get=async p=>{let r=await fetch('/api/'+p);if(!r.ok)throw Error(r.status+' '+await r.text());return r.json()}, map=(f,o)=>Object.fromEntries(f.map((k,i)=>[k,o[i]]));function show(id){for(let x of ['screen','detail','portfolio','craft','wishlist','guide','pulse','settings','sector','alerts','paper'])$(x).hidden=x!==id;if(id==='portfolio')renderPositions()};function market(){return houses.find(h=>h.key===$('market').value)}function ahl(){let h=market();return h&&h.grp===1?`forever.pvp.${h.faction}.${h.region}`:null} async function init(){try{houses=(await get('tk/markets')).houses;for(let h of houses){let o=document.createElement('option');o.value=h.key;o.textContent=`${h.region.toUpperCase()} / Groupe ${h.grp} / ${h.faction} (${h.key})`;$('market').append(o)}let def=houses.find(h=>h.region==='eu'&&h.grp===1&&h.faction==='horde');if(def)$('market').value=def.key;let stored=await fetch('/portfolio').then(r=>{if(!r.ok)throw Error("Portefeuille inaccessible");return r.json()});positions=Array.isArray(stored)?stored:stored.positions;portfolioTrades=Array.isArray(stored)?[]:stored.trades;if(!Array.isArray(positions)||!Array.isArray(portfolioTrades))throw Error("Portefeuille invalide");portfolioReady=true;await refresh()}catch(e){$('status').textContent='Erreur initialisation : '+e.message}}async function refresh(){if(busy)return;if(!houses.length){await init();return}let key=$('market').value;if(Date.now()-(last[key]||0)<60000){$('status').textContent='Cache local de session : prochain relevé au plus tôt dans une minute.';return}busy=true;$('refresh').disabled=true;$('status').textContent='Chargement…';try{let d=await get('tk/m/'+key);rows=d.items.map(i=>({...i,...map(d.f,i.o),name:i.name??i.n??String(i.id)}));last[key]=Date.now();$('status').textContent='TK : '+new Date(brokerMillis(d.t)).toLocaleString('fr-FR');let m=ahl();if(m){try{let r=await fetch('/api/ahl/pricetable/'+m);if(!r.ok)throw Error(r.status);let lines=(await r.text()).trim().split('\n'),header=lines.shift().split('|');if(header[0]!=='AHL1')throw Error('format non reconnu');let age=Date.now()-Number(header[2])*1000, data=new Map(lines.map(l=>{let a=l.split(':');return [Number(a[0]),a]}));for(let x of rows){let a=data.get(Number(x.id));if(a&&age>=0&&age<86400000){x.m7=a[4]?Number(a[4]):null;x.ahlmin=a[2]?Number(a[2]):null}}$('status').textContent+=' | AHledger : '+new Date(Number(header[2])*1000).toLocaleString('fr-FR')}catch(e){$('status').textContent+=' | AHledger indisponible : '+e.message}}render();renderPositions();if(!$('wishlist').hidden)renderWish();if(selected&&!$('detail').hidden)await detail(selected);if(recipesCache&&enabled('craft')&&!$('craft').hidden)loadCraft();if(!$('pulse').hidden)renderPulse()}catch(e){$('status').textContent='Erreur : '+e.message}finally{busy=false;$('refresh').disabled=false}}function signal(x){if(!x.ask||!x.m7)return 'Données insuffisantes';let roi=.95*x.m7/x.ask-1;if(roi>=.1&&x.vol24>0&&x.flowHours>=18)return 'Achat à étudier';if(x.ask>x.m7*1.15)return 'Revente à étudier';return 'Attendre'}function render(){updateMeta();let q=$('search').value.toLowerCase(),a=rows.filter(x=>scopeMatch(x)&&metaMatch(x)&&(x.name.toLowerCase().includes(q)||String(x.id).includes(q)));a=a.filter(x=>(!$('signalFilter').value||signal(x)===$('signalFilter').value)&&(!$('liquid').checked||x.vol24>0));filteredRows=a;$('kpis').innerHTML=`<span>${a.length} items</span><span>${a.filter(x=>signal(x)==='Achat à étudier').length} achats à étudier</span><span>${a.filter(x=>signal(x)==='Revente à étudier').length} reventes à étudier</span>`;a.sort((x,y)=>{let a=sortValue(x,sort),b=sortValue(y,sort);if(a==null)return b==null?0:1;if(b==null)return -1;return (typeof a==='string'?a.localeCompare(b):a-b)*(asc?1:-1)});let size=Number($('pageSize').value),pages=Math.max(1,Math.ceil(a.length/size));page=Math.min(page,pages-1);$('pageInfo').textContent=`Page ${page+1} / ${pages} · ${a.length} résultats`;let cols=[['name','Item'],['cls','Catégorie'],['sub','Sous-catégorie'],['q','Rareté'],['lvl','Niv.'],['ask','Prix g'],['m7','Médiane 7j g'],['listed','Stock'],['vol24','Ventes estim.'],['sure24','Corroborées'],['open24','Δ 24h'],['depth5','Profondeur 5%'],['roi','ROI médiane'],['signal','Signal']];$('table').innerHTML='<table><thead><tr>'+cols.map(([k,n])=>`<th tabindex="0" aria-sort="${sort===k?(asc?'ascending':'descending'):'none'}" onclick="sortBy('${k}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();sortBy('${k}')}">${n}</th>`).join('')+'</tr></thead><tbody>'+a.slice(page*size,(page+1)*size).map(x=>`<tr onclick="detail(${Number(x.id)})"><td><button title="Suivre / retirer" aria-pressed="${isTracked(x.id)}" onclick="event.stopPropagation();toggleTrack(${Number(x.id)})">${isTracked(x.id)?'★':'☆'}</button> ${esc(x.name)}</td><td>${esc(metaLabel(x.cls))}</td><td>${esc(metaLabel(x.sub))}</td><td>${esc(metaLabel(x.q))}</td><td>${num(x.lvl)}</td><td>${gold(x.ask)}</td><td>${gold(x.m7)}</td><td>${num(x.listed)}</td><td>${num(x.vol24)}</td><td>${num(x.sure24)}</td><td>${x.open24&&x.ask!=null?((x.ask/x.open24-1)*100).toFixed(1)+'%':'—'}</td><td>${num(x.depth5)}</td><td>${sortValue(x,'roi')==null?'—':sortValue(x,'roi').toFixed(1)+'%'}</td><td>${signal(x)}</td></tr>`).join('')+'</tbody></table>'+(a.length?'':'Aucun item correspondant. Modifier les filtres.')}function sortBy(k){asc=sort===k?!asc:true;sort=k;render()}$('search').oninput=()=>{page=0;render()};$('scope').onchange=()=>{page=0;render()};$('pageSize').onchange=()=>{page=0;render()};$('refresh').onclick=refresh;$('market').onchange=()=>{rows=[];selected=null;last[$('market').value]=0;craftResults=[];renderCraft();render();refresh()};setInterval(()=>{if($('auto').checked)refresh()},3600000);
-function graph(id,series,labels){if(id!=='zoomChart'){chartData[id]={series,labels};$(id).onclick=()=>openChart(id)}let c=$(id),w=c.clientWidth||350,h=id==='zoomChart'?420:220;c.width=w*devicePixelRatio;c.height=h*devicePixelRatio;let g=c.getContext('2d');g.scale(devicePixelRatio,devicePixelRatio);let all=series.flat().filter(Number.isFinite);if(!all.length){g.fillStyle=themeColor('--muted');g.fillText('Données indisponibles',20,30);return}let lo=Math.min(...all),hi=Math.max(...all);if(lo===hi)hi=lo+1;let X=i=>54+i*(w-65)/Math.max(1,labels.length-1),Y=v=>h-35-(v-lo)/(hi-lo)*(h-55);g.font='11px system-ui';for(let i=0;i<5;i++){let v=lo+(hi-lo)*i/4,y=Y(v);g.strokeStyle=themeColor('--line');g.beginPath();g.moveTo(50,y);g.lineTo(w,y);g.stroke();g.fillStyle=themeColor('--muted');g.fillText(v.toFixed(2),0,y)}series.forEach((s,j)=>{g.strokeStyle=[themeColor('--accent'),themeColor('--secondary')][j%2];g.lineWidth=2;g.beginPath();let started=false;s.forEach((v,i)=>{if(!Number.isFinite(v)){started=false;return}if(!started)g.moveTo(X(i),Y(v));else g.lineTo(X(i),Y(v));started=true});g.stroke()});for(let i=0;i<labels.length;i+=Math.max(1,Math.ceil(labels.length/5))){g.fillStyle=themeColor('--muted');g.fillText(labels[i],X(i)-12,h-12)}}function median(a){a=a.filter(Number.isFinite).sort((a,b)=>a-b);return a.length?(a[(a.length-1)>>1]+a[a.length>>1])/2:null}let historyCache=new Map();async function detail(id){selected=id;show('detail');$('itemtitle').textContent='Chargement…';try{let key=$('market').value+'/'+id,cache=historyCache.get(key),d;if(cache&&Date.now()-cache.time<3600000)d=cache.data;else{d=await get('tk/m/'+$('market').value+'/item/'+id+'?hours=720');historyCache.set(key,{time:Date.now(),data:d})}let s=d.series,t=s.t.map(v=>new Date(v)),p=s.ask.map(v=>v==null?null:v/10000),labels=t.map(d=>d.toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}));$('itemtitle').textContent=d.item.name;$('info').innerHTML=`${t.length} relevés · <a href="https://auctionhouse.tk.gg/m/${esc($('market').value)}/${id}">Source TK</a> · <a href="https://ahledger.com">Prices from AHledger</a>`;priceTimes=t.map(Number);renderForecast(t,p,s.listed||[],s.sold||[]);graph('price',[p],labels);graph('stock',[s.listed],labels);graph('sales',[s.sold||[],s.sure||[]],labels);let hours=Array.from({length:24},()=>[]),days=Array.from({length:7},()=>[]);t.forEach((d,i)=>{if(p[i]!=null){hours[d.getHours()].push(p[i]);days[(d.getDay()+6)%7].push(p[i])}});let hm=hours.map(median),dm=days.map(median);graph('hour',[hm],hours.map((_,i)=>i+'h'));graph('day',[dm],['Lun','Mar','Mer','Jeu','Ven','Sam','Dim']);let rank=(a,groups)=>a.map((v,i)=>({v,i,n:groups[i].length})).filter(x=>x.v!=null&&x.n>=5).sort((a,b)=>a.v-b.v);let r=rank(hm,hours),rd=rank(dm,days),names=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];$('timing').textContent=r.length&&rd.length?`Médianes observées (≥5 points/groupe) : achat ${r[0].i}h / ${names[rd[0].i]}, vente ${r.at(-1).i}h / ${names[rd.at(-1).i]}. Effets séparés, non backtestés. Heure du PC.`:'Échantillon insuffisant pour classer les créneaux.';let cells=Array.from({length:7},()=>Array.from({length:24},()=>[]));t.forEach((d,i)=>{if(p[i]!=null)cells[(d.getDay()+6)%7][d.getHours()].push(p[i])});$('weekday').innerHTML='<table><tr><th>Jour</th><th>Achat</th><th>Vente</th><th>ROI théorique</th></tr>'+cells.map((a,j)=>{let r=a.map((v,i)=>({i,n:v.length,v:median(v)})).filter(x=>x.n>=3&&x.v>0).sort((a,b)=>a.v-b.v);let l=r[0],h=r.at(-1);return `<tr><td>${names[j]}</td><td>${l?l.i+'h ('+l.n+')':'—'}</td><td>${h?h.i+'h ('+h.n+')':'—'}</td><td>${l&&h?((h.v*.95/l.v-1)*100).toFixed(1)+'%':'—'}</td></tr>`}).join('')+'</table>';$('wallDetail').innerHTML=''+wallHTML(d.book,rows.find(x=>Number(x.id)===Number(id))?.ask,projections(t,p,s.listed||[],s.sold||[]).at(-1)?.price,rows.find(x=>Number(x.id)===Number(id)));$('book').innerHTML='<table><tr><th>Prix g</th><th>Unités</th><th>Annonces</th></tr>'+(Array.isArray(d.book)?d.book:[]).map(b=>`<tr><td>${gold(b[0])}</td><td>${num(b[1])}</td><td>${num(b[2])}</td></tr>`).join('')+'</table>'}catch(e){$('itemtitle').textContent='Erreur historique : '+e.message}}
+
+/* Obsidian Atlas desktop workspace */
+.app-header { gap:8px 14px; padding:10px 18px; min-height:58px; box-shadow:none; }
+.app-header h1 { display:flex; align-items:center; gap:9px; margin:0; min-width:0; font-size:17px; }
+.app-mark { display:grid; place-items:center; width:30px; height:30px; border-radius:7px; color:var(--accent); background:var(--control); }
+.app-header h1 small { font-weight:400; color:var(--muted); letter-spacing:0; }
+.app-header select,.app-header button { padding:6px 9px; }
+.app-controls { display:flex; flex:1 1 415px; flex-wrap:wrap; align-items:center; gap:8px 12px; }
+.app-header #status { flex:1 1 100%; min-width:0; overflow-wrap:anywhere; }
+.app-header #status[data-state="error"] { color:var(--bad); }
+.app-header #status[data-state="ready"]::before { content:""; display:inline-block; width:6px; height:6px; margin-right:6px; border-radius:50%; background:var(--accent); vertical-align:middle; }
+.page-head { margin:0 0 14px; }
+.page-head h2 { font-size:clamp(22px,2.1vw,30px); }
+.polish-panel { margin:0; min-width:0; padding:14px; border:1px solid var(--line); border-radius:9px; background:var(--panel); box-shadow:none; }
+.polish-panel h3 { margin:0; }
+.panel-heading { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 10px; margin-bottom:8px; }
+.panel-heading p { margin:0; }
+.panel-action { display:inline-block; margin-top:8px; }
+#dashboard .dash-kpi { margin:0 0 12px; gap:8px; grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr)); }
+#dashboard .dash-kpi div,.item-quotes > div { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:9px 11px; }
+#dashboard .dash-kpi strong,.item-quotes dd { color:var(--fg); font-size:clamp(17px,1.8vw,23px); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+#dashboard .dash-kpi .good { color:var(--accent); }
+#dashboard .dash-kpi .bad { color:var(--bad); }
+.dash-grid { gap:10px; }
+.dash-history { grid-column:1 / -1; }
+#dashOpp { margin:0; }
+.opportunity-list { display:grid; gap:2px; }
+.opportunity-list button,.watch-list button { width:100%; min-width:0; padding:6px 8px; background:transparent; color:var(--fg); border:1px solid transparent; text-align:left; overflow-wrap:anywhere; }
+.opportunity-list button { display:flex; justify-content:space-between; gap:8px; }
+.opportunity-list strong { font-variant-numeric:tabular-nums; white-space:nowrap; }
+.opportunity-list button[aria-pressed="true"],.watch-list button[aria-pressed="true"],#table .market-object[aria-pressed="true"] { background:var(--control); border-color:var(--accent); color:var(--accent); }
+.watch-list button:hover,.opportunity-list button:hover,#table .market-object:hover { background:var(--control); }
+.chart-window { display:flex; flex-wrap:wrap; gap:4px; }
+.chart-window button { padding:4px 7px; white-space:nowrap; }
+.chart-window button[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); }
+.preview-line { display:block; width:100%; height:145px; color:var(--accent); }
+.preview-line .chart-rule { stroke:var(--line); }
+.preview-line text { fill:var(--muted); font:11px system-ui,sans-serif; }
+.preview-status { min-height:1.5em; margin:6px 0; color:var(--muted); }
+.preview-status[data-state="error"] { color:var(--bad); }
+.market-frame { display:grid; grid-template-columns:minmax(0,1fr) minmax(200px,24%); align-items:start; gap:10px; }
+.market-frame > div { min-width:0; }
+.market-screen { background:transparent; border:0; box-shadow:none; padding:0; margin:0; }
+.market-toolbar { display:flex; align-items:end; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
+.market-toolbar label { display:grid; gap:4px; color:var(--muted); font-size:12px; }
+.market-toolbar input,.market-toolbar select { font-size:14px; }
+.market-filter-actions { display:flex; flex-wrap:wrap; gap:7px; }
+.market-filter-actions details { flex:1 1 180px; margin:0 0 8px; background:var(--panel); }
+.market-screen .kpis { margin:4px 0 8px; }
+.market-screen .kpis span { border:0; background:transparent; padding:0 10px 0 0; font-weight:400; color:var(--muted); }
+.market-screen .market-page { margin-top:8px; }
+#table { background:var(--panel); }
+#table th { position:sticky; top:0; padding:6px 9px; }
+#table td { padding:4px 9px; }
+#table td:first-child { padding:3px; }
+#table .object-cell { display:flex; align-items:center; gap:4px; }
+#table .market-object,#table .market-track { border-color:transparent; padding:4px 6px; background:transparent; text-align:left; }
+#table .market-object { white-space:normal; overflow-wrap:anywhere; }
+#table tbody tr[data-selected="true"] { --row-bg:var(--control); }
+#table .table-empty { padding:10px; margin:0; }
+.item-quotes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:8px 0 12px; }
+.item-quotes dt { color:var(--muted); }
+.item-quotes dd { margin:0; font-weight:650; }
+.market-inspector .item-quotes { display:block; margin:8px 0; }
+.market-inspector .item-quotes > div { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0 7px; }
+.market-inspector .item-quotes dd { font-size:15px; }
+.market-inspector .preview-line { height:126px; }
+.analysis-layout { display:grid; grid-template-columns:minmax(145px,21%) minmax(0,1fr); align-items:start; gap:10px; }
+.analysis-main { min-width:0; }
+.analysis-main .page-head h2 { overflow-wrap:anywhere; }
+#detailContent { margin-top:12px; }
+#detailContent > .grid { margin:10px 0; }
+.detail-price { padding-bottom:10px; }
+.detail-price canvas { height:250px; }
+.detail-price .toolbar { gap:6px; margin:5px 0; }
+.detail-price button,.detail-price select { padding:5px 8px; }
+.detail-price .chart-window { margin-bottom:8px; }
+.watch-list { display:grid; gap:2px; }
+.watch-list button { display:grid; gap:2px; }
+@media (min-width:1001px) {
+  nav { width:190px; padding:11px 9px; }
+  nav button { min-height:32px; padding:6px 10px; }
+  main { padding:18px 18px 18px 208px; }
+}
+@media (max-width:750px) {
+  .market-frame,.analysis-layout { grid-template-columns:minmax(0,1fr); }
+  .market-inspector { grid-row:1; }
+  .market-inspector .item-quotes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .market-inspector .item-quotes > div { display:block; border:0; padding:3px; }
+  .analysis-watch .watch-list { grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr)); }
+}
+</style><header class="app-header"><h1><span class="app-mark" aria-hidden="true">K</span><span>KazeMarket Trader <small>Desktop v0.18.1</small></span></h1><div class="app-controls"><select id="market" aria-label="Marché"></select><button class="primary" id="refresh">↻ Actualiser</button><label><input id="auto" type="checkbox" checked> Auto / heure</label><div class="preferences"><label>Thème <select id="theme"><option value="dark">Obsidian</option><option value="light">Clair</option><option value="royal">Hiver Royal</option><option value="ember">Automne</option><option value="midnight">Midnight</option></select></label><label><input type="checkbox" id="compact"> Compact</label></div><span id="status" role="status">Initialisation…</span></div></header><main><nav><button onclick="show('screen')">Marché</button><button onclick="show('detail')">Analyse item</button><button onclick="show('portfolio')">Portefeuille</button><button onclick="show('craft')">Crafts</button><button onclick="show('wishlist');renderWish()">Wishlist</button><button onclick="show('guide')">Guide</button><label>Mode <select id="learningMode"><option value="simple">Simple</option><option value="expert">Expert</option></select></label><button onclick="show('pulse')">Market Pulse</button><button onclick="show('settings')">Paramètres</button><button onclick="show('sector')">Secteurs</button><button onclick="show('alerts')">Alertes</button><button onclick="show('paper')">Paper trading</button></nav><section id="credits">Sources : <a href="https://auctionhouse.tk.gg/data/" target="_blank">AuctionHouse.tk.gg</a> · <a href="https://ahledger.com" target="_blank">Prices from AHledger</a>. Ventes inférées, dont « sure » (corroborées, pas confirmées par Blizzard). Prix affichés, pas garanties de vente. Commission simulée 5%.</section><div id="dashboard" hidden>
+  <div class="page-head"><h2>Vue d’ensemble</h2></div>
+  <div id="dashKpis" class="ux-kpis dash-kpi"></div>
+  <div class="dash-grid">
+    <section class="polish-panel">
+      <div class="panel-heading"><h3>Opportunités</h3><span class="muted">ROI net hypothétique · Médiane AHledger 7 j</span></div>
+      <div id="dashOpp"></div><button class="panel-action" onclick="show('screen')">Explorer le marché</button>
+    </section>
+    <section class="polish-panel">
+      <div class="panel-heading"><h3>Exposition du portefeuille</h3><span class="muted">Au coût d’acquisition</span></div>
+      <div id="dashExposure"></div><button class="panel-action" onclick="show('portfolio')">Ouvrir le portefeuille</button>
+    </section>
+    <section id="dashPreview" class="polish-panel dash-history">
+      <div class="panel-heading">
+        <div><h3 data-preview-name>Historique du prix minimum</h3><p class="muted">TK.GG · Prix en g</p></div>
+        <div class="chart-window" role="group" aria-label="Période de l’historique" data-preview-periods hidden></div>
+      </div>
+      <p class="preview-status" data-preview-status role="status"></p>
+      <div data-preview-plot></div>
+        <button type="button" class="panel-action primary" data-preview-open hidden>Ouvrir l’analyse</button>
+    </section>
+    <section class="polish-panel">
+      <div class="panel-heading"><h3>Wishlist</h3></div><div id="dashWish"></div>
+      <button class="panel-action" onclick="show('wishlist');renderWish()">Ouvrir la wishlist</button>
+    </section>
+    <section class="polish-panel">
+      <div class="panel-heading"><h3>Outils d’analyse</h3></div>
+      <p class="muted">Prévisions expérimentales, simulations et données locales. Aucun ordre réel.</p>
+      <button onclick="craftIntelligence()">Craft Intelligence</button>
+    </section>
+  </div>
+</div>
+<div id="craftIntelPage" hidden></div><div id="screen">
+  <section class="market-screen">
+    <div class="page-head"><h2>Marché</h2><span id="kpis" class="kpis" role="status"></span></div>
+    <div class="market-toolbar">
+      <label>Objet<input id="search" type="search" placeholder="Nom ou ID"></label>
+      <label>Périmètre<select id="scope">
+        <option value="all">Marché complet</option><option value="tracked">Mes objets suivis</option><option value="default">Watchlist stratégique</option><option value="wish">Wishlist</option>
+      </select></label>
+      <button onclick="download()">Exporter CSV</button>
+    </div>
+    <div class="market-filter-actions">
+      <details class="filters">
+        <summary>Filtres du marché</summary>
+        <div class="toolbar">
+          <select id="signalFilter" aria-label="Signal"><option value="">Tous les signaux</option><option>Achat à étudier</option><option>Revente à étudier</option><option>Attendre</option></select>
+          <label><input id="liquid" type="checkbox"> Ventes estimées positives</label>
+        </div>
+        <div class="toolbar">
+          <select id="classFilter" aria-label="Catégorie"></select><select id="subFilter" aria-label="Sous-catégorie"></select><select id="qualityFilter" aria-label="Rareté"></select>
+          <label>Niv. objet min <input id="levelMin" type="number" min="0" style="width:75px"></label><label>Niv. max <input id="levelMax" type="number" min="0" style="width:75px"></label><button onclick="resetMeta()">Réinitialiser catégories</button>
+        </div>
+        <p id="metaCoverage" class="muted"></p>
+      </details>
+      <details class="filters">
+        <summary>Colonnes visibles</summary><div id="columnOptions"></div><button id="resetColumns">Tout afficher</button>
+      </details>
+      <details class="filters">
+        <summary>Gestion du suivi</summary>
+        <div class="toolbar">
+          <button onclick="trackVisible()">Suivre les résultats filtrés</button><button onclick="seedTracks()">Ajouter la watchlist stratégique</button><button onclick="clearTracks()">Vider mon suivi</button>
+        </div>
+      </details>
+    </div>
+    <div class="market-frame">
+      <div>
+        <div id="table"></div>
+        <div class="toolbar market-page" aria-label="Pagination">
+          <button onclick="pageMove(-1)">← Précédent</button><span id="pageInfo"></span><button onclick="pageMove(1)">Suivant →</button>
+          <select id="pageSize" aria-label="Objets par page"><option>100</option><option>250</option><option>500</option></select>
+        </div>
+      </div>
+      <aside id="marketPreview" class="polish-panel market-inspector" aria-label="Aperçu de l’objet">
+        <div class="panel-heading"><h3 data-preview-name>Aperçu de l’objet</h3></div>
+        <dl class="item-quotes" data-preview-quotes hidden>
+          <div><dt>Prix min.</dt><dd data-quote-price></dd></div><div><dt>Médiane 7 j</dt><dd data-quote-median></dd></div><div><dt>Stock</dt><dd data-quote-stock></dd></div>
+        </dl>
+        <p class="preview-status" data-preview-status role="status"></p>
+        <div data-preview-plot></div>
+        <div class="chart-window" role="group" aria-label="Période de l’aperçu" data-preview-periods hidden></div>
+        <button type="button" class="panel-action primary" data-preview-open hidden>Ouvrir l’analyse</button>
+      </aside>
+    </div>
+    <p class="muted">Prix affichés TK.GG. Signaux calculés à partir de la médiane AHledger 7 j lorsqu’elle est disponible et suffisamment récente.</p>
+  </section>
+</div>
+<div id="detail" hidden>
+  <div class="analysis-layout">
+    <aside class="polish-panel analysis-watch">
+      <div class="panel-heading"><h3>Objets suivis</h3></div><div id="detailWatch" class="watch-list"></div>
+    </aside>
+    <div class="analysis-main">
+      <div class="page-head"><h2 id="itemtitle">Analyse d’un objet</h2></div>
+      <div id="info" class="preview-status" role="status">Choisissez un objet dans le marché ou dans les objets suivis.</div>
+      <section id="detailContent" class="polish-panel" hidden>
+        <dl class="item-quotes">
+          <div><dt>Prix minimum (g)</dt><dd id="detailQuotePrice">—</dd></div>
+          <div><dt>Médiane 7 j (g)</dt><dd id="detailQuoteMedian">—</dd></div>
+          <div><dt>Stock affiché</dt><dd id="detailQuoteStock">—</dd></div>
+        </dl>
+        <div class="toolbar"><button type="button" id="detailTrack">Suivre</button><button onclick="addWish(selected)">☆ Ajouter à la wishlist</button></div>
+        <div class="polish-panel detail-price"><div class="panel-heading"><h3>Historique du prix minimum (g)</h3><button type="button" id="openPriceChart">Agrandir le graphique</button></div><div id="detailPricePeriods" class="chart-window" role="group" aria-label="Période du prix"></div><canvas id="price" role="img" aria-label="Historique du prix minimum"></canvas><div class="toolbar"><label>Moyenne mobile (relevés) <select id="maPeriod" onchange="chartExtras()"><option>5</option><option>20</option><option>50</option></select></label><button onclick="chartExtras()">Calculer</button></div><div id="maResult"></div></div>
+        <div class="grid"><div><h3>Stock</h3><canvas id="stock"></canvas></div><div><h3>Ventes estimées / corroborées</h3><canvas id="sales"></canvas></div><div><h3>Cycle horaire (heure locale)</h3><canvas id="hour"></canvas></div><div><h3>Cycle hebdomadaire</h3><canvas id="day"></canvas></div></div><h3>Projections 2–24h</h3><div id="forecast"></div><details><summary>Indicateurs et notes</summary><button onclick="indicators()">Calculer RSI / Bollinger</button><p id="indicatorOut"></p><textarea id="itemNote" placeholder="Note personnelle"></textarea><button onclick="noteSave()">Sauvegarder</button><button onclick="$('itemNote').value=prefs.notes?.[$('market').value+'/'+selected]||''">Charger</button></details><details><summary>Backtest expérimental</summary><p>Achat si retour à la médiane des 48h précédentes implique ≥10% net. Vente après horizon, au premier relevé disponible. Commission 5%, sans slippage. Aucun chevauchement.</p><select id="btHours"><option>2</option><option>4</option><option>8</option><option>16</option><option selected>24</option></select><button onclick="backtest()">Tester</button><p id="btOut"></p></details><div id="timing"></div><h3>Créneaux par jour (médianes, ≥3 observations)</h3><div id="weekday"></div><h3>Carnet d'ordres</h3><div id="wallDetail"></div><div id="book"></div>
+      </section>
+    </div>
+  </div>
+</div>
+<div id="portfolio" hidden><section><h2>Positions locales</h2><input id="pn" placeholder="Item ID"><input id="pq" type="number" placeholder="Quantité"><input id="pp" type="number" step="any" placeholder="Prix unitaire g"><button onclick="addPosition()">Enregistrer achat</button><button onclick="sellPosition()">Enregistrer vente</button><p>Transactions réelles saisies manuellement, distinctes du paper trading. Ventes au coût moyen pondéré.</p><div id="positions"></div></section></div><div id="craft" hidden><section><h2>Rentabilité des crafts</h2><button onclick="loadCraft()">Charger les recettes du broker</button><p class="muted">Recettes Blizzard via TK. Prix minimum affiché, vendeur PNJ si disponible. Hors profondeur, cooldowns et invendus.</p><div class="toolbar"><input id="craftSearch" placeholder="Recette, métier, composant ou ID"><label><input type="checkbox" id="craftProfit"> Rentables uniquement</label><select id="craftLimit"><option>200</option><option>500</option><option>2000</option></select></div><div id="craftrows"></div></section></div><div id="wishlist" hidden><section><h2>Wishlist personnelle</h2><input id="wishQuery" placeholder="Nom exact ou ID"><button onclick="addWishQuery()">Ajouter</button><button onclick="renderWish()">Actualiser les analyses</button><p class="muted">Médianes par jour, minimum 3 dates distinctes. Projections indicatives, pas des garanties.</p><div id="wishRows"></div></section></div><div id="guide" hidden><section><h2>KazeMarket Trading Academy</h2><p>Apprends à lire le marché sans risquer tes golds. Tous les exemples du guide sont fictifs.</p><div id="academyProgress"></div><div class="toolbar" id="academyNav"></div><article id="academyLesson"></article></section></div><div id="pulse" hidden><section><h2>Market Pulse</h2><p class="muted">Classements du dernier relevé TK.GG et médiane AHledger si disponible. Ventes inférées, pas garanties.</p><label>Ventes estimées minimum <input id="pulseMin" type="number" min="0" value="100" onchange="renderPulse()"></label><div class="grid" id="pulseGrid"></div></section></div><div id="settings" hidden><section><h2>Fonctionnalités</h2><div class="toolbar"><button onclick="profile(false)">Minimaliste</button><button onclick="profile(true)">Complet</button></div><div id="featureOptions"></div><label>Objectif net (%) <input id="targetROI" type="number" min="0" max="100" step="1" onchange="changeTarget()"></label><p class="muted">Les modules désactivés sont masqués. Les projections et cycles désactivés ne sont pas calculés dans la wishlist. Les données personnelles sont conservées.</p></section></div><div id="sector" hidden><section><h2>Secteurs</h2><button onclick="sectorRender()">Actualiser</button><div id="sectorOut"></div></section></div><div id="alerts" hidden><section><h2>Alertes</h2><input id="alertItem" placeholder="Nom exact ou ID"><input id="alertMax" type="number" step="any" placeholder="Prix max g"><input id="alertQty" type="number" value="1" min="1"><button onclick="addAlert()">Ajouter</button><button onclick="alertsRender()">Vérifier</button><p>Alertes visuelles sur le dernier relevé. La profondeur 5% ne garantit pas la quantité au prix cible.</p><div id="alertsOut"></div></section></div><div id="paper" hidden><section><h2>Paper trading</h2><p>Portefeuille fictif 1000g. Exécution simulée au prix affiché, sans garantie de liquidité ni slippage.</p><input id="paperItem" placeholder="Nom exact ou ID"><input id="paperQty" type="number" min="1" value="1"><button onclick="paperTrade('achat')">Acheter fictivement</button><button onclick="paperTrade('vente')">Vendre fictivement</button><button onclick="paperRender()">Afficher</button><div id="paperOut"></div></section></div></main><dialog id="chartModal"><div class="toolbar"><h2 id="chartTitle"></h2><button onclick="$('chartModal').close()">Fermer ✕</button></div><div class="toolbar" id="chartRanges"></div><div id="chartModeModal"></div><canvas id="zoomChart"></canvas><div class="toolbar"><button onclick="shiftChart(-1)">← Précédent</button><button onclick="shiftChart(1)">Suivant →</button><button onclick="zoomChartBy(.5)">Zoom +</button><button onclick="zoomChartBy(2)">Zoom −</button><button onclick="exportChart()">CSV</button><span id="chartWindow"></span></div><input id="chartSlider" type="range" min="0" max="100" value="100" style="width:95%"><p class="muted">Molette : zoom · curseur : déplacement · survol : valeurs.</p><div id="chartHover"></div></dialog><script>
+const $=id=>document.getElementById(id), watchNames=['Arcane Crystal','Death Lotus','Black Lotus','Essence of Water','Dreamfoil','Elemental Fire','Small Flame Sac','Mountain Silversage','Plaguebloom','Fel Crystal','Thorium Ore','Gromsblood','Large Brilliant Shard','Greater Eternal Essence','Arcanite Bar','Raw Winter Squid','Grilled Squid','Raw Nightfin Snapper','Nightfin Soup','Stonescale Eel','Stonescale Oil'];let houses=[],rows=[],positions=[],last={},busy=false,sort='name',asc=true,selected=null;const gold=v=>v==null?'—':(v/10000).toFixed(4),num=v=>v==null?'—':v.toLocaleString('fr-FR'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), get=async p=>{let r=await fetch('/api/'+p);if(!r.ok)throw Error(r.status+' '+await r.text());return r.json()}, map=(f,o)=>Object.fromEntries(f.map((k,i)=>[k,o[i]]));function show(id){for(let x of ['screen','detail','portfolio','craft','wishlist','guide','pulse','settings','sector','alerts','paper'])$(x).hidden=x!==id;if(id==='portfolio')renderPositions()};function market(){return houses.find(h=>h.key===$('market').value)}function ahl(){let h=market();return h&&h.grp===1?`forever.pvp.${h.faction}.${h.region}`:null} async function init(){try{houses=(await get('tk/markets')).houses;for(let h of houses){let o=document.createElement('option');o.value=h.key;o.textContent=`${h.region.toUpperCase()} / Groupe ${h.grp} / ${h.faction} (${h.key})`;$('market').append(o)}let def=houses.find(h=>h.region==='eu'&&h.grp===1&&h.faction==='horde');if(def)$('market').value=def.key;let stored=await fetch('/portfolio').then(r=>{if(!r.ok)throw Error("Portefeuille inaccessible");return r.json()});positions=Array.isArray(stored)?stored:stored.positions;portfolioTrades=Array.isArray(stored)?[]:stored.trades;if(!Array.isArray(positions)||!Array.isArray(portfolioTrades))throw Error("Portefeuille invalide");portfolioReady=true;await refresh()}catch(e){$('status').textContent='Erreur initialisation : '+e.message}}let marketRequest;
+async function refresh() {
+  if (!houses.length) {
+    if (!busy) {
+      busy = true;
+      try { await init(); } finally { busy = false; }
+    }
+    return;
+  }
+  const key = $('market').value;
+  if (marketRequest?.key === key) return;
+  const status = $('status');
+  if (Date.now() - (last[key] || 0) < 60000) {
+    const recent = ' · Relevé récent';
+    if (!status.textContent.endsWith(recent)) status.textContent += recent;
+    return;
+  }
+  const request = { key };
+  marketRequest = request;
+  const ahlMarket = ahl();
+  $('refresh').disabled = true;
+  status.dataset.state = 'loading';
+  status.textContent = rows.length ? 'Actualisation des cotations…' : 'Chargement des cotations…';
+  try {
+    const snapshot = await get('tk/m/' + key);
+    if (marketRequest !== request) return;
+    const next = snapshot.items.map(item => ({ ...item, ...map(snapshot.f, item.o), name: item.name ?? item.n ?? String(item.id) }));
+    const snapshotTime = new Date(brokerMillis(snapshot.t)).toLocaleString('fr-FR');
+    let attribution = 'TK.GG · ' + snapshotTime;
+    if (ahlMarket) {
+      try {
+        const response = await fetch('/api/ahl/pricetable/' + ahlMarket);
+        if (!response.ok) throw Error(response.status);
+        const lines = (await response.text()).trim().split(/\r?\n/);
+        if (marketRequest !== request) return;
+        const header = lines.shift().split('|');
+        if (header[0] !== 'AHL1') throw Error('format non reconnu');
+        const timestamp = Number(header[2]) * 1000;
+        const age = Date.now() - timestamp;
+        if (age >= 0 && age < 86400000) {
+          const byId = new Map(lines.map(line => {
+            const fields = line.split(':');
+            return [Number(fields[0]), fields];
+          }));
+          for (const item of next) {
+            const reference = byId.get(Number(item.id));
+            if (reference) {
+              item.m7 = reference[4] ? Number(reference[4]) : null;
+              item.ahlmin = reference[2] ? Number(reference[2]) : null;
+            }
+          }
+          attribution += ' · AHledger · ' + new Date(timestamp).toLocaleString('fr-FR');
+        } else {
+          attribution += ' · Référence AHledger trop ancienne ou indisponible';
+        }
+      } catch {
+        attribution += ' · AHledger indisponible';
+      }
+    }
+    if (marketRequest !== request) return;
+    rows = next;
+    last[key] = Date.now();
+    status.dataset.state = 'ready';
+    status.textContent = attribution;
+    render();
+    renderPositions();
+    if (!$('wishlist').hidden) renderWish();
+    if (selected !== null && !$('detail').hidden) void detail(selected, false);
+    if (recipesCache && enabled('craft') && !$('craft').hidden) loadCraft();
+    if (!$('pulse').hidden) renderPulse();
+  } catch {
+    if (marketRequest !== request) return;
+    status.dataset.state = 'error';
+    status.textContent = rows.length
+      ? 'Actualisation impossible. Le dernier relevé reste affiché.'
+      : 'Cotations indisponibles. Essayez d’actualiser le marché.';
+    render();
+  } finally {
+    if (marketRequest === request) {
+      marketRequest = null;
+      $('refresh').disabled = false;
+    }
+  }
+}
+function signal(x){if(!x.ask||!x.m7)return 'Données insuffisantes';let roi=.95*x.m7/x.ask-1;if(roi>=.1&&x.vol24>0&&x.flowHours>=18)return 'Achat à étudier';if(x.ask>x.m7*1.15)return 'Revente à étudier';return 'Attendre'}
+
+function render() {
+  updateMeta();
+  const focused = document.activeElement;
+  const focusedMarketRow = focused.closest?.('[data-market-item]');
+  const focusedColumn = $('table').contains(focused) ? focused.closest('th[data-column]') : null;
+  const query = $('search').value.trim().toLocaleLowerCase('fr-FR');
+  const matching = rows.filter(item => {
+    if (!scopeMatch(item) || !metaMatch(item)) return false;
+    if (!String(item.name).toLocaleLowerCase('fr-FR').includes(query) && !String(item.id).includes(query)) return false;
+    return (!$('signalFilter').value || signal(item) === $('signalFilter').value) && (!$('liquid').checked || item.vol24 > 0);
+  });
+  filteredRows = matching;
+  const counts = [
+    matching.length + ' objets',
+    matching.filter(item => signal(item) === 'Achat à étudier').length + ' achats à étudier',
+    matching.filter(item => signal(item) === 'Revente à étudier').length + ' reventes à étudier'
+  ];
+  $('kpis').innerHTML = counts.map(count => '<span>' + count + '</span>').join('');
+  matching.sort((left, right) => {
+    const a = sortValue(left, sort);
+    const b = sortValue(right, sort);
+    if (a == null) return b == null ? 0 : 1;
+    if (b == null) return -1;
+    return (typeof a === 'string' ? a.localeCompare(b) : a - b) * (asc ? 1 : -1);
+  });
+  const size = Number($('pageSize').value);
+  const pages = Math.max(1, Math.ceil(matching.length / size));
+  page = Math.min(page, pages - 1);
+  $('pageInfo').textContent = 'Page ' + (page + 1) + ' / ' + pages + ' · ' + matching.length + ' résultats';
+  const visible = matching.slice(page * size, (page + 1) * size);
+  marketRowsOnPage = visible;
+  if (!visible.some(item => Number(item.id) === marketPreviewId)) marketPreviewId = visible.length ? Number(visible[0].id) : null;
+  const keys = ['name','cls','sub','q','lvl','ask','m7','listed','vol24','sure24','open24','depth5','roi','signal'];
+  const order = [0,5,6,7,13,8,9,10,11,12,1,2,3,4];
+  const heading = order.map(i => {
+    const sorted = sort === keys[i] ? ' aria-sort="' + (asc ? 'ascending' : 'descending') + '"' : '';
+    return `<th scope="col" data-column="${i}"${sorted}><button type="button" class="sort-link" onclick="sortBy('${keys[i]}')">${columnLabels[i]}</button></th>`;
+  }).join('');
+  const body = visible.map(item => {
+    const id = Number(item.id);
+    const tracked = isTracked(id);
+    const roi = sortValue(item, 'roi');
+    const cells = [
+      '<div class="object-cell"><button type="button" class="market-track" aria-label="Suivre ' + esc(item.name) + '" aria-pressed="' + tracked + '" onclick="event.stopPropagation();toggleTrack(' + id + ')">' + (tracked ? '★' : '☆') + '</button><button type="button" class="market-object" onclick="event.stopPropagation();selectMarketPreview(' + id + ')" aria-pressed="' + (id === marketPreviewId) + '">' + esc(item.name) + '</button></div>',
+      esc(metaLabel(item.cls)), esc(metaLabel(item.sub)), esc(metaLabel(item.q)), esc(num(item.lvl)), gold(item.ask), gold(item.m7),
+      esc(num(item.listed)), esc(num(item.vol24)), esc(num(item.sure24)),
+      item.open24 && item.ask != null ? ((item.ask / item.open24 - 1) * 100).toFixed(1) + '%' : '—',
+      esc(num(item.depth5)), roi == null ? '—' : roi.toFixed(1) + '%', signal(item)
+    ];
+    return '<tr data-market-item="' + id + '" data-selected="' + (id === marketPreviewId) + '" onclick="selectMarketPreview(' + id + ')">' +
+      order.map(i => '<td data-column="' + i + '">' + cells[i] + '</td>').join('') + '</tr>';
+  }).join('');
+  $('table').innerHTML = '<table aria-label="Cotations du marché"><thead><tr>' + heading + '</tr></thead><tbody>' + body + '</tbody></table>' +
+    (visible.length ? '' : '<p class="table-empty muted">' + (rows.length ? 'Aucun objet ne correspond aux filtres.' : 'Aucune cotation disponible pour ce marché.') + '</p>');
+  if (focusedMarketRow) {
+    const sameRow = $('table').querySelector('[data-market-item="' + focusedMarketRow.dataset.marketItem + '"]');
+    const target = sameRow?.querySelector(focused.classList.contains('market-track') ? '.market-track' : '.market-object');
+    (target || $('table').querySelector('.market-object') || $('search')).focus({ preventScroll: true });
+  } else if (focusedColumn) {
+    $('table').querySelector('th[data-column="' + focusedColumn.dataset.column + '"] button')?.focus({ preventScroll: true });
+  }
+  if (!$('screen').hidden) renderMarketPreview();
+}
+function sortBy(k){asc=sort===k?!asc:true;sort=k;render()}$('search').oninput=()=>{page=0;render()};$('scope').onchange=()=>{page=0;render()};$('pageSize').onchange=()=>{page=0;render()};$('refresh').onclick=refresh;$('market').onchange=()=>{rows=[];selected=null;marketPreviewId=null;dashPreviewId=null;resetDetail();last[$('market').value]=0;craftResults=[];renderCraft();render();refresh()};setInterval(()=>{if($('auto').checked)refresh()},3600000);
+function graph(id,series,labels){if(id!=='zoomChart'){chartData[id]={series,labels};$(id).onclick=()=>openChart(id)}let c=$(id),w=c.clientWidth||350,h=id==='zoomChart'?420:220;c.width=w*devicePixelRatio;c.height=h*devicePixelRatio;let g=c.getContext('2d');g.scale(devicePixelRatio,devicePixelRatio);let all=series.flat().filter(Number.isFinite);if(!all.length){g.fillStyle=themeColor('--muted');g.fillText('Données indisponibles',20,30);return}let lo=Math.min(...all),hi=Math.max(...all);if(lo===hi)hi=lo+1;let X=i=>54+i*(w-65)/Math.max(1,labels.length-1),Y=v=>h-35-(v-lo)/(hi-lo)*(h-55);g.font='11px system-ui';for(let i=0;i<5;i++){let v=lo+(hi-lo)*i/4,y=Y(v);g.strokeStyle=themeColor('--line');g.beginPath();g.moveTo(50,y);g.lineTo(w,y);g.stroke();g.fillStyle=themeColor('--muted');g.fillText(v.toFixed(2),0,y)}series.forEach((s,j)=>{g.strokeStyle=[themeColor('--accent'),themeColor('--secondary')][j%2];g.lineWidth=2;g.beginPath();let started=false;s.forEach((v,i)=>{if(!Number.isFinite(v)){started=false;return}if(!started)g.moveTo(X(i),Y(v));else g.lineTo(X(i),Y(v));started=true});g.stroke()});for(let i=0;i<labels.length;i+=Math.max(1,Math.ceil(labels.length/5))){g.fillStyle=themeColor('--muted');g.fillText(labels[i],X(i)-12,h-12)}}function median(a){a=a.filter(Number.isFinite).sort((a,b)=>a-b);return a.length?(a[(a.length-1)>>1]+a[a.length>>1])/2:null}const historyCache = new Map();
+const pendingHistory = new Map();
+async function readItemHistory(marketKey, id) {
+  const key = marketKey + '/' + id;
+  const cached = historyCache.get(key);
+  if (cached && Date.now() - cached.time < 3600000) return cached.data;
+  if (!pendingHistory.has(key)) {
+    const path = 'tk/m/' + encodeURIComponent(marketKey) + '/item/' + encodeURIComponent(id) + '?hours=720';
+    pendingHistory.set(key, get(path).then(data => {
+      if (!Array.isArray(data?.series?.t) || !Array.isArray(data.series.ask)) throw Error('Historique indisponible');
+      historyCache.set(key, { time: Date.now(), data });
+      return data;
+    }).finally(() => pendingHistory.delete(key)));
+  }
+  return pendingHistory.get(key);
+}
+
+let detailRequest;
+let detailLoadedKey;
+function resetDetail() {
+  detailRequest = null;
+  detailLoadedKey = null;
+  $('detailContent').hidden = true;
+  $('itemtitle').textContent = 'Analyse d’un objet';
+  $('info').dataset.state = '';
+  $('info').textContent = 'Choisissez un objet dans le marché ou dans les objets suivis.';
+}
+async function detail(id, navigate = true) {
+  id = Number(id);
+  const marketKey = $('market').value;
+  if (!marketKey || !Number.isSafeInteger(id) || id < 1) return;
+  const key = marketKey + '/' + id;
+  const request = {};
+  detailRequest = request;
+  selected = id;
+  if (navigate) show('detail');
+  const switching = key !== detailLoadedKey;
+  if (switching) {
+    $('detailContent').hidden = true;
+    $('itemtitle').textContent = itemDisplayName(id);
+    $('info').dataset.state = 'loading';
+    $('info').textContent = 'Chargement de l’historique…';
+  }
+  try {
+    const d = await readItemHistory(marketKey, id);
+    if (detailRequest !== request || $('market').value !== marketKey) return;
+    const current = rows.find(item => Number(item.id) === id);
+    if (switching) {
+      for (const output of ['maResult','indicatorOut','btOut']) $(output).replaceChildren();
+      $('itemNote').value = prefs.notes?.[key] || '';
+    }
+    $('detailQuotePrice').textContent = quotePrice(current?.ask);
+    $('detailQuoteMedian').textContent = quotePrice(current?.m7);
+    $('detailQuoteStock').textContent = num(current?.listed);
+    $('detailContent').hidden = false;
+    $('info').dataset.state = '';
+    detailLoadedKey = key;
+    const s = d.series;
+    const t = s.t.map(value => new Date(brokerMillis(value)));
+    const p = s.ask.map(value => value == null ? null : value / 10000);
+    const labels = t.map(date => date.toLocaleString('fr-FR', {day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}));
+    $('itemtitle').textContent = d.item?.name || itemDisplayName(id);
+    $('info').innerHTML = `${t.length} relevés · <a href="https://auctionhouse.tk.gg/m/${encodeURIComponent(marketKey)}/${id}">Source TK.GG</a> · <a href="https://ahledger.com" rel="nofollow">Prices from AHledger</a>`;
+    priceTimes = t.map(Number);
+    const stock = s.listed || [];
+    const sales = s.sold || [];
+    renderForecast(t, p, stock, sales);
+    graph('price', [p], labels);
+    graph('stock', [stock], labels);
+    graph('sales', [sales, s.sure || []], labels);
+
+    const hours = Array.from({ length: 24 }, () => []);
+    const days = Array.from({ length: 7 }, () => []);
+    const cells = Array.from({ length: 7 }, () => Array.from({ length: 24 }, () => []));
+    t.forEach((date, index) => {
+      if (p[index] == null || !Number.isFinite(+date)) return;
+      const hour = date.getHours();
+      const day = (date.getDay() + 6) % 7;
+      hours[hour].push(p[index]);
+      days[day].push(p[index]);
+      cells[day][hour].push(p[index]);
+    });
+    const hourly = hours.map(median);
+    const daily = days.map(median);
+    graph('hour', [hourly], hours.map((_, hour) => hour + 'h'));
+    graph('day', [daily], ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim']);
+    const rank = (values, groups) => values.map((value, i) => ({ value, i, count: groups[i].length }))
+      .filter(group => group.value != null && group.count >= 5).sort((a, b) => a.value - b.value);
+    const rankedHours = rank(hourly, hours);
+    const rankedDays = rank(daily, days);
+    const names = ['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+    $('timing').textContent = rankedHours.length && rankedDays.length
+      ? `Médianes observées (≥5 points/groupe) : achat ${rankedHours[0].i}h / ${names[rankedDays[0].i]}, vente ${rankedHours.at(-1).i}h / ${names[rankedDays.at(-1).i]}. Effets séparés, non backtestés. Heure du PC.`
+      : 'Échantillon insuffisant pour classer les créneaux.';
+    $('weekday').innerHTML = '<table><tr><th>Jour</th><th>Achat</th><th>Vente</th><th>ROI théorique</th></tr>' +
+      cells.map((day, i) => {
+        const ranked = day.map((prices, hour) => ({ hour, count: prices.length, value: median(prices) }))
+          .filter(period => period.count >= 3 && period.value > 0).sort((a, b) => a.value - b.value);
+        const low = ranked[0], high = ranked.at(-1);
+        return `<tr><td>${names[i]}</td><td>${low ? low.hour + 'h (' + low.count + ')' : '—'}</td><td>${high ? high.hour + 'h (' + high.count + ')' : '—'}</td><td>${low && high ? ((high.value * .95 / low.value - 1) * 100).toFixed(1) + '%' : '—'}</td></tr>`;
+      }).join('') + '</table>';
+    $('wallDetail').innerHTML = wallHTML(d.book, current?.ask, projections(t, p, stock, sales).at(-1)?.price, current);
+    $('book').innerHTML = '<table><tr><th>Prix g</th><th>Unités</th><th>Annonces</th></tr>' +
+      (Array.isArray(d.book) ? d.book : []).map(entry => `<tr><td>${gold(entry[0])}</td><td>${num(entry[1])}</td><td>${num(entry[2])}</td></tr>`).join('') + '</table>';
+    renderDetailWatch();
+  } catch {
+    if (detailRequest !== request) return;
+    detailLoadedKey = null;
+    $('detailContent').hidden = true;
+    $('info').dataset.state = 'error';
+    $('info').textContent = 'Historique indisponible pour cet objet.';
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.textContent = 'Réessayer';
+    retry.onclick = () => detail(id);
+    $('info').append(' ', retry);
+  }
+}
+
 let portfolioTrades=[],portfolioReady=false,portfolioBusy=false;
 async function savePortfolio(next,trades){if(!portfolioReady||portfolioBusy)throw Error('Portefeuille indisponible ou en cours de sauvegarde');portfolioBusy=true;try{let r=await fetch('/portfolio',{method:'POST',body:JSON.stringify({positions:next,trades})});if(!r.ok)throw Error('Sauvegarde échouée');positions=next;portfolioTrades=trades;renderPositions()}finally{portfolioBusy=false}}
 async function addPosition(){let id=Number($('pn').value),q=Number($('pq').value),p=Number($('pp').value);if(!Number.isSafeInteger(id)||id<=0||!Number.isSafeInteger(q)||q<=0||!Number.isFinite(p)||p<=0)return alert('Achat invalide');try{await savePortfolio([...positions,{id,q,p,market:$('market').value}],portfolioTrades)}catch(e){alert(e.message)}}
@@ -37,7 +503,7 @@ $('signalFilter').onchange=render;$('liquid').onchange=render;
 let craftResults=[],craftSort='profit',craftAsc=false;function craftValue(x,k){return k==='name'?x.r.name:k==='prof'?x.r.prof:x[k]};function craftBy(k){craftAsc=craftSort===k?!craftAsc:k==='name'||k==='prof';craftSort=k;renderCraft()}
 function renderCraft(){let q=$('craftSearch').value.toLowerCase(),a=craftResults.filter(x=>(!$('craftProfit').checked||x.profit>0)&&[x.r.name,x.r.prof,x.r.item,x.components].join(' ').toLowerCase().includes(q));a.sort((x,y)=>{let a=craftValue(x,craftSort),b=craftValue(y,craftSort);if(a==null)return b==null?0:1;if(b==null)return -1;return (typeof a==='string'?a.localeCompare(b):a-b)*(craftAsc?1:-1)});let cols=[['name','Recette'],['prof','Métier'],['cost','Coût g'],['profit','Marge nette g'],['roi','ROI'],['vol','Ventes estim.']];$('craftrows').innerHTML=`<p>${a.length} recettes chiffrables</p><table><thead><tr>${cols.map(([k,n])=>`<th tabindex="0" aria-sort="${craftSort===k?(craftAsc?'ascending':'descending'):'none'}" onclick="craftBy('${k}')" onkeydown="if(event.key==='Enter')craftBy('${k}')">${n}</th>`).join('')}</tr></thead><tbody>${a.slice(0,Number($('craftLimit').value)).map(x=>`<tr><td><details><summary>${esc(x.r.name)}</summary>${esc(x.components)}</details></td><td>${esc(x.r.prof)}</td><td>${gold(x.cost)}</td><td class="${x.profit>0?'good':'bad'}">${gold(x.profit)}</td><td>${x.roi.toFixed(1)}%</td><td>${num(x.vol)}</td></tr>`).join('')}</tbody></table>`}
 $('craftSearch').oninput=renderCraft;$('craftProfit').onchange=renderCraft;$('craftLimit').onchange=renderCraft;
-let chartData={},activeChart=null,chartStart=0,chartCount=0;function openChart(id){activeChart=id;let d=chartData[id];chartCount=d.labels.length;chartStart=0;$('chartTitle').textContent=($(id).parentElement.querySelector('h3')?.textContent||id)+' — '+$('itemtitle').textContent;$('chartRanges').innerHTML=['price','stock','sales'].includes(id)?[6,12,24,48,72,168,336,720].map(n=>`<button onclick="setRange(${n})">${n}h</button>`).join('')+'<button onclick="setRange(Infinity)">Tout</button>':'';$('chartModal').showModal();drawZoom()}
+let chartData={},activeChart=null,chartStart=0,chartCount=0;function openChart(id){activeChart=id;let d=chartData[id];chartStart=id==='price'&&detailPriceRange?historyWindowStart(priceTimes,detailPriceRange):0;chartCount=d.labels.length-chartStart;$('chartTitle').textContent=($(id).parentElement.querySelector('h3')?.textContent||id)+' — '+$('itemtitle').textContent;$('chartRanges').innerHTML=['price','stock','sales'].includes(id)?[6,12,24,48,72,168,336,720].map(n=>`<button onclick="setRange(${n})">${n}h</button>`).join('')+'<button onclick="setRange(Infinity)">Tout</button>':'';$('chartModal').showModal();drawZoom()}
 function setRange(n){let len=chartData[activeChart].labels.length;chartCount=Math.min(len,n);chartStart=len-chartCount;drawZoom()}
 function drawZoom(){let d=chartData[activeChart],len=d.labels.length;chartStart=Math.max(0,Math.min(chartStart,len-chartCount));let end=chartStart+chartCount;graph('zoomChart',d.series.map(s=>s.slice(chartStart,end)),d.labels.slice(chartStart,end));$('chartWindow').textContent=`${d.labels[chartStart]||'—'} → ${d.labels[end-1]||'—'} (${chartCount} points)`;$('chartSlider').value=len===chartCount?100:100*chartStart/(len-chartCount)}
 function shiftChart(dir){chartStart+=dir*Math.max(1,Math.floor(chartCount/2));drawZoom()}function zoomChartBy(f){let len=chartData[activeChart].labels.length,mid=chartStart+chartCount/2;chartCount=Math.min(len,Math.max(2,Math.round(chartCount*f)));chartStart=Math.round(mid-chartCount/2);drawZoom()}
@@ -76,7 +542,7 @@ async function renderWish(){
  let list=wishes.map((w,i)=>({...w,i})).filter(w=>w.market===key);
  $('wishRows').innerHTML=list.length?list.map(w=>`<article class="wish-card"><div class="wish-top"><button class="item-link" onclick="detail(${w.id})">${esc(w.name)}</button><button onclick="removeWish(${w.i})">Retirer</button></div><div id="wish-${w.i}">Chargement…</div></article>`).join(''):'<p class="muted">Ajoute un objet pour commencer ton suivi.</p>';
  for(let w of list){if(run!==wishRun)return;let cell=$('wish-'+w.i);try{
- if(!enabled('forecast')&&!enabled('cycles')){cell.textContent='Prix marché : '+gold(rows.find(x=>Number(x.id)===w.id)?.ask)+'g';continue}let k=key+'/'+w.id,c=historyCache.get(k),d=c&&Date.now()-c.time<3600000?c.data:await get('tk/m/'+key+'/item/'+w.id+'?hours=720');historyCache.set(k,{time:Date.now(),data:d});
+ if(!enabled('forecast')&&!enabled('cycles')){cell.textContent='Prix marché : '+gold(rows.find(x=>Number(x.id)===w.id)?.ask)+'g';continue}let d=await readItemHistory(key,w.id);
  let t=d.series.t.map(v=>new Date(v)),p=d.series.ask.map(v=>v==null?null:v/10000),groups=Array.from({length:7},()=>new Map());
  if(enabled('cycles'))t.forEach((v,i)=>{if(!Number.isFinite(p[i])||p[i]<=0||!Number.isFinite(+v))return;let g=groups[(v.getDay()+6)%7],day=v.toLocaleDateString('fr-FR');if(!g.has(day))g.set(day,[]);g.get(day).push(p[i])});
  let ranked=enabled('cycles')?groups.map((g,i)=>({i,n:g.size,v:median([...g.values()].map(median))})).filter(x=>x.n>=3).sort((a,b)=>a.v-b.v):[],f=enabled('forecast')?projections(t,p,d.series.listed||[],d.series.sold||[]):[],last=t.map((v,i)=>({t:+v,p:p[i]})).filter(x=>Number.isFinite(x.t)&&Number.isFinite(x.p)&&x.p>0).sort((a,b)=>a.t-b.t).at(-1),fmt=v=>Number.isFinite(v)?v.toFixed(4)+'g':'—',day=x=>x?`<strong>${names[x.i]}</strong>${fmt(x.v)}<small>${x.n} dates</small>`:'<strong>—</strong><small>Historique insuffisant</small>',current=rows.find(x=>Number(x.id)===w.id)?.ask;
@@ -92,14 +558,14 @@ function modeFor(k){return chartModes[k]||{type:k==='sales'?'bar':'line',hours:4
 function controls(k,modal=false){let wrap=document.createElement('div');wrap.className='toolbar';let sel=document.createElement('select'),period=document.createElement('select');sel.setAttribute('aria-label','Type de graphique');period.setAttribute('aria-label','Durée des bougies');for(let [v,n] of modes.filter(x=>k==='price'||!['candle','hollow','ohlc'].includes(x[0])))sel.add(new Option(n,v));for(let h of [1,2,4,8,12,24])period.add(new Option(h+'h',h));let m=modeFor(k);sel.value=m.type;period.value=m.hours;period.hidden=!['candle','hollow','ohlc'].includes(m.type);let update=()=>{chartModes[k]={type:sel.value,hours:+period.value};document.querySelectorAll('[data-chart-mode="'+k+'"]').forEach(el=>{el.children[0].value=sel.value;el.children[1].value=period.value;el.children[1].hidden=!['candle','hollow','ohlc'].includes(sel.value)});let d=chartData[k];if(d)graph(k,d.series,d.labels);if(activeChart===k&&$('chartModal').open)drawZoom()};sel.onchange=period.onchange=update;wrap.dataset.chartMode=k;wrap.append(sel,period);return wrap}
 function aggregateOHLC(times,values,hours){let buckets=new Map(),span=hours*3600000;times.forEach((t,i)=>{let v=values[i];if(!Number.isFinite(t)||!Number.isFinite(v))return;let b=Math.floor(t/span)*span;if(!buckets.has(b))buckets.set(b,[]);buckets.get(b).push([t,v])});return [...buckets].sort((a,b)=>a[0]-b[0]).map(([t,a])=>{a.sort((x,y)=>x[0]-y[0]);let v=a.map(x=>x[1]);return {t,o:v[0],h:Math.max(...v),l:Math.min(...v),c:v.at(-1),n:v.length}})}
 function chartLabel(t){return new Date(t).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
-graph=function(id,series,labels){let k=id==='zoomChart'?activeChart:id,c=$(id),m=modeFor(k);if(id!=='zoomChart'){chartData[id]={series,labels};c.onclick=()=>openChart(id);if(!c.previousElementSibling?.dataset.chartMode)c.before(controls(k))}let candles=['candle','hollow','ohlc'].includes(m.type)&&k==='price',times=priceTimes.slice(id==='zoomChart'?chartStart:0,(id==='zoomChart'?chartStart:0)+labels.length),bars=candles?aggregateOHLC(times,series[0],m.hours):[];let vals=candles?bars.flatMap(b=>[b.l,b.h]):series.flat().filter(Number.isFinite),n=candles?bars.length:labels.length,w=c.clientWidth||350,h=id==='zoomChart'?420:220,ratio=devicePixelRatio||1;c.width=w*ratio;c.height=h*ratio;let g=c.getContext('2d');g.scale(ratio,ratio);let lo=Math.min(...vals),hi=Math.max(...vals);if(m.type==='bar')lo=Math.min(0,lo);if(lo===hi){lo-=Math.max(.0001,Math.abs(lo)*.01);hi+=Math.max(.0001,Math.abs(hi)*.01)}let left=65,right=w-12,top=15,bottom=h-35,step=(right-left)/Math.max(1,n),X=i=>left+(i+.5)*step,Y=v=>bottom-(v-lo)/(hi-lo)*(bottom-top),colors=[themeColor('--accent'),themeColor('--secondary')];function paint(){g.clearRect(0,0,w,h);g.font='11px system-ui';if(!vals.length){g.fillStyle=themeColor('--muted');g.fillText('Données indisponibles',20,30);return}for(let j=0;j<5;j++){let v=lo+(hi-lo)*j/4,y=Y(v);g.strokeStyle=themeColor('--line');g.beginPath();g.moveTo(left,y);g.lineTo(right,y);g.stroke();g.fillStyle=themeColor('--muted');g.fillText(v.toLocaleString('fr-FR',{maximumFractionDigits:k==='price'?4:2}),2,y)}if(candles){bars.forEach((b,i)=>{let x=X(i),bw=Math.max(1,Math.min(18,step*.65)),up=b.c>=b.o;g.strokeStyle=g.fillStyle=up?themeColor('--accent'):themeColor('--bad');g.lineWidth=1;g.beginPath();g.moveTo(x,Y(b.h));g.lineTo(x,Y(b.l));g.stroke();if(m.type==='ohlc'){g.beginPath();g.moveTo(x-bw/2,Y(b.o));g.lineTo(x,Y(b.o));g.moveTo(x,Y(b.c));g.lineTo(x+bw/2,Y(b.c));g.stroke()}else{let y=Math.min(Y(b.o),Y(b.c)),bh=Math.max(1,Math.abs(Y(b.o)-Y(b.c)));if(m.type==='hollow'&&up){g.fillStyle=themeColor('--panel');g.fillRect(x-bw/2,y,bw,bh);g.strokeRect(x-bw/2,y,bw,bh)}else g.fillRect(x-bw/2,y,bw,bh)}})}else series.forEach((s,j)=>{g.strokeStyle=g.fillStyle=colors[j%2];g.lineWidth=1.6;if(m.type==='bar'){s.forEach((v,i)=>{if(Number.isFinite(v)){let bw=Math.max(1,step*.8/series.length);g.fillRect(X(i)-step*.4+j*bw,Y(v),bw,Math.max(1,bottom-Y(v)))}});return}let run=[];function flush(){if(!run.length)return;g.beginPath();g.moveTo(X(run[0][0]),Y(run[0][1]));for(let a=1;a<run.length;a++){let [i,v]=run[a];if(m.type==='step')g.lineTo(X(i),Y(run[a-1][1]));g.lineTo(X(i),Y(v))}g.stroke();if(m.type==='area'){g.lineTo(X(run.at(-1)[0]),bottom);g.lineTo(X(run[0][0]),bottom);g.closePath();g.globalAlpha=.16;g.fill();g.globalAlpha=1}run=[]}s.forEach((v,i)=>{if(Number.isFinite(v))run.push([i,v]);else flush()});flush()});g.fillStyle=themeColor('--muted');for(let i=0;i<n;i+=Math.max(1,Math.ceil(n/5))){let l=candles?chartLabel(bars[i].t):labels[i];g.fillText(l,X(i)-Math.min(30,step/2),h-12)}}paint();c.onmousemove=null;c.onpointerleave=()=>{hoverTip.style.display='none';paint()};c.onpointermove=e=>{if(!n||!vals.length)return;let i=Math.max(0,Math.min(n-1,Math.floor((e.offsetX-left)/step))),x=X(i);paint();g.strokeStyle=themeColor('--muted');g.setLineDash([4,4]);g.beginPath();g.moveTo(x,top);g.lineTo(x,bottom);g.stroke();g.setLineDash([]);let fmt=v=>Number.isFinite(v)?v.toLocaleString('fr-FR',{maximumFractionDigits:4})+(['price','hour','day'].includes(k)?' g':''):'—';if(candles){let b=bars[i];hoverTip.textContent=chartLabel(b.t)+' · '+m.hours+'h (UTC aligné)\nO : '+fmt(b.o)+'\nH : '+fmt(b.h)+'\nL : '+fmt(b.l)+'\nC : '+fmt(b.c)+'\n'+b.n+' relevé(s) observé(s)'}else{hoverTip.textContent=labels[i]+'\n'+series.map((s,j)=>(k==='sales'?(j?'Corroborées : ':'Estimées : '):'')+fmt(s[i])).join('\n');series.forEach((s,j)=>{if(Number.isFinite(s[i])){g.fillStyle=colors[j%2];g.beginPath();g.arc(x,Y(s[i]),3,0,Math.PI*2);g.fill()}})}(id==='zoomChart'?$('chartModal'):document.body).append(hoverTip);hoverTip.style.display='block';hoverTip.style.left=Math.max(0,Math.min(e.clientX+14,innerWidth-hoverTip.offsetWidth-8))+'px';hoverTip.style.top=Math.max(0,Math.min(e.clientY+14,innerHeight-hoverTip.offsetHeight-8))+'px'}};
+graph=function(id,series,labels){let k=id==='zoomChart'?activeChart:id,c=$(id),m=modeFor(k);if(id!=='zoomChart'){chartData[id]={series,labels};c.onclick=()=>openChart(id);if(!c.previousElementSibling?.dataset.chartMode)c.before(controls(k))}let start=id==='zoomChart'?chartStart:0;if(id==='price'&&detailPriceRange){start=historyWindowStart(priceTimes,detailPriceRange);series=series.map(values=>values.slice(start));labels=labels.slice(start)}let candles=['candle','hollow','ohlc'].includes(m.type)&&k==='price',times=priceTimes.slice(start,start+labels.length),bars=candles?aggregateOHLC(times,series[0],m.hours):[];let vals=candles?bars.flatMap(b=>[b.l,b.h]):series.flat().filter(Number.isFinite),n=candles?bars.length:labels.length,w=c.clientWidth||350,h=id==='zoomChart'?420:id==='price'?250:220,ratio=devicePixelRatio||1;c.width=w*ratio;c.height=h*ratio;let g=c.getContext('2d');g.scale(ratio,ratio);let lo=Math.min(...vals),hi=Math.max(...vals);if(m.type==='bar')lo=Math.min(0,lo);if(lo===hi){lo-=Math.max(.0001,Math.abs(lo)*.01);hi+=Math.max(.0001,Math.abs(hi)*.01)}let left=65,right=w-12,top=15,bottom=h-35,step=(right-left)/Math.max(1,n),X=i=>left+(i+.5)*step,Y=v=>bottom-(v-lo)/(hi-lo)*(bottom-top),colors=[themeColor('--accent'),themeColor('--secondary')];function paint(){g.clearRect(0,0,w,h);g.font='11px system-ui';if(!vals.length){g.fillStyle=themeColor('--muted');g.fillText('Données indisponibles',20,30);return}for(let j=0;j<5;j++){let v=lo+(hi-lo)*j/4,y=Y(v);g.strokeStyle=themeColor('--line');g.beginPath();g.moveTo(left,y);g.lineTo(right,y);g.stroke();g.fillStyle=themeColor('--muted');g.fillText(v.toLocaleString('fr-FR',{maximumFractionDigits:k==='price'?4:2}),2,y)}if(candles){bars.forEach((b,i)=>{let x=X(i),bw=Math.max(1,Math.min(18,step*.65)),up=b.c>=b.o;g.strokeStyle=g.fillStyle=up?themeColor('--accent'):themeColor('--bad');g.lineWidth=1;g.beginPath();g.moveTo(x,Y(b.h));g.lineTo(x,Y(b.l));g.stroke();if(m.type==='ohlc'){g.beginPath();g.moveTo(x-bw/2,Y(b.o));g.lineTo(x,Y(b.o));g.moveTo(x,Y(b.c));g.lineTo(x+bw/2,Y(b.c));g.stroke()}else{let y=Math.min(Y(b.o),Y(b.c)),bh=Math.max(1,Math.abs(Y(b.o)-Y(b.c)));if(m.type==='hollow'&&up){g.fillStyle=themeColor('--panel');g.fillRect(x-bw/2,y,bw,bh);g.strokeRect(x-bw/2,y,bw,bh)}else g.fillRect(x-bw/2,y,bw,bh)}})}else series.forEach((s,j)=>{g.strokeStyle=g.fillStyle=colors[j%2];g.lineWidth=1.6;if(m.type==='bar'){s.forEach((v,i)=>{if(Number.isFinite(v)){let bw=Math.max(1,step*.8/series.length);g.fillRect(X(i)-step*.4+j*bw,Y(v),bw,Math.max(1,bottom-Y(v)))}});return}let run=[];function flush(){if(!run.length)return;g.beginPath();g.moveTo(X(run[0][0]),Y(run[0][1]));for(let a=1;a<run.length;a++){let [i,v]=run[a];if(m.type==='step')g.lineTo(X(i),Y(run[a-1][1]));g.lineTo(X(i),Y(v))}g.stroke();if(m.type==='area'){g.lineTo(X(run.at(-1)[0]),bottom);g.lineTo(X(run[0][0]),bottom);g.closePath();g.globalAlpha=.16;g.fill();g.globalAlpha=1}run=[]}s.forEach((v,i)=>{if(Number.isFinite(v))run.push([i,v]);else flush()});flush()});g.fillStyle=themeColor('--muted');for(let i=0;i<n;i+=Math.max(1,Math.ceil(n/5))){let l=candles?chartLabel(bars[i].t):labels[i];g.fillText(l,X(i)-Math.min(30,step/2),h-12)}}paint();c.onmousemove=null;c.onpointerleave=()=>{hoverTip.style.display='none';paint()};c.onpointermove=e=>{if(!n||!vals.length)return;let i=Math.max(0,Math.min(n-1,Math.floor((e.offsetX-left)/step))),x=X(i);paint();g.strokeStyle=themeColor('--muted');g.setLineDash([4,4]);g.beginPath();g.moveTo(x,top);g.lineTo(x,bottom);g.stroke();g.setLineDash([]);let fmt=v=>Number.isFinite(v)?v.toLocaleString('fr-FR',{maximumFractionDigits:4})+(['price','hour','day'].includes(k)?' g':''):'—';if(candles){let b=bars[i];hoverTip.textContent=chartLabel(b.t)+' · '+m.hours+'h (UTC aligné)\nO : '+fmt(b.o)+'\nH : '+fmt(b.h)+'\nL : '+fmt(b.l)+'\nC : '+fmt(b.c)+'\n'+b.n+' relevé(s) observé(s)'}else{hoverTip.textContent=labels[i]+'\n'+series.map((s,j)=>(k==='sales'?(j?'Corroborées : ':'Estimées : '):'')+fmt(s[i])).join('\n');series.forEach((s,j)=>{if(Number.isFinite(s[i])){g.fillStyle=colors[j%2];g.beginPath();g.arc(x,Y(s[i]),3,0,Math.PI*2);g.fill()}})}(id==='zoomChart'?$('chartModal'):document.body).append(hoverTip);hoverTip.style.display='block';hoverTip.style.left=Math.max(0,Math.min(e.clientX+14,innerWidth-hoverTip.offsetWidth-8))+'px';hoverTip.style.top=Math.max(0,Math.min(e.clientY+14,innerHeight-hoverTip.offsetHeight-8))+'px'}};
 const openChartOld=openChart;openChart=function(id){openChartOld(id);$('chartModeModal').replaceChildren(controls(id,true))};
 
 let tracks=[],page=0,filteredRows=[];
 function isTracked(id){return tracks.some(t=>t.market===$('market').value&&t.id===Number(id))}
 function scopeMatch(x){let v=$('scope').value;return v==='all'||(v==='tracked'&&isTracked(x.id))||(v==='default'&&watchNames.some(n=>n.toLowerCase()===x.name.toLowerCase()))||(v==='wish'&&wishes.some(w=>w.market===$('market').value&&w.id===Number(x.id)))}
 async function loadTracks(){try{let r=await fetch('/tracked');if(!r.ok)throw Error(r.status);let a=await r.json();if(Array.isArray(a))tracks=a}catch(e){alert('Suivi local indisponible : '+e.message)}}
-let trackQueue=Promise.resolve();function persistTracks(){let body=JSON.stringify(tracks);trackQueue=trackQueue.catch(()=>{}).then(async()=>{let r=await fetch('/tracked',{method:'POST',body});if(!r.ok)throw Error(r.status)});trackQueue.catch(e=>alert('Sauvegarde du suivi impossible : '+e.message));render()}
+let trackQueue=Promise.resolve();function persistTracks(){let body=JSON.stringify(tracks);trackQueue=trackQueue.catch(()=>{}).then(async()=>{let r=await fetch('/tracked',{method:'POST',body});if(!r.ok)throw Error(r.status)});trackQueue.catch(e=>alert('Sauvegarde du suivi impossible : '+e.message));render();renderDetailWatch()}
 function trackOne(x){if(!isTracked(x.id))tracks.push({id:Number(x.id),name:x.name,market:$('market').value})}
 function toggleTrack(id){let x=rows.find(x=>Number(x.id)===Number(id));if(!x)return;if(isTracked(id))tracks=tracks.filter(t=>!(t.market===$('market').value&&t.id===Number(id)));else trackOne(x);persistTracks()}
 function trackVisible(){if(!filteredRows.length)return;if(!confirm('Suivre les '+filteredRows.length+' résultats filtrés ?'))return;filteredRows.forEach(trackOne);persistTracks()}
@@ -123,7 +589,7 @@ function themeColor(k){return getComputedStyle(document.documentElement).getProp
 function saveUI(){fetch('/preferences',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(prefs)}).then(r=>{if(!r.ok)throw Error(r.status)}).catch(e=>console.error('Preferences save failed',e))}
 function applyUI(){document.documentElement.dataset.theme=prefs.theme;document.body.classList.toggle('compact',prefs.compact);$('theme').value=prefs.theme;$('compact').checked=prefs.compact;saveUI();for(let [id,d] of Object.entries(chartData)){if(id!=='zoomChart'&&$(id)&&$(id).offsetWidth)graph(id,d.series,d.labels)}if($('chartModal').open&&activeChart)drawZoom()}
 const columnLabels=['Item','Catégorie','Sous-catégorie','Rareté','Niv.','Prix g','Médiane 7j g','Stock','Ventes estim.','Corroborées','Δ 24h','Profondeur 5%','ROI médiane','Signal'];
-function applyColumns(){let table=$('table').querySelector('table');if(!table)return;for(let row of table.rows){Array.from(row.cells).forEach((cell,i)=>{cell.style.display=i&&prefs.hidden.includes(i)?'none':'';if(row.parentElement.tagName==='TBODY'&&(i===11-1||i===12)){let n=parseFloat(cell.textContent);cell.classList.toggle('positive',n>0);cell.classList.toggle('negative',n<0)}})}}
+function applyColumns(){let table=$('table').querySelector('table');if(!table)return;for(let row of table.rows){Array.from(row.cells).forEach(cell=>{const i=Number(cell.dataset.column);cell.style.display=i&&prefs.hidden.includes(i)?'none':'';if(row.parentElement.tagName==='TBODY'&&(i===11-1||i===12)){let n=parseFloat(cell.textContent);cell.classList.toggle('positive',n>0);cell.classList.toggle('negative',n<0)}})}}
 function columnControls(){$('columnOptions').replaceChildren(...columnLabels.slice(1).map((name,j)=>{let i=j+1,l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=!prefs.hidden.includes(i);c.onchange=()=>{prefs.hidden=prefs.hidden.filter(x=>x!==i);if(!c.checked)prefs.hidden.push(i);saveUI();applyColumns()};l.append(c,' '+name);return l}))}
 const baseRender=render;render=function(){let el=$('table'),left=el.scrollLeft,top=el.scrollTop;baseRender();applyColumns();el.scrollLeft=left;el.scrollTop=top};
 const baseShow=show;show=function(id){baseShow(id);document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('active',b.getAttribute("onclick")?.startsWith("show('"+id+"')")===true));if(id==='detail')requestAnimationFrame(()=>{for(let [k,d] of Object.entries(chartData))if(k!=='zoomChart'&&$(k)&&$(k).offsetWidth)graph(k,d.series,d.labels)})};
@@ -238,9 +704,299 @@ const uxPages=['dashboard','craftIntelPage'];
 const uxOldPages=['screen','detail','portfolio','craft','wishlist','guide','pulse','settings','sector','alerts','paper'];
 let uxCurrent='dashboard';
 const uxShow=show;
-show=function(id){if(![...uxPages,...uxOldPages].includes(id))return;uxCurrent=id;if(uxPages.includes(id)){for(const k of uxOldPages)$(k).hidden=true;for(const k of uxPages)$(k).hidden=k!==id;}else{for(const k of uxPages)$(k).hidden=true;uxShow(id);}for(const b of document.querySelectorAll('nav button')){let active=b.dataset.page===id;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}if(id==='dashboard')renderDashboard();window.scrollTo(0,0);};
+show=function(id){if(![...uxPages,...uxOldPages].includes(id))return;uxCurrent=id;if(uxPages.includes(id)){for(const k of uxOldPages)$(k).hidden=true;for(const k of uxPages)$(k).hidden=k!==id;}else{for(const k of uxPages)$(k).hidden=true;uxShow(id);}for(const b of document.querySelectorAll('nav button')){let active=b.dataset.page===id;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}if(id==='dashboard')renderDashboard();if(id==='screen')renderMarketPreview();if(id==='detail')renderDetailWatch();window.scrollTo(0,0);};
 function mountWorkspace(d,id){d.style.cssText='';d.className='workspace';$(id).replaceChildren(d);show(id);d.firstChild.textContent='Retour au tableau de bord';}
-function renderDashboard(){const m=$('market').value;const a=portfolioEngine(positions,portfolioTrades,m,new Map(rows.map(x=>[Number(x.id),x])));const fmt=x=>Number.isFinite(x)?x.toLocaleString('fr-FR',{maximumFractionDigits:2,minimumFractionDigits:2})+' g':'—';const ready=portfolioReady;const values=[['Objets cotés',rows.length?rows.length.toLocaleString('fr-FR'):'—'],['Capital engagé',ready?fmt(a.cost):'—'],['Valeur nette cotée',ready&&a.markedCost>0?fmt(a.value):'—'],['P&L latent (cotés)',ready&&a.markedCost>0?fmt(a.latent):'—'],['P&L réalisé',ready?fmt(a.realized):'—']];$('dashKpis').innerHTML=values.map(([k,v])=>`<div><small>${k}</small><strong>${v}</strong></div>`).join('');let opp=rows.filter(x=>signal(x)==='Achat à étudier').sort((a,b)=>b.m7/b.ask-a.m7/a.ask).slice(0,6);$('dashOpp').innerHTML=opp.length?'<table><thead><tr><th>Objet</th><th>ROI hypothétique</th></tr></thead><tbody>'+opp.map(x=>`<tr><td><button class="item-link" onclick="detail(${Number(x.id)})">${esc(x.name)}</button></td><td class="good">${(100*(.95*x.m7/x.ask-1)).toFixed(1)} %</td></tr>`).join('')+'</tbody></table>':'<p class="muted">Aucun signal disponible selon les critères actuels.</p>';$('dashExposure').innerHTML=a.groups.length?a.groups.slice(0,5).map(g=>`<div class="exposure-row"><span>${esc(g.name)}</span><div class="exposure-track"><i style="width:${g.exposure}%"></i></div><b>${g.exposure.toFixed(1)} %</b></div>`).join('')+`<p class="muted">${a.groups.length} objets · ${fmt(a.markedCost)} de capital coté sur ${fmt(a.cost)}</p>`:'<p class="muted">Aucune position enregistrée pour ce marché.</p>';let w=Array.isArray(wishes)?wishes.filter(x=>x.market===m):[];$('dashWish').innerHTML=w.length?'<table><tbody>'+w.slice(0,6).map(x=>{let r=rows.find(y=>Number(y.id)===Number(x.id));return `<tr><td><button class="item-link" onclick="detail(${Number(x.id)})">${esc(r?.name||x.name||itemDisplayName(x.id))}</button></td><td>${r?gold(r.ask)+' g':'—'}</td></tr>`}).join('')+'</tbody></table>':'<p class="muted">Aucun objet suivi dans cette wishlist.</p>';}
+function renderDashboard() {
+  const marketKey = $('market').value;
+  const quotes = new Map(rows.map(item => [Number(item.id), item]));
+  const portfolio = portfolioEngine(positions, portfolioTrades, marketKey, quotes);
+  const format = value => Number.isFinite(value)
+    ? value.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' g'
+    : '—';
+  const values = [
+    ['Objets cotés', rows.length ? num(rows.length) : '—'],
+    ['Capital engagé', portfolioReady ? format(portfolio.cost) : '—'],
+    ['Valeur nette cotée', portfolioReady && portfolio.markedCost > 0 ? format(portfolio.value) : '—'],
+    ['P&L latent (cotés)', portfolioReady && portfolio.markedCost > 0 ? format(portfolio.latent) : '—', portfolio.latent],
+    ['P&L réalisé', portfolioReady ? format(portfolio.realized) : '—', portfolio.realized]
+  ];
+  $('dashKpis').innerHTML = values.map(([label, value, signed]) => {
+    const color = value === '—' ? '' : signed > 0 ? 'good' : signed < 0 ? 'bad' : '';
+    return '<div><small>' + label + '</small><strong class="' + color + '">' + value + '</strong></div>';
+  }).join('');
+
+  const opportunities = rows.filter(item => signal(item) === 'Achat à étudier')
+    .sort((a, b) => b.m7 / b.ask - a.m7 / a.ask).slice(0, 6);
+  if (!quotes.has(dashPreviewId)) dashPreviewId = Number(opportunities[0]?.id ?? rows[0]?.id) || null;
+  $('dashOpp').innerHTML = opportunities.length
+    ? '<div class="opportunity-list">' + opportunities.map(item => {
+      const id = Number(item.id);
+      const roi = 100 * (.95 * item.m7 / item.ask - 1);
+      return '<button type="button" data-opportunity="' + id + '" aria-pressed="' + (id === dashPreviewId) + '"><span>' +
+        esc(item.name) + '</span><strong class="good">+' + roi.toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' %</strong></button>';
+    }).join('') + '</div>'
+    : '<p class="muted">Aucune opportunité selon les critères du marché.</p>';
+  for (const button of $('dashOpp').querySelectorAll('[data-opportunity]')) {
+    button.onclick = () => {
+      dashPreviewId = Number(button.dataset.opportunity);
+      for (const option of $('dashOpp').querySelectorAll('[data-opportunity]')) option.setAttribute('aria-pressed', Number(option.dataset.opportunity) === dashPreviewId);
+      setHistoryPreview(dashboardPreview, quotes.get(dashPreviewId), true);
+    };
+  }
+  $('dashExposure').innerHTML = portfolio.groups.length
+    ? portfolio.groups.slice(0, 5).map(group => '<div class="exposure-row"><span>' + esc(group.name) +
+      '</span><div class="exposure-track" aria-hidden="true"><i style="width:' + group.exposure + '%"></i></div><b>' +
+      group.exposure.toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' %</b></div>').join('') +
+      '<p class="muted">' + portfolio.groups.length + (portfolio.groups.length === 1 ? ' objet · ' : ' objets · ') + format(portfolio.markedCost) + ' de capital coté sur ' + format(portfolio.cost) + '</p>'
+    : '<p class="muted">Aucune position enregistrée pour ce marché.</p>';
+  const wishlist = wishes.filter(wish => wish.market === marketKey).slice(0, 6);
+  $('dashWish').innerHTML = wishlist.length
+    ? '<table aria-label="Objets de la wishlist"><tbody>' + wishlist.map(wish => {
+      const id = Number(wish.id);
+      const quote = quotes.get(id);
+      return '<tr><td><button class="item-link" onclick="detail(' + id + ')">' + esc(quote?.name || wish.name || itemDisplayName(id)) +
+        '</button></td><td>' + (quote ? gold(quote.ask) + ' g' : '—') + '</td></tr>';
+    }).join('') + '</tbody></table>'
+    : '<p class="muted">Aucun objet suivi dans cette wishlist.</p>';
+  setHistoryPreview(dashboardPreview, quotes.get(dashPreviewId));
+}
+
+const historyRanges = [[24, '24 h'], [168, '7 j'], [0, 'Tout']];
+const quoteFormat = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+function quotePrice(copper) {
+  return Number.isFinite(copper) ? quoteFormat.format(copper / 10000) : '—';
+}
+
+let detailPriceRange = 168;
+let marketPreviewId = null;
+let dashPreviewId = null;
+let marketRowsOnPage = [];
+
+function historyWindowStart(times, hours) {
+  const latest = times.findLast(Number.isFinite);
+  if (!hours || latest === undefined) return 0;
+  const start = times.findIndex(time => time >= latest - hours * 3600000);
+  return Math.max(0, start);
+}
+
+function setRangeControls(group, hours, change) {
+  for (const [value, label] of historyRanges) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.hours = value;
+    button.textContent = label;
+    button.setAttribute('aria-pressed', value === hours);
+    button.onclick = () => {
+      for (const sibling of group.children) sibling.setAttribute('aria-pressed', sibling === button);
+      change(value);
+    };
+    group.append(button);
+  }
+}
+
+function createHistoryPreview(root, placeholder) {
+  const view = {
+    name: root.querySelector('[data-preview-name]'),
+    status: root.querySelector('[data-preview-status]'),
+    plot: root.querySelector('[data-preview-plot]'),
+    periods: root.querySelector('[data-preview-periods]'),
+    open: root.querySelector('[data-preview-open]'),
+    quotes: root.querySelector('[data-preview-quotes]'),
+    placeholder,
+    range: 168,
+    key: null
+  };
+  setRangeControls(view.periods, view.range, hours => {
+    view.range = hours;
+    drawHistoryPreview(view);
+  });
+  view.open.onclick = () => detail(view.item.id);
+  new ResizeObserver(() => drawHistoryPreview(view)).observe(view.plot);
+  return view;
+}
+
+async function setHistoryPreview(view, item, retry = false) {
+  const marketKey = $('market').value;
+  const key = item && marketKey ? marketKey + '/' + Number(item.id) : null;
+  view.item = item;
+  view.name.textContent = item?.name || view.placeholder;
+  view.open.hidden = !key;
+  if (view.quotes) {
+    view.quotes.hidden = !key;
+    view.quotes.querySelector('[data-quote-price]').textContent = quotePrice(item?.ask);
+    view.quotes.querySelector('[data-quote-median]').textContent = quotePrice(item?.m7);
+    view.quotes.querySelector('[data-quote-stock]').textContent = num(item?.listed);
+  }
+  if (key && key === view.key) {
+    const state = view.status.dataset.state;
+    if (state === 'loading' || (state === 'error' && !retry) ||
+        (view.samples && Date.now() - historyCache.get(key)?.time < 3600000)) return;
+  }
+  const request = {};
+  view.request = request;
+  view.key = key;
+  view.samples = null;
+  view.plot.replaceChildren();
+  view.periods.hidden = true;
+  view.status.hidden = false;
+  view.status.dataset.state = key ? 'loading' : '';
+  view.status.textContent = key ? 'Chargement de l’historique…' : 'Sélectionnez un objet coté pour voir son historique.';
+  if (!key) return;
+  try {
+    const { series } = await readItemHistory(marketKey, Number(item.id));
+    if (view.request !== request || $('market').value !== marketKey) return;
+    view.samples = series.t.map((value, i) => {
+      const timestamp = brokerMillis(value);
+      const copper = series.ask[i];
+      return { timestamp, price: Number.isFinite(copper) && copper > 0 ? copper / 10000 : null };
+    }).filter(sample => Number.isFinite(sample.timestamp)).sort((a, b) => a.timestamp - b.timestamp);
+    view.status.dataset.state = '';
+    view.periods.hidden = !view.samples.some(sample => sample.price !== null);
+    drawHistoryPreview(view);
+  } catch {
+    if (view.request !== request || $('market').value !== marketKey) return;
+    view.status.dataset.state = 'error';
+    view.status.textContent = 'Historique indisponible.';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = 'Réessayer';
+    button.onclick = () => setHistoryPreview(view, item, true);
+    view.status.append(' ', button);
+  }
+}
+
+function drawHistoryPreview(view) {
+  if (!view.samples) return;
+  const width = view.plot.clientWidth;
+  if (width < 135) return;
+  const start = historyWindowStart(view.samples.map(sample => sample.timestamp), view.range);
+  const samples = view.samples.slice(start);
+  const values = samples.map(sample => sample.price).filter(Number.isFinite);
+  view.status.hidden = values.length > 0;
+  if (!values.length) {
+    view.status.textContent = 'Aucun prix disponible sur cette période.';
+    view.plot.replaceChildren();
+    return;
+  }
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const chart = document.createElementNS(svgNS, 'svg');
+  const height = view.quotes ? 126 : 145;
+  const left = 44, right = width - 8, top = 10, bottom = height - 23;
+  const first = samples[0].timestamp, last = samples.at(-1).timestamp;
+  const low = Math.min(...values), high = Math.max(...values);
+  const padding = (high - low || Math.max(low * .02, .0001)) * .2;
+  const min = low - padding, max = high + padding;
+  const x = time => first === last ? (left + right) / 2 : left + (time - first) / (last - first) * (right - left);
+  const y = price => bottom - (price - min) / (max - min) * (bottom - top);
+  chart.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+  chart.setAttribute('class', 'preview-line');
+  chart.setAttribute('role', 'img');
+  chart.setAttribute('aria-label', 'Prix minimum de ' + view.item.name + ' en or, entre ' +
+    low.toLocaleString('fr-FR') + ' et ' + high.toLocaleString('fr-FR') + ' g');
+  function mark(tag, attrs, label) {
+    const node = document.createElementNS(svgNS, tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    if (label !== undefined) node.textContent = label;
+    chart.append(node);
+  }
+  for (const value of [...new Set([low, (low + high) / 2, high])]) {
+    const at = y(value);
+    mark('line', { class: 'chart-rule', x1: left, x2: right, y1: at, y2: at });
+    mark('text', { x: left - 6, y: at + 4, 'text-anchor': 'end' }, value.toLocaleString('fr-FR', { maximumFractionDigits: 3 }));
+  }
+  let path = '', next = 'M';
+  for (const sample of samples) {
+    if (sample.price === null) {
+      next = 'M';
+      continue;
+    }
+    path += next + x(sample.timestamp).toFixed(2) + ' ' + y(sample.price).toFixed(2);
+    next = ' L';
+  }
+  mark('path', { d: path, fill: 'none', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+  const latest = samples.findLast(sample => sample.price !== null);
+  mark('circle', { cx: x(latest.timestamp), cy: y(latest.price), r: 3, fill: 'currentColor' });
+  const formatTime = timestamp => new Date(timestamp).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' });
+  mark('text', { x: left, y: height - 5 }, formatTime(first));
+  if (first < last) mark('text', { x: right, y: height - 5, 'text-anchor': 'end' }, formatTime(last));
+  view.plot.replaceChildren(chart);
+}
+
+function renderMarketPreview(retry = false) {
+  const item = marketRowsOnPage.find(row => Number(row.id) === marketPreviewId);
+  setHistoryPreview(marketPreview, item, retry);
+}
+
+function selectMarketPreview(id) {
+  if (!marketRowsOnPage.some(item => Number(item.id) === id)) return;
+  marketPreviewId = id;
+  for (const row of $('table').querySelectorAll('[data-market-item]')) {
+    const selected = Number(row.dataset.marketItem) === id;
+    row.dataset.selected = selected;
+    row.querySelector('.market-object').setAttribute('aria-pressed', selected);
+  }
+  renderMarketPreview(true);
+  if (window.matchMedia('(max-width: 750px)').matches) $('marketPreview').scrollIntoView({ block: 'nearest' });
+}
+
+function renderDetailWatch() {
+  const marketKey = $('market').value;
+  const list = $('detailWatch');
+  const currentFocus = list.contains(document.activeElement) ? document.activeElement.dataset.watchId : null;
+  const linked = tracks.filter(track => track.market === marketKey);
+  const panel = linked.map(track => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = track.name || itemDisplayName(track.id);
+    button.dataset.watchId = track.id;
+    button.setAttribute('aria-pressed', Number(track.id) === selected);
+    button.onclick = () => detail(track.id);
+    const quote = rows.find(item => Number(item.id) === Number(track.id));
+    if (quote?.ask != null) {
+      const price = document.createElement('small');
+      price.textContent = quotePrice(quote.ask) + ' g';
+      button.append(price);
+    }
+    return button;
+  });
+  if (!panel.length) {
+    const message = document.createElement('p');
+    message.className = 'muted';
+    message.textContent = 'Aucun objet suivi sur ce marché.';
+    panel.push(message);
+  }
+  list.replaceChildren(...panel);
+  panel.find(button => button.dataset.watchId === currentFocus)?.focus({ preventScroll: true });
+
+  const current = rows.some(item => Number(item.id) === selected);
+  const tracked = current && isTracked(selected);
+  $('detailTrack').disabled = !current;
+  $('detailTrack').setAttribute('aria-pressed', tracked);
+  $('detailTrack').textContent = tracked ? '★ Retirer du suivi' : '☆ Suivre cet objet';
+}
+
+const dashboardPreview = createHistoryPreview($('dashPreview'), 'Historique du prix minimum');
+const marketPreview = createHistoryPreview($('marketPreview'), 'Aperçu de l’objet');
+setRangeControls($('detailPricePeriods'), detailPriceRange, range => {
+  detailPriceRange = range;
+  const data = chartData.price;
+  if (data) graph('price', data.series, data.labels);
+});
+$('detailTrack').onclick = () => toggleTrack(selected);
+$('openPriceChart').onclick = () => openChart('price');
+let detailChartWidth = 0;
+const analysisMain = document.querySelector('.analysis-main');
+new ResizeObserver(() => {
+  const width = analysisMain.clientWidth;
+  if (!width || width === detailChartWidth || $('detailContent').hidden) return;
+  detailChartWidth = width;
+  for (const id of ['price', 'stock', 'sales', 'hour', 'day']) {
+    const data = chartData[id];
+    if (data) graph(id, data.series, data.labels);
+  }
+}).observe(analysisMain);
+
+
 const nav=document.querySelector('nav');const navOld=[...nav.querySelectorAll('button')];for(const b of navOld){let match=b.getAttribute('onclick')?.match(/show\('([^']+)'\)/);if(match)b.dataset.page=match[1];}const navGroups=[['Vue générale',[['dashboard','Tableau de bord'],['screen','Marché'],['detail','Analyse item'],['wishlist','Wishlist'],['pulse','Market Pulse'],['sector','Secteurs']]],['Analyse',[['craft','Crafts'],['craftIntelPage','Craft Intelligence',craftIntelButton]]],['Capital & stratégies',[['portfolio','Portefeuille'],['paper','Paper trading'],]],['Système',[['alerts','Alertes'],['guide','Guide'],['settings','Paramètres']]]];for(const [group,items] of navGroups){let h=document.createElement('div');h.className='nav-group';h.textContent=group;nav.append(h);for(const [id,label,existing] of items){let b=existing||navOld.find(x=>x.dataset.page===id)||document.createElement('button');if(id==='dashboard')b.onclick=()=>show(id);b.dataset.page=id;b.textContent=label;b.style.cssText='';nav.append(b);}}let learning=nav.querySelector('label');if(learning)nav.append(learning);nav.setAttribute('aria-label','Navigation principale');
 const uxLoadWishes=loadWishes;loadWishes=async function(){await uxLoadWishes();if(uxCurrent==='dashboard')renderDashboard();};const uxRefresh=refresh;refresh=async function(){await uxRefresh();if(uxCurrent==='dashboard')renderDashboard();};const uxMarketChange=$('market').onchange;$('market').onchange=function(){if(uxPages.includes(uxCurrent)&&uxCurrent!=='dashboard')show('dashboard');uxMarketChange();if(uxCurrent==='dashboard')renderDashboard();};
 $('credits').parentElement.append($('credits'));show('dashboard');
