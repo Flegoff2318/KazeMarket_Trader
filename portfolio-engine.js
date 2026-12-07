@@ -1,0 +1,9 @@
+function portfolioEngine(positions, trades, market, quotes, now=Date.now()) {
+ const groups=new Map(); let realized=0, invalid=0;
+ for(const p of positions){if(p.market!==market)continue;if(!Number.isSafeInteger(p.id)||p.id<=0||!Number.isSafeInteger(p.q)||p.q<=0||!Number.isFinite(p.p)||p.p<=0){invalid++;continue}let g=groups.get(p.id)||{id:p.id,q:0,cost:0};g.q+=p.q;g.cost+=p.q*p.p;groups.set(p.id,g)}
+ for(const t of trades)if(t.market===market&&Number.isFinite(t.profit))realized+=t.profit;
+ let cost=0, markedCost=0, value=0;for(const g of groups.values()){g.avg=g.cost/g.q;let x=quotes.get(g.id);g.name=x?.name||String(g.id);g.ask=Number.isFinite(x?.ask)&&x.ask>0?x.ask/10000:null;g.net=g.ask===null?null:g.q*g.ask*.95;g.latent=g.net===null?null:g.net-g.cost;cost+=g.cost;if(g.net!==null){markedCost+=g.cost;value+=g.net}}
+ return {groups:[...groups.values()].map(g=>({...g,exposure:cost?100*g.cost/cost:0})).sort((a,b)=>b.cost-a.cost),cost,markedCost,value,latent:value-markedCost,realized,invalid};
+}
+function portfolioSale(positions,market,id,q,price){if(!Number.isSafeInteger(id)||id<=0||!Number.isSafeInteger(q)||q<=0||!Number.isFinite(price)||price<=0)throw Error('Vente invalide');let lots=positions.filter(p=>p.market===market&&p.id===id);if(lots.some(p=>!Number.isSafeInteger(p.q)||p.q<=0||!Number.isFinite(p.p)||p.p<=0))throw Error('Position invalide');let total=lots.reduce((s,p)=>s+p.q,0),cost=lots.reduce((s,p)=>s+p.q*p.p,0);if(q>total)throw Error('Quantité supérieure au stock');let avg=cost/total,remaining=total-q;let next=positions.filter(p=>!(p.market===market&&p.id===id));if(remaining)next.push({market,id,q:remaining,p:avg});return {positions:next,trade:{market,id,q,price,cost:q*avg,profit:q*(price*.95-avg),date:new Date().toISOString()}}}
+if(typeof module!=='undefined')module.exports={portfolioEngine,portfolioSale};

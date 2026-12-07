@@ -1,0 +1,3 @@
+const assert=require('node:assert/strict'),engine=require('./craft-engine');
+const recipes=[{item:2,qty:3,r:[[1,2]],name:'intermediate'},{item:3,qty:1,r:[[2,4]],name:'final'},{item:1,qty:1,r:[[3,1]],name:'cycle'}];
+let e=engine(recipes,new Map([[1,{ask:100}],[2,{ask:200}],[3,{ask:1000}]]),{}),x=e.evaluate(recipes[1]);assert.equal(x.cost,400);assert.equal(x.directCost,800);assert.equal(x.profit,550);assert.equal(e.evaluate(recipes[1],2).cost,600);assert.equal(engine(recipes,new Map([[3,{ask:1000}]]),{}).evaluate(recipes[1]).cost,4000);assert.equal(engine(recipes.slice(0,2),new Map([[3,{ask:1000}]]),{}).evaluate(recipes[1]),null);assert.equal(e.evaluate(recipes[1],0),null);console.log('craft tests OK');

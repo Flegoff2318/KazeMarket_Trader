@@ -1,0 +1,47 @@
+# Build and release output
+*.exe
+*.dll
+*.msi
+*.msix
+*.syso
+*.test
+*.zip
+*.7z
+*.tar.gz
+/dist/
+/bin/
+/SHA256SUMS.txt
+/SHA512SUMS.txt
+
+# Local tooling and legacy distribution notes
+/.onboarding/
+/README.txt
+node_modules/
+coverage.out
+*.log
+*.tmp
+
+# Local configuration, credentials, and application data
+.env
+.env.*
+*.local
+*.local.json
+*.pem
+*.key
+*.pfx
+*.p12
+portfolio.json
+wishlist.json
+tracked.json
+preferences.json
+*.json.bak
+/KazeMarketTrader/
+/KazeMarketPortableBackups/
+/exports/
+/kazemarket-*.csv
+
+# Editor and OS files
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
