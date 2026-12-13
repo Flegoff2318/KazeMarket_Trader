@@ -21,7 +21,57 @@ body{font-family:Segoe UI,system-ui,sans-serif;line-height:1.5}header{position:s
 
 /* UI consistency: item navigation is distinct from actions and sort controls. */
 button.item-link,button.sort-link{background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;padding:4px 6px!important;min-height:0!important;color:var(--text, var(--fg))!important;font:inherit;text-align:left;white-space:normal;overflow-wrap:anywhere;max-width:100%;border-radius:5px;cursor:pointer}
-button.item-link:hover,button.sort-link:hover{background:var(--panel)!important;text-decoration:underline;border-color:var(--muted)!important}button.item-link:focus-visible,button.sort-link:focus-visible{outline:2px solid #65d9c7;outline-offset:2px}button.sort-link{font-weight:600;white-space:normal} .ux-tag{display:inline-block;margin:3px 6px;padding:2px 6px;border:1px solid var(--muted);border-radius:5px;font-size:11px;vertical-align:middle}.wish-overview{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;padding:8px 0 12px}.wish-overview strong{font-size:1.2rem}.wish-overview span{color:var(--muted)}.wish-top{gap:12px}.wish-details summary{padding:8px 0;cursor:pointer}#pulseGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}#pulseGrid>div{min-width:0;padding:14px}#pulseGrid table{table-layout:fixed;width:100%}#pulseGrid td:first-child{width:62%;text-align:left}#pulseGrid td:last-child{width:38%;text-align:right;white-space:normal;font-variant-numeric:tabular-nums}#pulseGrid td:last-child strong,#pulseGrid td:last-child small{display:block;line-height:1.5}#pulseGrid td:last-child small{color:var(--muted);font-size:11px}#pulseGrid td{padding:8px 6px}#pulseGrid h3{min-height:2.5em;margin-bottom:8px}#craftIntelPage summary{cursor:pointer;padding:4px 6px} .workspace .results{overflow-x:auto}
+button.item-link:hover,button.sort-link:hover{background:var(--panel)!important;text-decoration:underline;border-color:var(--muted)!important}button.item-link:focus-visible,button.sort-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button.sort-link{font-weight:600;white-space:normal} .ux-tag{display:inline-block;margin:3px 6px;padding:2px 6px;border:1px solid var(--muted);border-radius:5px;font-size:11px;vertical-align:middle}.wish-overview{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;padding:8px 0 12px}.wish-overview strong{font-size:1.2rem}.wish-overview span{color:var(--muted)}.wish-top{gap:12px}.wish-details summary{padding:8px 0;cursor:pointer}#pulseGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}#pulseGrid>div{min-width:0;padding:14px}#pulseGrid table{table-layout:fixed;width:100%}#pulseGrid td:first-child{width:62%;text-align:left}#pulseGrid td:last-child{width:38%;text-align:right;white-space:normal;font-variant-numeric:tabular-nums}#pulseGrid td:last-child strong,#pulseGrid td:last-child small{display:block;line-height:1.5}#pulseGrid td:last-child small{color:var(--muted);font-size:11px}#pulseGrid td{padding:8px 6px}#pulseGrid h3{min-height:2.5em;margin-bottom:8px}#craftIntelPage summary{cursor:pointer;padding:4px 6px} .workspace .results{overflow-x:auto}
+
+/* Craft analysis cards */
+#craftIntelPage .craft-recipe-workspace { padding:clamp(12px,2vw,24px); }
+.craft-controls { display:flex; flex-wrap:wrap; align-items:end; gap:9px; }
+.craft-controls label { display:grid; gap:4px; min-width:0; color:var(--muted); }
+.craft-controls label.craft-toggle { display:flex; align-items:center; gap:5px; padding:8px 0; color:var(--fg); }
+.craft-controls input,.craft-controls select { margin:0; }
+.craft-controls input[type=number] { width:88px; }
+.craft-controls input[type=search] { width: min(230px,100%); }
+.craft-result-status { margin:10px 0; min-height:1.5em; }
+.craft-card-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr)); gap:10px; align-items:start; }
+.craft-recipe-card { min-width:0; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:12px; }
+.craft-recipe-card h3 { margin:0; font-size:17px; overflow-wrap:anywhere; }
+.craft-recipe-card > p { margin:2px 0 9px; }
+.craft-recipe-card dl { display:grid; gap:6px; margin:0 0 8px; }
+.coin-amount { display:inline; font-variant-numeric:tabular-nums; }
+.coin-unit { display:inline-flex; align-items:center; gap:2px; white-space:nowrap; }
+.coin-unit + .coin-unit { margin-inline-start:.35em; }
+.coin-unit img { display:block; object-fit:contain; flex:none; }
+.coin-axis { display:flex; align-items:center; justify-content:end; height:100%; font-size:10px; white-space:nowrap; color:var(--muted); }
+.coin-axis img { width:10px; height:10px; }
+.coin-axis-centered { justify-content:center; font-size:8px; }
+.coin-axis-centered img { width:8px; height:8px; }
+.chart-tooltip { position:fixed; z-index:9999; pointer-events:none; padding:8px 10px; border:1px solid var(--accent); border-radius:8px; white-space:pre-line; display:none; background:var(--panel); color:var(--fg); }
+.cycle-panel { margin-block:14px; }
+.cycle-panel h3, .cycle-panel h4 { margin:0; }
+.cycle-panel h4 { margin-bottom:8px; }
+.cycle-panel .grid > div { min-width:0; }
+.cycle-panel table { width:100%; }
+.craft-primary-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.craft-secondary-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.craft-primary-metrics div { min-width:0; padding:6px 8px; border-radius:6px; background:var(--panel); }
+.craft-primary-metrics div:last-child { grid-column:1 / -1; }
+.craft-primary-metrics dd { font-weight:650; }
+.craft-recipe-card dt { color:var(--muted); font-size:12px; }
+.craft-recipe-card dd { margin:0; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+.craft-chain { border-top:1px solid var(--line); }
+.craft-chain summary { padding:6px 0; overflow-wrap:anywhere; }
+.craft-chain summary small { font-weight:400; }
+.craft-chain ul { padding:0; margin:0; list-style:none; }
+.craft-chain li { display:grid; grid-template-columns:minmax(104px,1fr) minmax(0,2fr) auto; align-items:baseline; gap:6px; padding:5px 0; border-top:1px solid var(--line); }
+.craft-chain li:last-child { padding-bottom:0; }
+.craft-step-name { min-width:0; overflow-wrap:anywhere; }
+.craft-step-name small { display:block; font-size:11px; }
+.craft-action { color:var(--muted); overflow-wrap:anywhere; }
+.craft-quantity { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.craft-calculation-notes { margin-top:12px; }
+#table .market-preview-button { border-color:transparent; padding:4px 6px; background:transparent; }
+#table .market-preview-button:hover { background:var(--control); }
+#table .market-preview-button[aria-pressed=true] { border-color:var(--accent); color:var(--accent); }
 
 /* Obsidian Atlas desktop workspace */
 .app-header { gap:8px 14px; padding:10px 18px; min-height:58px; box-shadow:none; }
@@ -52,7 +102,7 @@ button.item-link:hover,button.sort-link:hover{background:var(--panel)!important;
 .opportunity-list button,.watch-list button { width:100%; min-width:0; padding:6px 8px; background:transparent; color:var(--fg); border:1px solid transparent; text-align:left; overflow-wrap:anywhere; }
 .opportunity-list button { display:flex; justify-content:space-between; gap:8px; }
 .opportunity-list strong { font-variant-numeric:tabular-nums; white-space:nowrap; }
-.opportunity-list button[aria-pressed="true"],.watch-list button[aria-pressed="true"],#table .market-object[aria-pressed="true"] { background:var(--control); border-color:var(--accent); color:var(--accent); }
+.opportunity-list button[aria-pressed="true"],.watch-list button[aria-pressed="true"],#table tr[data-selected="true"] .market-object { background:var(--control); border-color:var(--accent); color:var(--accent); }
 .watch-list button:hover,.opportunity-list button:hover,#table .market-object:hover { background:var(--control); }
 .chart-window { display:flex; flex-wrap:wrap; gap:4px; }
 .chart-window button { padding:4px 7px; white-space:nowrap; }
@@ -127,7 +177,7 @@ button.item-link:hover,button.sort-link:hover{background:var(--panel)!important;
     </section>
     <section id="dashPreview" class="polish-panel dash-history">
       <div class="panel-heading">
-        <div><h3 data-preview-name>Historique du prix minimum</h3><p class="muted">TK.GG · Prix en g</p></div>
+        <div><h3 data-preview-name>Historique du prix minimum</h3><p class="muted">TK.GG</p></div>
         <div class="chart-window" role="group" aria-label="Période de l’historique" data-preview-periods hidden></div>
       </div>
       <p class="preview-status" data-preview-status role="status"></p>
@@ -210,19 +260,40 @@ button.item-link:hover,button.sort-link:hover{background:var(--panel)!important;
       <div id="info" class="preview-status" role="status">Choisissez un objet dans le marché ou dans les objets suivis.</div>
       <section id="detailContent" class="polish-panel" hidden>
         <dl class="item-quotes">
-          <div><dt>Prix minimum (g)</dt><dd id="detailQuotePrice">—</dd></div>
-          <div><dt>Médiane 7 j (g)</dt><dd id="detailQuoteMedian">—</dd></div>
+          <div><dt>Prix minimum</dt><dd id="detailQuotePrice">—</dd></div>
+          <div><dt>Médiane 7 j</dt><dd id="detailQuoteMedian">—</dd></div>
           <div><dt>Stock affiché</dt><dd id="detailQuoteStock">—</dd></div>
         </dl>
         <div class="toolbar"><button type="button" id="detailTrack">Suivre</button><button onclick="addWish(selected)">☆ Ajouter à la wishlist</button></div>
         <div class="polish-panel detail-price"><div class="panel-heading"><h3>Historique du prix minimum (g)</h3><button type="button" id="openPriceChart">Agrandir le graphique</button></div><div id="detailPricePeriods" class="chart-window" role="group" aria-label="Période du prix"></div><canvas id="price" role="img" aria-label="Historique du prix minimum"></canvas><div class="toolbar"><label>Moyenne mobile (relevés) <select id="maPeriod" onchange="chartExtras()"><option>5</option><option>20</option><option>50</option></select></label><button onclick="chartExtras()">Calculer</button></div><div id="maResult"></div></div>
-        <div class="grid"><div><h3>Stock</h3><canvas id="stock"></canvas></div><div><h3>Ventes estimées / corroborées</h3><canvas id="sales"></canvas></div><div><h3>Cycle horaire (heure locale)</h3><canvas id="hour"></canvas></div><div><h3>Cycle hebdomadaire</h3><canvas id="day"></canvas></div></div><h3>Projections 2–24h</h3><div id="forecast"></div><details><summary>Indicateurs et notes</summary><button onclick="indicators()">Calculer RSI / Bollinger</button><p id="indicatorOut"></p><textarea id="itemNote" placeholder="Note personnelle"></textarea><button onclick="noteSave()">Sauvegarder</button><button onclick="$('itemNote').value=prefs.notes?.[$('market').value+'/'+selected]||''">Charger</button></details><details><summary>Backtest expérimental</summary><p>Achat si retour à la médiane des 48h précédentes implique ≥10% net. Vente après horizon, au premier relevé disponible. Commission 5%, sans slippage. Aucun chevauchement.</p><select id="btHours"><option>2</option><option>4</option><option>8</option><option>16</option><option selected>24</option></select><button onclick="backtest()">Tester</button><p id="btOut"></p></details><div id="timing"></div><h3>Créneaux par jour (médianes, ≥3 observations)</h3><div id="weekday"></div><h3>Carnet d'ordres</h3><div id="wallDetail"></div><div id="book"></div>
+        <div class="grid"><div><h3>Stock</h3><canvas id="stock"></canvas></div><div><h3>Ventes estimées / corroborées</h3><canvas id="sales"></canvas></div></div>
+        <section class="cycle-panel" aria-labelledby="marketCyclesHeading">
+          <div class="toolbar">
+            <h3 id="marketCyclesHeading">Cycles du marché</h3>
+            <label for="cycleLookback">Période des cycles</label>
+            <select id="cycleLookback">
+              <option value="7">7 derniers jours</option>
+              <option value="14">14 derniers jours</option>
+              <option value="21">21 derniers jours</option>
+              <option value="30">30 derniers jours</option>
+            </select>
+          </div>
+          <p id="cycleCoverage" class="muted" role="status"></p>
+          <div class="grid">
+            <div><h4>Cycle horaire (heure locale)</h4><canvas id="hour" role="img" aria-label="Prix médian par heure locale"></canvas></div>
+            <div><h4>Cycle hebdomadaire</h4><canvas id="day" role="img" aria-label="Prix médian par jour de la semaine"></canvas></div>
+          </div>
+          <p id="timing"></p>
+          <h4>Créneaux par jour (médianes, ≥3 observations par heure)</h4>
+          <div class="results" id="weekday"></div>
+        </section>
+<h3>Projections 2–24h</h3><div id="forecast"></div><details><summary>Indicateurs et notes</summary><button onclick="indicators()">Calculer RSI / Bollinger</button><p id="indicatorOut"></p><textarea id="itemNote" placeholder="Note personnelle"></textarea><button onclick="noteSave()">Sauvegarder</button><button onclick="$('itemNote').value=prefs.notes?.[$('market').value+'/'+selected]||''">Charger</button></details><details><summary>Backtest expérimental</summary><p>Achat si retour à la médiane des 48h précédentes implique ≥10% net. Vente après horizon, au premier relevé disponible. Commission 5%, sans slippage. Aucun chevauchement.</p><select id="btHours"><option>2</option><option>4</option><option>8</option><option>16</option><option selected>24</option></select><button onclick="backtest()">Tester</button><p id="btOut"></p></details><h3>Carnet d'ordres</h3><div id="wallDetail"></div><div id="book"></div>
       </section>
     </div>
   </div>
 </div>
-<div id="portfolio" hidden><section><h2>Positions locales</h2><input id="pn" placeholder="Item ID"><input id="pq" type="number" placeholder="Quantité"><input id="pp" type="number" step="any" placeholder="Prix unitaire g"><button onclick="addPosition()">Enregistrer achat</button><button onclick="sellPosition()">Enregistrer vente</button><p>Transactions réelles saisies manuellement, distinctes du paper trading. Ventes au coût moyen pondéré.</p><div id="positions"></div></section></div><div id="craft" hidden><section><h2>Rentabilité des crafts</h2><button onclick="loadCraft()">Charger les recettes du broker</button><p class="muted">Recettes Blizzard via TK. Prix minimum affiché, vendeur PNJ si disponible. Hors profondeur, cooldowns et invendus.</p><div class="toolbar"><input id="craftSearch" placeholder="Recette, métier, composant ou ID"><label><input type="checkbox" id="craftProfit"> Rentables uniquement</label><select id="craftLimit"><option>200</option><option>500</option><option>2000</option></select></div><div id="craftrows"></div></section></div><div id="wishlist" hidden><section><h2>Wishlist personnelle</h2><input id="wishQuery" placeholder="Nom exact ou ID"><button onclick="addWishQuery()">Ajouter</button><button onclick="renderWish()">Actualiser les analyses</button><p class="muted">Médianes par jour, minimum 3 dates distinctes. Projections indicatives, pas des garanties.</p><div id="wishRows"></div></section></div><div id="guide" hidden><section><h2>KazeMarket Trading Academy</h2><p>Apprends à lire le marché sans risquer tes golds. Tous les exemples du guide sont fictifs.</p><div id="academyProgress"></div><div class="toolbar" id="academyNav"></div><article id="academyLesson"></article></section></div><div id="pulse" hidden><section><h2>Market Pulse</h2><p class="muted">Classements du dernier relevé TK.GG et médiane AHledger si disponible. Ventes inférées, pas garanties.</p><label>Ventes estimées minimum <input id="pulseMin" type="number" min="0" value="100" onchange="renderPulse()"></label><div class="grid" id="pulseGrid"></div></section></div><div id="settings" hidden><section><h2>Fonctionnalités</h2><div class="toolbar"><button onclick="profile(false)">Minimaliste</button><button onclick="profile(true)">Complet</button></div><div id="featureOptions"></div><label>Objectif net (%) <input id="targetROI" type="number" min="0" max="100" step="1" onchange="changeTarget()"></label><p class="muted">Les modules désactivés sont masqués. Les projections et cycles désactivés ne sont pas calculés dans la wishlist. Les données personnelles sont conservées.</p></section></div><div id="sector" hidden><section><h2>Secteurs</h2><button onclick="sectorRender()">Actualiser</button><div id="sectorOut"></div></section></div><div id="alerts" hidden><section><h2>Alertes</h2><input id="alertItem" placeholder="Nom exact ou ID"><input id="alertMax" type="number" step="any" placeholder="Prix max g"><input id="alertQty" type="number" value="1" min="1"><button onclick="addAlert()">Ajouter</button><button onclick="alertsRender()">Vérifier</button><p>Alertes visuelles sur le dernier relevé. La profondeur 5% ne garantit pas la quantité au prix cible.</p><div id="alertsOut"></div></section></div><div id="paper" hidden><section><h2>Paper trading</h2><p>Portefeuille fictif 1000g. Exécution simulée au prix affiché, sans garantie de liquidité ni slippage.</p><input id="paperItem" placeholder="Nom exact ou ID"><input id="paperQty" type="number" min="1" value="1"><button onclick="paperTrade('achat')">Acheter fictivement</button><button onclick="paperTrade('vente')">Vendre fictivement</button><button onclick="paperRender()">Afficher</button><div id="paperOut"></div></section></div></main><dialog id="chartModal"><div class="toolbar"><h2 id="chartTitle"></h2><button onclick="$('chartModal').close()">Fermer ✕</button></div><div class="toolbar" id="chartRanges"></div><div id="chartModeModal"></div><canvas id="zoomChart"></canvas><div class="toolbar"><button onclick="shiftChart(-1)">← Précédent</button><button onclick="shiftChart(1)">Suivant →</button><button onclick="zoomChartBy(.5)">Zoom +</button><button onclick="zoomChartBy(2)">Zoom −</button><button onclick="exportChart()">CSV</button><span id="chartWindow"></span></div><input id="chartSlider" type="range" min="0" max="100" value="100" style="width:95%"><p class="muted">Molette : zoom · curseur : déplacement · survol : valeurs.</p><div id="chartHover"></div></dialog><script>
-const $=id=>document.getElementById(id), watchNames=['Arcane Crystal','Death Lotus','Black Lotus','Essence of Water','Dreamfoil','Elemental Fire','Small Flame Sac','Mountain Silversage','Plaguebloom','Fel Crystal','Thorium Ore','Gromsblood','Large Brilliant Shard','Greater Eternal Essence','Arcanite Bar','Raw Winter Squid','Grilled Squid','Raw Nightfin Snapper','Nightfin Soup','Stonescale Eel','Stonescale Oil'];let houses=[],rows=[],positions=[],last={},busy=false,sort='name',asc=true,selected=null;const gold=v=>v==null?'—':(v/10000).toFixed(4),num=v=>v==null?'—':v.toLocaleString('fr-FR'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), get=async p=>{let r=await fetch('/api/'+p);if(!r.ok)throw Error(r.status+' '+await r.text());return r.json()}, map=(f,o)=>Object.fromEntries(f.map((k,i)=>[k,o[i]]));function show(id){for(let x of ['screen','detail','portfolio','craft','wishlist','guide','pulse','settings','sector','alerts','paper'])$(x).hidden=x!==id;if(id==='portfolio')renderPositions()};function market(){return houses.find(h=>h.key===$('market').value)}function ahl(){let h=market();return h&&h.grp===1?`forever.pvp.${h.faction}.${h.region}`:null} async function init(){try{houses=(await get('tk/markets')).houses;for(let h of houses){let o=document.createElement('option');o.value=h.key;o.textContent=`${h.region.toUpperCase()} / Groupe ${h.grp} / ${h.faction} (${h.key})`;$('market').append(o)}let def=houses.find(h=>h.region==='eu'&&h.grp===1&&h.faction==='horde');if(def)$('market').value=def.key;let stored=await fetch('/portfolio').then(r=>{if(!r.ok)throw Error("Portefeuille inaccessible");return r.json()});positions=Array.isArray(stored)?stored:stored.positions;portfolioTrades=Array.isArray(stored)?[]:stored.trades;if(!Array.isArray(positions)||!Array.isArray(portfolioTrades))throw Error("Portefeuille invalide");portfolioReady=true;await refresh()}catch(e){$('status').textContent='Erreur initialisation : '+e.message}}let marketRequest;
+<div id="portfolio" hidden><section><h2>Positions locales</h2><input id="pn" placeholder="Item ID"><input id="pq" type="number" placeholder="Quantité"><input id="pp" type="number" step="any" placeholder="Prix unitaire g"><button onclick="addPosition()">Enregistrer achat</button><button onclick="sellPosition()">Enregistrer vente</button><p>Transactions réelles saisies manuellement, distinctes du paper trading. Ventes au coût moyen pondéré.</p><div id="positions"></div></section></div><div id="craft" hidden><section><h2>Rentabilité des crafts</h2><button onclick="loadCraft()">Charger les recettes du broker</button><p class="muted">Recettes Blizzard via TK. Prix minimum affiché, vendeur PNJ si disponible. Hors profondeur, cooldowns et invendus.</p><div class="toolbar"><input id="craftSearch" placeholder="Recette, métier, composant ou ID"><label><input type="checkbox" id="craftProfit"> Rentables uniquement</label><select id="craftLimit"><option>200</option><option>500</option><option>2000</option></select></div><div id="craftrows"></div></section></div><div id="wishlist" hidden><section><h2>Wishlist personnelle</h2><input id="wishQuery" placeholder="Nom exact ou ID"><button onclick="addWishQuery()">Ajouter</button><button onclick="renderWish()">Actualiser les analyses</button><p class="muted">Médianes par jour, minimum 3 dates distinctes. Projections indicatives, pas des garanties.</p><div id="wishRows"></div></section></div><div id="guide" hidden><section><h2>KazeMarket Trading Academy</h2><p>Apprends à lire le marché sans risquer tes golds. Tous les exemples du guide sont fictifs.</p><div id="academyProgress"></div><div class="toolbar" id="academyNav"></div><article id="academyLesson"></article></section></div><div id="pulse" hidden><section><h2>Market Pulse</h2><p class="muted">Classements du dernier relevé TK.GG et médiane AHledger si disponible. Ventes inférées, pas garanties.</p><label>Ventes estimées minimum <input id="pulseMin" type="number" min="0" value="100" onchange="renderPulse()"></label><div class="grid" id="pulseGrid"></div></section></div><div id="settings" hidden><section><h2>Fonctionnalités</h2><div class="toolbar"><button onclick="profile(false)">Minimaliste</button><button onclick="profile(true)">Complet</button></div><div id="featureOptions"></div><label>Objectif net (%) <input id="targetROI" type="number" min="0" max="100" step="1" onchange="changeTarget()"></label><p class="muted">Les modules désactivés sont masqués. Les projections et cycles désactivés ne sont pas calculés dans la wishlist. Les données personnelles sont conservées.</p></section></div><div id="sector" hidden><section><h2>Secteurs</h2><button onclick="sectorRender()">Actualiser</button><div id="sectorOut"></div></section></div><div id="alerts" hidden><section><h2>Alertes</h2><input id="alertItem" placeholder="Nom exact ou ID"><input id="alertMax" type="number" step="any" placeholder="Prix max g"><input id="alertQty" type="number" value="1" min="1"><button onclick="addAlert()">Ajouter</button><button onclick="alertsRender()">Vérifier</button><p>Alertes visuelles sur le dernier relevé. La profondeur 5% ne garantit pas la quantité au prix cible.</p><div id="alertsOut"></div></section></div><div id="paper" hidden><section><h2>Paper trading</h2><p>Portefeuille fictif de <span id="paperInitialCapital"></span>. Exécution simulée au prix affiché, sans garantie de liquidité ni slippage.</p><input id="paperItem" placeholder="Nom exact ou ID"><input id="paperQty" type="number" min="1" value="1"><button onclick="paperTrade('achat')">Acheter fictivement</button><button onclick="paperTrade('vente')">Vendre fictivement</button><button onclick="paperRender()">Afficher</button><div id="paperOut"></div></section></div></main><dialog id="chartModal"><div class="toolbar"><h2 id="chartTitle"></h2><button onclick="$('chartModal').close()">Fermer ✕</button></div><div class="toolbar" id="chartRanges"></div><div id="chartModeModal"></div><canvas id="zoomChart"></canvas><div class="toolbar"><button onclick="shiftChart(-1)">← Précédent</button><button onclick="shiftChart(1)">Suivant →</button><button onclick="zoomChartBy(.5)">Zoom +</button><button onclick="zoomChartBy(2)">Zoom −</button><button onclick="exportChart()">CSV</button><span id="chartWindow"></span></div><input id="chartSlider" type="range" min="0" max="100" value="100" style="width:95%"><p class="muted">Molette : zoom · curseur : déplacement · survol : valeurs.</p><div id="chartHover"></div></dialog><script src="/craft-engine.js"></script><script src="/money.js"></script><script>
+const $=id=>document.getElementById(id), watchNames=['Arcane Crystal','Death Lotus','Black Lotus','Essence of Water','Dreamfoil','Elemental Fire','Small Flame Sac','Mountain Silversage','Plaguebloom','Fel Crystal','Thorium Ore','Gromsblood','Large Brilliant Shard','Greater Eternal Essence','Arcanite Bar','Raw Winter Squid','Grilled Squid','Raw Nightfin Snapper','Nightfin Soup','Stonescale Eel','Stonescale Oil'];let houses=[],rows=[],positions=[],last={},busy=false,sort='name',asc=true,selected=null;const gold=moneyHTML,num=v=>v==null?'—':v.toLocaleString('fr-FR'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), get=async p=>{let r=await fetch('/api/'+p);if(!r.ok)throw Error(r.status+' '+await r.text());return r.json()}, map=(f,o)=>Object.fromEntries(f.map((k,i)=>[k,o[i]]));function show(id){for(let x of ['screen','detail','portfolio','craft','wishlist','guide','pulse','settings','sector','alerts','paper'])$(x).hidden=x!==id;if(id==='portfolio')renderPositions()};function market(){return houses.find(h=>h.key===$('market').value)}function ahl(){let h=market();return h&&h.grp===1?`forever.pvp.${h.faction}.${h.region}`:null} async function init(){try{houses=(await get('tk/markets')).houses;for(let h of houses){let o=document.createElement('option');o.value=h.key;o.textContent=`${h.region.toUpperCase()} / Groupe ${h.grp} / ${h.faction} (${h.key})`;$('market').append(o)}let def=houses.find(h=>h.region==='eu'&&h.grp===1&&h.faction==='horde');if(def)$('market').value=def.key;let stored=await fetch('/portfolio').then(r=>{if(!r.ok)throw Error("Portefeuille inaccessible");return r.json()});positions=Array.isArray(stored)?stored:stored.positions;portfolioTrades=Array.isArray(stored)?[]:stored.trades;if(!Array.isArray(positions)||!Array.isArray(portfolioTrades))throw Error("Portefeuille invalide");portfolioReady=true;await refresh()}catch(e){$('status').textContent='Erreur initialisation : '+e.message}}let marketRequest;
 let desktopConnection;
 window.addEventListener('pageshow', () => {
   desktopConnection = new EventSource('/desktop-session');
@@ -356,8 +427,13 @@ function render() {
     const id = Number(item.id);
     const tracked = isTracked(id);
     const roi = sortValue(item, 'roi');
+    const name = esc(item.name);
     const cells = [
-      '<div class="object-cell"><button type="button" class="market-track" aria-label="Suivre ' + esc(item.name) + '" aria-pressed="' + tracked + '" onclick="event.stopPropagation();toggleTrack(' + id + ')">' + (tracked ? '★' : '☆') + '</button><button type="button" class="market-object" onclick="event.stopPropagation();selectMarketPreview(' + id + ')" aria-pressed="' + (id === marketPreviewId) + '">' + esc(item.name) + '</button></div>',
+      `<div class="object-cell">
+        <button type="button" class="market-track" aria-label="Suivre ${name}" aria-pressed="${tracked}" onclick="event.stopPropagation();toggleTrack(${id})">${tracked ? '★' : '☆'}</button>
+        <button type="button" class="market-object" onclick="event.stopPropagation();openMarketAnalysis(${id})">${name}</button>
+        <button type="button" class="market-preview-button" title="Afficher l’aperçu" aria-label="Afficher l’aperçu de ${name}" aria-pressed="${id === marketPreviewId}" onclick="event.stopPropagation();selectMarketPreview(${id})">▤</button>
+      </div>`,
       esc(metaLabel(item.cls)), esc(metaLabel(item.sub)), esc(metaLabel(item.q)), esc(num(item.lvl)), gold(item.ask), gold(item.m7),
       esc(num(item.listed)), esc(num(item.vol24)), esc(num(item.sure24)),
       item.open24 && item.ask != null ? ((item.ask / item.open24 - 1) * 100).toFixed(1) + '%' : '—',
@@ -370,7 +446,7 @@ function render() {
     (visible.length ? '' : '<p class="table-empty muted">' + (rows.length ? 'Aucun objet ne correspond aux filtres.' : 'Aucune cotation disponible pour ce marché.') + '</p>');
   if (focusedMarketRow) {
     const sameRow = $('table').querySelector('[data-market-item="' + focusedMarketRow.dataset.marketItem + '"]');
-    const target = sameRow?.querySelector(focused.classList.contains('market-track') ? '.market-track' : '.market-object');
+    const target = sameRow?.querySelector('.' + focused.classList[0]);
     (target || $('table').querySelector('.market-object') || $('search')).focus({ preventScroll: true });
   } else if (focusedColumn) {
     $('table').querySelector('th[data-column="' + focusedColumn.dataset.column + '"] button')?.focus({ preventScroll: true });
@@ -429,8 +505,8 @@ async function detail(id, navigate = true) {
       for (const output of ['maResult','indicatorOut','btOut']) $(output).replaceChildren();
       $('itemNote').value = prefs.notes?.[key] || '';
     }
-    $('detailQuotePrice').textContent = quotePrice(current?.ask);
-    $('detailQuoteMedian').textContent = quotePrice(current?.m7);
+    $('detailQuotePrice').innerHTML = moneyHTML(current?.ask);
+    $('detailQuoteMedian').innerHTML = moneyHTML(current?.m7);
     $('detailQuoteStock').textContent = num(current?.listed);
     $('detailContent').hidden = false;
     $('info').dataset.state = '';
@@ -449,38 +525,10 @@ async function detail(id, navigate = true) {
     graph('stock', [stock], labels);
     graph('sales', [sales, s.sure || []], labels);
 
-    const hours = Array.from({ length: 24 }, () => []);
-    const days = Array.from({ length: 7 }, () => []);
-    const cells = Array.from({ length: 7 }, () => Array.from({ length: 24 }, () => []));
-    t.forEach((date, index) => {
-      if (p[index] == null || !Number.isFinite(+date)) return;
-      const hour = date.getHours();
-      const day = (date.getDay() + 6) % 7;
-      hours[hour].push(p[index]);
-      days[day].push(p[index]);
-      cells[day][hour].push(p[index]);
-    });
-    const hourly = hours.map(median);
-    const daily = days.map(median);
-    graph('hour', [hourly], hours.map((_, hour) => hour + 'h'));
-    graph('day', [daily], ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim']);
-    const rank = (values, groups) => values.map((value, i) => ({ value, i, count: groups[i].length }))
-      .filter(group => group.value != null && group.count >= 5).sort((a, b) => a.value - b.value);
-    const rankedHours = rank(hourly, hours);
-    const rankedDays = rank(daily, days);
-    const names = ['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
-    $('timing').textContent = rankedHours.length && rankedDays.length
-      ? `Médianes observées (≥5 points/groupe) : achat ${rankedHours[0].i}h / ${names[rankedDays[0].i]}, vente ${rankedHours.at(-1).i}h / ${names[rankedDays.at(-1).i]}. Effets séparés, non backtestés. Heure du PC.`
-      : 'Échantillon insuffisant pour classer les créneaux.';
-    $('weekday').innerHTML = '<table><tr><th>Jour</th><th>Achat</th><th>Vente</th><th>ROI théorique</th></tr>' +
-      cells.map((day, i) => {
-        const ranked = day.map((prices, hour) => ({ hour, count: prices.length, value: median(prices) }))
-          .filter(period => period.count >= 3 && period.value > 0).sort((a, b) => a.value - b.value);
-        const low = ranked[0], high = ranked.at(-1);
-        return `<tr><td>${names[i]}</td><td>${low ? low.hour + 'h (' + low.count + ')' : '—'}</td><td>${high ? high.hour + 'h (' + high.count + ')' : '—'}</td><td>${low && high ? ((high.value * .95 / low.value - 1) * 100).toFixed(1) + '%' : '—'}</td></tr>`;
-      }).join('') + '</table>';
+    cycleSamples = { dates: t, prices: p };
+    renderCycles();
     $('wallDetail').innerHTML = wallHTML(d.book, current?.ask, projections(t, p, stock, sales).at(-1)?.price, current);
-    $('book').innerHTML = '<table><tr><th>Prix g</th><th>Unités</th><th>Annonces</th></tr>' +
+    $('book').innerHTML = '<table><tr><th>Prix</th><th>Unités</th><th>Annonces</th></tr>' +
       (Array.isArray(d.book) ? d.book : []).map(entry => `<tr><td>${gold(entry[0])}</td><td>${num(entry[1])}</td><td>${num(entry[2])}</td></tr>`).join('') + '</table>';
     renderDetailWatch();
   } catch {
@@ -497,13 +545,109 @@ async function detail(id, navigate = true) {
   }
 }
 
+let cycleSamples;
+const cycleDayNames = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
+$('cycleLookback').addEventListener('change', renderCycles);
+
+function renderCycles() {
+  if (!cycleSamples) return;
+  const { dates, prices } = cycleSamples;
+  const lookback = Number($('cycleLookback').value);
+  const samples = dates.flatMap((date, index) =>
+    Number.isFinite(+date) && Number.isFinite(prices[index]) ? [{ date, price: prices[index] }] : []);
+  const latest = samples.reduce((max, { date }) => Math.max(max, +date), -Infinity);
+  const cutoff = latest - lookback * 86400000;
+  const period = samples.filter(({ date }) => +date >= cutoff);
+  const hours = Array.from({ length: 24 }, () => []);
+  const days = Array.from({ length: 7 }, () => []);
+  const cells = Array.from({ length: 7 }, () => Array.from({ length: 24 }, () => []));
+  for (const { date, price } of period) {
+    const hour = date.getHours();
+    const day = (date.getDay() + 6) % 7;
+    hours[hour].push(price);
+    days[day].push(price);
+    cells[day][hour].push(price);
+  }
+  const formatDate = time => new Date(time).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' });
+  const first = period.reduce((min, { date }) => Math.min(min, +date), Infinity);
+  $('cycleCoverage').textContent = period.length
+    ? `${num(period.length)} relevés du ${formatDate(first)} au ${formatDate(latest)} · Prix médians observés`
+    : 'Aucun prix disponible pour cette période.';
+  graph('hour', [hours.map(median)], hours.map((_, hour) => hour + 'h'));
+  graph('day', [days.map(median)], cycleDayNames.map(day => day.slice(0, 3)));
+  if ($('chartModal').open && ['hour', 'day'].includes(activeChart)) drawZoom();
+
+  const rank = (groups, minimum) => groups.map((group, i) => ({ i, value: median(group), count: group.length }))
+    .filter(group => group.count >= minimum && group.value > 0).sort((a, b) => a.value - b.value);
+  function extremes(groups, minimum) {
+    const ranked = rank(groups, minimum);
+    const low = ranked[0], high = ranked.at(-1);
+    return low && high.value > low.value ? { low, high } : null;
+  }
+  const hourly = extremes(hours, 5), daily = extremes(days, 5);
+  const summary = (extreme, label) => extreme
+    ? `achat ${label(extreme.low.i)}, vente ${label(extreme.high.i)}` : 'pas de créneaux distincts';
+  $('timing').textContent = `Par heure : ${summary(hourly, hour => hour + ' h')}. Par jour : ${summary(daily, i => cycleDayNames[i])}. Médianes sur ≥5 relevés par groupe, heure du PC.`;
+  $('weekday').innerHTML = '<table><thead><tr><th>Jour</th><th>Achat</th><th>Vente</th><th>ROI théorique</th></tr></thead><tbody>' +
+    cells.map((day, i) => {
+      const ranked = extremes(day, 3);
+      if (!ranked) return `<tr><th scope="row">${cycleDayNames[i]}</th><td>—</td><td>—</td><td>—</td></tr>`;
+      const { low, high } = ranked;
+      return `<tr><th scope="row">${cycleDayNames[i]}</th><td>${low.i} h (${low.count})</td><td>${high.i} h (${high.count})</td><td>${((high.value * .95 / low.value - 1) * 100).toFixed(1)} %</td></tr>`;
+    }).join('') + '</tbody></table>';
+}
+
 let portfolioTrades=[],portfolioReady=false,portfolioBusy=false;
 async function savePortfolio(next,trades){if(!portfolioReady||portfolioBusy)throw Error('Portefeuille indisponible ou en cours de sauvegarde');portfolioBusy=true;try{let r=await fetch('/portfolio',{method:'POST',body:JSON.stringify({positions:next,trades})});if(!r.ok)throw Error('Sauvegarde échouée');positions=next;portfolioTrades=trades;renderPositions()}finally{portfolioBusy=false}}
 async function addPosition(){let id=Number($('pn').value),q=Number($('pq').value),p=Number($('pp').value);if(!Number.isSafeInteger(id)||id<=0||!Number.isSafeInteger(q)||q<=0||!Number.isFinite(p)||p<=0)return alert('Achat invalide');try{await savePortfolio([...positions,{id,q,p,market:$('market').value}],portfolioTrades)}catch(e){alert(e.message)}}
 async function sellPosition(){try{let x=portfolioSale(positions,$('market').value,Number($('pn').value),Number($('pq').value),Number($('pp').value));if(confirm('Enregistrer cette vente réelle ?'))await savePortfolio(x.positions,[...portfolioTrades,x.trade])}catch(e){alert(e.message)}}
-function renderPositions(){let m=$('market').value, a=portfolioEngine(positions,portfolioTrades,m,new Map(rows.map(x=>[Number(x.id),x]))),fmt=x=>x==null?'—':x.toFixed(2)+' g';$('positions').innerHTML=`<p class="muted">Marché : ${esc(m)}</p><div class="ux-kpis">${[['Capital engagé',a.cost],['Valeur nette indicative',a.value],['P&L latent (cotés)',a.latent],['P&L réalisé',a.realized]].map(([n,v])=>`<div><small>${n}</small><strong>${fmt(v)}</strong></div>`).join('')}</div><div id="exposureChart"></div><p>Capital coté ${fmt(a.markedCost)} / ${fmt(a.cost)} · ${a.invalid} positions invalides ignorées. Cotations affichées, non garanties ni contrôlées en fraîcheur. Commission 5%, hors dépôts.</p><table><tr><th>Objet</th><th>Quantité</th><th>PRU g</th><th>Coût</th><th>Exposition</th><th>Valeur nette</th><th>P&L latent</th></tr>${a.groups.map(g=>`<tr><td><span title="ID ${g.id}">${esc(g.name)}</span></td><td>${g.q}</td><td>${g.avg.toFixed(4)}</td><td>${fmt(g.cost)}</td><td>${g.exposure.toFixed(2)}%</td><td>${fmt(g.net)}</td><td>${fmt(g.latent)}</td></tr>`).join('')}</table><h3>Lots enregistrés</h3>${positions.map((p,i)=>p.market===m?`<p><span title="ID ${esc(p.id)}">${esc(itemDisplayName(p.id))}</span> × ${esc(p.q)} à ${esc(p.p)} g <button onclick="removePosition(${i})">Corriger / supprimer</button></p>`:'').join('')}<h3>Journal des ventes (50 dernières)</h3>${portfolioTrades.filter(t=>t.market===m).slice(-50).reverse().map(t=>`<p>${esc(t.date)} · <span title="ID ${esc(t.id)}">${esc(itemDisplayName(t.id))}</span> × ${esc(t.q)} à ${esc(t.price)} g · P&L ${fmt(t.profit)}</p>`).join('')}`;renderExposure(a.groups,a.cost)}
+function renderPositions(){let m=$('market').value, a=portfolioEngine(positions,portfolioTrades,m,new Map(rows.map(x=>[Number(x.id),x]))),fmt=goldHTML;$('positions').innerHTML=`<p class="muted">Marché : ${esc(m)}</p><div class="ux-kpis">${[['Capital engagé',a.cost],['Valeur nette indicative',a.value],['P&L latent (cotés)',a.latent],['P&L réalisé',a.realized]].map(([n,v])=>`<div><small>${n}</small><strong>${fmt(v)}</strong></div>`).join('')}</div><div id="exposureChart"></div><p>Capital coté ${fmt(a.markedCost)} / ${fmt(a.cost)} · ${a.invalid} positions invalides ignorées. Cotations affichées, non garanties ni contrôlées en fraîcheur. Commission 5%, hors dépôts.</p><table><tr><th>Objet</th><th>Quantité</th><th>PRU</th><th>Coût</th><th>Exposition</th><th>Valeur nette</th><th>P&L latent</th></tr>${a.groups.map(g=>`<tr><td><span title="ID ${g.id}">${esc(g.name)}</span></td><td>${g.q}</td><td>${goldHTML(g.avg)}</td><td>${fmt(g.cost)}</td><td>${g.exposure.toFixed(2)}%</td><td>${fmt(g.net)}</td><td>${fmt(g.latent)}</td></tr>`).join('')}</table><h3>Lots enregistrés</h3>${positions.map((p,i)=>p.market===m?`<p><span title="ID ${esc(p.id)}">${esc(itemDisplayName(p.id))}</span> × ${esc(p.q)} à ${goldHTML(Number(p.p))} <button onclick="removePosition(${i})">Corriger / supprimer</button></p>`:'').join('')}<h3>Journal des ventes (50 dernières)</h3>${portfolioTrades.filter(t=>t.market===m).slice(-50).reverse().map(t=>`<p>${esc(t.date)} · <span title="ID ${esc(t.id)}">${esc(itemDisplayName(t.id))}</span> × ${esc(t.q)} à ${goldHTML(Number(t.price))} · P&L ${fmt(t.profit)}</p>`).join('')}`;renderExposure(a.groups,a.cost)}
 async function removePosition(i){if(!confirm('Supprimer ce lot sans enregistrer de vente ?'))return;try{await savePortfolio(positions.filter((_,j)=>j!==i),portfolioTrades)}catch(e){alert(e.message)}}
-let recipesCache=null;async function loadCraft(){try{if(!recipesCache)recipesCache=await get('tk/recipes');let d=recipesCache,prices=new Map(rows.map(x=>[Number(x.id),x]));let results=[];for(let r of d.recipes){let out=prices.get(r.item);if(!out?.ask||!r.qty||!r.r?.length)continue;let cost=0,ok=true;for(let [id,q] of r.r){let a=prices.get(id)?.ask,v=d.vendor?.[id];let p=a==null?v:v==null?a:Math.min(a,v);if(p==null){ok=false;break}cost+=p*q}if(!ok||cost<=0)continue;let profit=out.ask*r.qty*.95-cost;results.push({r,cost,profit,roi:profit/cost*100,vol:out.vol24,components:r.r.map(([id,q])=>`${prices.get(id)?.name||id} ×${q}`).join(', ')})}craftResults=results;renderCraft()}catch(e){$('craftrows').textContent=e.message}}function download(){let text='id,name,ask_copper,stock,estimated,sure\n'+rows.map(x=>[x.id,'"'+x.name.replaceAll('"','""')+'"',x.ask??'',x.listed??'',x.vol24??'',x.sure24??''].join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text]));a.download='kazemarket-tk.csv';a.click();URL.revokeObjectURL(a.href)}
+let recipesCache = null;
+let recipesRequest;
+function getCraftRecipes() {
+  if (recipesCache) return Promise.resolve(recipesCache);
+  if (!recipesRequest) recipesRequest = get('tk/recipes').then(data => {
+    if (!Array.isArray(data?.recipes)) throw Error('Catalogue de recettes invalide');
+    recipesCache = data;
+    return data;
+  }).finally(() => { recipesRequest = null; });
+  return recipesRequest;
+}
+
+async function loadCraft() {
+  try {
+    const data = await getCraftRecipes();
+    const prices = new Map(rows.map(item => [Number(item.id), item]));
+    const results = [];
+    for (const recipe of data.recipes) {
+      const output = prices.get(Number(recipe.item));
+      if (!output?.ask || !recipe.qty || !recipe.r?.length) continue;
+      let cost = 0;
+      let available = true;
+      for (const [id, quantity] of recipe.r) {
+        const ask = prices.get(Number(id))?.ask;
+        const vendor = data.vendor?.[id];
+        const price = ask == null ? vendor : vendor == null ? ask : Math.min(ask, vendor);
+        if (price == null) {
+          available = false;
+          break;
+        }
+        cost += price * quantity;
+      }
+      if (!available || cost <= 0) continue;
+      const profit = output.ask * recipe.qty * .95 - cost;
+      const components = recipe.r.map(([id, quantity]) =>
+        (resolveCraftItemName(id, prices.get(Number(id)), data.items) || 'Objet #' + id) + ' ×' + quantity).join(', ');
+      results.push({ r: recipe, cost, profit, roi: profit / cost * 100, vol: output.vol24, components });
+    }
+    craftResults = results;
+    renderCraft();
+  } catch {
+    $('craftrows').textContent = 'Catalogue de recettes indisponible.';
+  }
+}
+function download(){let text='id,name,ask_copper,stock,estimated,sure\n'+rows.map(x=>[x.id,'"'+x.name.replaceAll('"','""')+'"',x.ask??'',x.listed??'',x.vol24??'',x.sure24??''].join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text]));a.download='kazemarket-tk.csv';a.click();URL.revokeObjectURL(a.href)}
 function sortValue(x,k){if(k==='open24')return x.open24>0&&x.ask!=null?x.ask/x.open24-1:null;if(k==='roi')return x.ask>0&&x.m7>0?(.95*x.m7/x.ask-1)*100:null;if(k==='signal')return signal(x);return x[k]??null}
 $('signalFilter').onchange=render;$('liquid').onchange=render;
 let craftResults=[],craftSort='profit',craftAsc=false;function craftValue(x,k){return k==='name'?x.r.name:k==='prof'?x.r.prof:x[k]};function craftBy(k){craftAsc=craftSort===k?!craftAsc:k==='name'||k==='prof';craftSort=k;renderCraft()}
@@ -517,8 +661,8 @@ $('chartSlider').oninput=()=>{chartStart=Math.round(Number($('chartSlider').valu
 function exportChart(){let d=chartData[activeChart],a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['date,serie1,serie2',...d.labels.slice(chartStart,chartStart+chartCount).map((l,i)=>[l,...d.series.map(s=>s[chartStart+i]??'')].join(','))].join('\n')]));a.download=activeChart+'.csv';a.click();URL.revokeObjectURL(a.href)}
 
 const originalGraph=graph;
-let hoverTip=document.createElement('div');hoverTip.style.cssText='position:fixed;z-index:9999;pointer-events:none;background:#101622;border:1px solid #78e1be;padding:10px;border-radius:6px;white-space:pre-line;display:none';
-graph=function(id,series,labels){originalGraph(id,series,labels);let c=$(id);c.onpointerleave=()=>{hoverTip.style.display='none';originalGraph(id,series,labels)};c.onpointermove=e=>{if(!labels.length)return;originalGraph(id,series,labels);let w=c.clientWidth,h=id==='zoomChart'?420:220,i=Math.max(0,Math.min(labels.length-1,Math.round((e.offsetX-54)/(w-65)*Math.max(1,labels.length-1)))),x=54+i*(w-65)/Math.max(1,labels.length-1),g=c.getContext('2d');g.strokeStyle=themeColor('--muted');g.setLineDash([4,4]);g.beginPath();g.moveTo(x,10);g.lineTo(x,h-35);g.stroke();g.setLineDash([]);let all=series.flat().filter(Number.isFinite),lo=Math.min(...all),hi=Math.max(...all);if(lo===hi)hi=lo+1;series.forEach((a,j)=>{if(!Number.isFinite(a[i]))return;g.fillStyle=[themeColor('--accent'),themeColor('--secondary')][j%2];g.beginPath();g.arc(x,h-35-(a[i]-lo)/(hi-lo)*(h-55),4,0,Math.PI*2);g.fill()});let kind=id==='zoomChart'?activeChart:id;hoverTip.textContent=labels[i]+'\n'+series.map((a,j)=>(kind==='sales'?(j?'Corroborées : ':'Estimées : '):'')+(Number.isFinite(a[i])?(a[i].toLocaleString('fr-FR',{maximumFractionDigits:4})+(['price','hour','day'].includes(kind)?' g':'')):'—')).join('\n');(id==='zoomChart'?$('chartModal'):document.body).append(hoverTip);hoverTip.style.display='block';hoverTip.style.left=Math.max(0,Math.min(e.clientX+14,innerWidth-hoverTip.offsetWidth-8))+'px';hoverTip.style.top=Math.max(0,Math.min(e.clientY+14,innerHeight-hoverTip.offsetHeight-8))+'px'}};
+let hoverTip=document.createElement('div');hoverTip.className='chart-tooltip';
+graph=function(id,series,labels){originalGraph(id,series,labels);let c=$(id);c.onpointerleave=()=>{hoverTip.style.display='none';originalGraph(id,series,labels)};c.onpointermove=e=>{if(!labels.length)return;originalGraph(id,series,labels);let w=c.clientWidth,h=id==='zoomChart'?420:220,i=Math.max(0,Math.min(labels.length-1,Math.round((e.offsetX-54)/(w-65)*Math.max(1,labels.length-1)))),x=54+i*(w-65)/Math.max(1,labels.length-1),g=c.getContext('2d');g.strokeStyle=themeColor('--muted');g.setLineDash([4,4]);g.beginPath();g.moveTo(x,10);g.lineTo(x,h-35);g.stroke();g.setLineDash([]);let all=series.flat().filter(Number.isFinite),lo=Math.min(...all),hi=Math.max(...all);if(lo===hi)hi=lo+1;series.forEach((a,j)=>{if(!Number.isFinite(a[i]))return;g.fillStyle=[themeColor('--accent'),themeColor('--secondary')][j%2];g.beginPath();g.arc(x,h-35-(a[i]-lo)/(hi-lo)*(h-55),4,0,Math.PI*2);g.fill()});let kind=id==='zoomChart'?activeChart:id;hoverTip.innerHTML=esc(labels[i])+'\n'+series.map((a,j)=>(kind==='sales'?(j?'Corroborées : ':'Estimées : '):'')+(Number.isFinite(a[i])?(a[i].toLocaleString('fr-FR',{maximumFractionDigits:4})+(['price','hour','day'].includes(kind)?' g':'')):'—')).join('\n');(id==='zoomChart'?$('chartModal'):document.body).append(hoverTip);hoverTip.style.display='block';hoverTip.style.left=Math.max(0,Math.min(e.clientX+14,innerWidth-hoverTip.offsetWidth-8))+'px';hoverTip.style.top=Math.max(0,Math.min(e.clientY+14,innerHeight-hoverTip.offsetHeight-8))+'px'}};
 $('chartModal').addEventListener('close',()=>hoverTip.style.display='none');
 function trendProjection(t,p,now=Date.now()){let a=t.map((d,i)=>[+d,p[i]]).filter(x=>Number.isFinite(x[0])&&Number.isFinite(x[1])&&x[1]>0).sort((a,b)=>a[0]-b[0]);if(a.length<12)return [];let end=a.at(-1)[0],recent=a.filter(x=>x[0]>=end-48*3600000);if(recent.length<12||end-recent[0][0]<12*3600000||now-end>6*3600000)return [];let base=recent.at(-1)[1],x=recent.map(v=>(v[0]-end)/3600000),y=recent.map(v=>Math.log(v[1])),avg=v=>v.reduce((a,b)=>a+b,0)/v.length,mx=avg(x),my=avg(y),den=x.reduce((s,v)=>s+(v-mx)**2,0);if(!den)return [];let slope=x.reduce((s,v,i)=>s+(v-mx)*(y[i]-my),0)/den,noise=Math.sqrt(avg(y.map((v,i)=>(v-my-slope*(x[i]-mx))**2)));return [2,4,8,16,24].map(h=>({h,price:base*Math.exp(slope*h),lo:base*Math.exp(slope*h-2*noise*Math.sqrt(1+h/24)),hi:base*Math.exp(slope*h+2*noise*Math.sqrt(1+h/24)),change:100*Math.expm1(slope*h)})).filter(v=>Number.isFinite(v.hi))}
 
@@ -537,7 +681,7 @@ function modelNotes(f){if(!f.length)return '';let x=f[0],fmt=v=>v==null?'—':(1
 function projectionBacktest(t,p,s,v){let a=t.map((x,i)=>({t:+x,p:p[i],s:s[i],v:v[i]})).filter(x=>Number.isFinite(x.t)&&x.p>0).sort((a,b)=>a.t-b.t),out=[];for(let h of [2,4,8,16,24]){let n=0,e=0,b=0,tr=0,win=0,next=0;for(let i=12;i<a.length;i++){if(a[i].t<next)continue;let past=a.slice(0,i+1),f=projections(past.map(x=>x.t),past.map(x=>x.p),past.map(x=>x.s),past.map(x=>x.v),a[i].t).find(x=>x.h===h);if(!f)continue;let j=a.findIndex((x,k)=>k>i&&x.t>=a[i].t+h*3600000);if(j<0||a[j].t>a[i].t+(h+1)*3600000)continue;let actual=a[j].p;n++;e+=Math.abs(f.price/actual-1);b+=Math.abs(a[i].p/actual-1);if(f.price*.95>a[i].p){tr++;if(actual*.95>a[i].p)win++}next=a[j].t;}out.push({h,n,e:n?e/n:null,b:n?b/n:null,tr,win})}return out}
 function backtestHTML(t,p,s,v){return '<details><summary>Backtest chronologique des projections</summary><p>Fenêtres sans chevauchement par horizon, sortie au premier relevé dans +1h. Erreur absolue relative moyenne vs prix inchangé. Pas de preuve de vente.</p><table><tr><th>Horizon</th><th>N</th><th>Erreur modèle</th><th>Prix inchangé</th><th>Signaux rentables / signaux</th></tr>'+projectionBacktest(t,p,s,v).map(x=>`<tr><td>${x.h}h</td><td>${x.n}</td><td>${x.n?(100*x.e).toFixed(2)+'%':'—'}</td><td>${x.n?(100*x.b).toFixed(2)+'%':'—'}</td><td>${x.win}/${x.tr}</td></tr>`).join('')+'</table></details>'}
 
-function renderForecast(t,p,s=[],v=[]){let a=projections(t,p,s,v);$('forecast').innerHTML=a.length?'<p class="muted">Modèle mixte : tendance 48h et retour progressif à la médiane observée 7j. Fourchette non calibrée.</p><table><tr><th>Horizon</th><th>Prix estimé g</th><th>Fourchette g</th><th>Variation</th></tr>'+a.map(v=>`<tr><td>+${v.h}h</td><td>${v.price.toFixed(4)}</td><td>${v.lo.toFixed(4)} – ${v.hi.toFixed(4)}</td><td>${v.change.toFixed(2)}%</td></tr>`).join('')+'</table>'+modelNotes(a)+backtestHTML(t,p,s,v):'Données insuffisantes ou dernier relevé trop ancien.'}
+function renderForecast(t,p,s=[],v=[]){let a=projections(t,p,s,v);$('forecast').innerHTML=a.length?'<p class="muted">Modèle mixte : tendance 48h et retour progressif à la médiane observée 7j. Fourchette non calibrée.</p><table><tr><th>Horizon</th><th>Prix estimé</th><th>Fourchette</th><th>Variation</th></tr>'+a.map(v=>`<tr><td>+${v.h}h</td><td>${goldHTML(v.price)}</td><td>${goldHTML(v.lo)} – ${goldHTML(v.hi)}</td><td>${v.change.toFixed(2)}%</td></tr>`).join('')+'</table>'+modelNotes(a)+backtestHTML(t,p,s,v):'Données insuffisantes ou dernier relevé trop ancien.'}
 let wishes=[];async function loadWishes(){try{wishes=await fetch('/wishlist').then(r=>r.json());if(!Array.isArray(wishes))wishes=[]}catch{wishes=[]}}async function saveWishes(){let r=await fetch('/wishlist',{method:'POST',body:JSON.stringify(wishes)});if(!r.ok)throw Error('Sauvegarde impossible')}
 async function addWish(id){let x=rows.find(x=>Number(x.id)===Number(id));if(!x)return;if(!wishes.some(w=>w.id===Number(id)&&w.market===$('market').value)){wishes.push({id:Number(id),name:x.name,market:$('market').value});await saveWishes()}show('wishlist');renderWish()}
 function addWishQuery(){let q=$('wishQuery').value.trim().toLowerCase(),x=rows.find(x=>String(x.id)===q||x.name.toLowerCase()===q);if(x)addWish(x.id);else alert('Item introuvable : utilise le nom exact ou son ID.')}
@@ -548,23 +692,23 @@ async function renderWish(){
  let list=wishes.map((w,i)=>({...w,i})).filter(w=>w.market===key);
  $('wishRows').innerHTML=list.length?list.map(w=>`<article class="wish-card"><div class="wish-top"><button class="item-link" onclick="detail(${w.id})">${esc(w.name)}</button><button onclick="removeWish(${w.i})">Retirer</button></div><div id="wish-${w.i}">Chargement…</div></article>`).join(''):'<p class="muted">Ajoute un objet pour commencer ton suivi.</p>';
  for(let w of list){if(run!==wishRun)return;let cell=$('wish-'+w.i);try{
- if(!enabled('forecast')&&!enabled('cycles')){cell.textContent='Prix marché : '+gold(rows.find(x=>Number(x.id)===w.id)?.ask)+'g';continue}let d=await readItemHistory(key,w.id);
+ if(!enabled('forecast')&&!enabled('cycles')){cell.innerHTML='Prix marché : '+gold(rows.find(x=>Number(x.id)===w.id)?.ask);continue}let d=await readItemHistory(key,w.id);
  let t=d.series.t.map(v=>new Date(v)),p=d.series.ask.map(v=>v==null?null:v/10000),groups=Array.from({length:7},()=>new Map());
  if(enabled('cycles'))t.forEach((v,i)=>{if(!Number.isFinite(p[i])||p[i]<=0||!Number.isFinite(+v))return;let g=groups[(v.getDay()+6)%7],day=v.toLocaleDateString('fr-FR');if(!g.has(day))g.set(day,[]);g.get(day).push(p[i])});
- let ranked=enabled('cycles')?groups.map((g,i)=>({i,n:g.size,v:median([...g.values()].map(median))})).filter(x=>x.n>=3).sort((a,b)=>a.v-b.v):[],f=enabled('forecast')?projections(t,p,d.series.listed||[],d.series.sold||[]):[],last=t.map((v,i)=>({t:+v,p:p[i]})).filter(x=>Number.isFinite(x.t)&&Number.isFinite(x.p)&&x.p>0).sort((a,b)=>a.t-b.t).at(-1),fmt=v=>Number.isFinite(v)?v.toFixed(4)+'g':'—',day=x=>x?`<strong>${names[x.i]}</strong>${fmt(x.v)}<small>${x.n} dates</small>`:'<strong>—</strong><small>Historique insuffisant</small>',current=rows.find(x=>Number(x.id)===w.id)?.ask;
+ let ranked=enabled('cycles')?groups.map((g,i)=>({i,n:g.size,v:median([...g.values()].map(median))})).filter(x=>x.n>=3).sort((a,b)=>a.v-b.v):[],f=enabled('forecast')?projections(t,p,d.series.listed||[],d.series.sold||[]):[],last=t.map((v,i)=>({t:+v,p:p[i]})).filter(x=>Number.isFinite(x.t)&&Number.isFinite(x.p)&&x.p>0).sort((a,b)=>a.t-b.t).at(-1),fmt=goldHTML,day=x=>x?`<strong>${names[x.i]}</strong>${fmt(x.v)}<small>${x.n} dates</small>`:'<strong>—</strong><small>Historique insuffisant</small>',current=rows.find(x=>Number(x.id)===w.id)?.ask;
  if(run!==wishRun)return;
  f=depthRisk(f,d.book,current); let chart=enabled('forecast')?thresholdChart(f,last,current):'';
- cell.innerHTML=`<div class="wish-overview"><strong>${gold(current)} g</strong><span>${f.length?'ROI net maximal : '+(100*(Math.max(...f.map(x=>x.price))*.95/(current/10000)-1)).toFixed(2)+' %':'Projection indisponible'}</span></div><details class="wish-details"><summary>Analyse détaillée et projections</summary>${enabled('forecast')?tradeSummary(current,f,last,w.i):''}${wallHTML(d.book,current,f.length?f.reduce((a,b)=>a.price>b.price?a:b).price:null,rows.find(x=>Number(x.id)===w.id))}<div class="wish-kpis"><div><small>Prix marché</small><strong>${gold(current)}</strong></div><div><small>Jour achat historique</small>${day(ranked[0])}</div><div><small>Jour vente historique</small>${day(ranked.at(-1))}</div></div><small class="expert-only">Projection depuis ${last?new Date(last.t).toLocaleString('fr-FR'):'—'} · base ${fmt(last?.p)}</small><div>${chart}${modelNotes(f)}</div><div class="wish-horizons expert-only">${f.length?f.map(x=>`<div><small>+${x.h}h</small><strong>${fmt(x.price)}</strong><span class="${x.change>=0?'wish-up':'wish-down'}">${x.change>=0?'+':''}${x.change.toFixed(2)}%</span><small title="Fourchette indicative non calibrée">${fmt(x.lo)} – ${fmt(x.hi)}</small></div>`).join(''):'<p class="muted">Projection indisponible : données insuffisantes ou anciennes.</p>'}</div><p class="muted">Historique limité ; backtest exploratoire dans le détail, sans validation indépendante. <button onclick="show('guide');lesson(6)">Comprendre les projections</button></p></details>`;
+ cell.innerHTML=`<div class="wish-overview"><strong>${gold(current)}</strong><span>${f.length?'ROI net maximal : '+(100*(Math.max(...f.map(x=>x.price))*.95/(current/10000)-1)).toFixed(2)+' %':'Projection indisponible'}</span></div><details class="wish-details"><summary>Analyse détaillée et projections</summary>${enabled('forecast')?tradeSummary(current,f,last,w.i):''}${wallHTML(d.book,current,f.length?f.reduce((a,b)=>a.price>b.price?a:b).price:null,rows.find(x=>Number(x.id)===w.id))}<div class="wish-kpis"><div><small>Prix marché</small><strong>${gold(current)}</strong></div><div><small>Jour achat historique</small>${day(ranked[0])}</div><div><small>Jour vente historique</small>${day(ranked.at(-1))}</div></div><small class="expert-only">Projection depuis ${last?new Date(last.t).toLocaleString('fr-FR'):'—'} · base ${fmt(last?.p)}</small><div>${chart}${modelNotes(f)}</div><div class="wish-horizons expert-only">${f.length?f.map(x=>`<div><small>+${x.h}h</small><strong>${fmt(x.price)}</strong><span class="${x.change>=0?'wish-up':'wish-down'}">${x.change>=0?'+':''}${x.change.toFixed(2)}%</span><small title="Fourchette indicative non calibrée">${fmt(x.lo)} – ${fmt(x.hi)}</small></div>`).join(''):'<p class="muted">Projection indisponible : données insuffisantes ou anciennes.</p>'}</div><p class="muted">Historique limité ; backtest exploratoire dans le détail, sans validation indépendante. <button onclick="show('guide');lesson(6)">Comprendre les projections</button></p></details>`;
  }catch(e){if(run===wishRun)cell.textContent='Historique indisponible : '+e.message}}
 }
 // Chart rendering v0.5. OHLC uses observed samples only.
 const chartModes={};let priceTimes=[];
 const modes=[['line','Courbe'],['area','Aire'],['step','Escalier'],['bar','Histogramme'],['candle','Bougies'],['hollow','Bougies creuses'],['ohlc','OHLC']];
-function modeFor(k){return chartModes[k]||{type:k==='sales'?'bar':'line',hours:4}}
+function modeFor(k){return chartModes[k]||{type:['sales','hour','day'].includes(k)?'bar':'line',hours:4}}
 function controls(k,modal=false){let wrap=document.createElement('div');wrap.className='toolbar';let sel=document.createElement('select'),period=document.createElement('select');sel.setAttribute('aria-label','Type de graphique');period.setAttribute('aria-label','Durée des bougies');for(let [v,n] of modes.filter(x=>k==='price'||!['candle','hollow','ohlc'].includes(x[0])))sel.add(new Option(n,v));for(let h of [1,2,4,8,12,24])period.add(new Option(h+'h',h));let m=modeFor(k);sel.value=m.type;period.value=m.hours;period.hidden=!['candle','hollow','ohlc'].includes(m.type);let update=()=>{chartModes[k]={type:sel.value,hours:+period.value};document.querySelectorAll('[data-chart-mode="'+k+'"]').forEach(el=>{el.children[0].value=sel.value;el.children[1].value=period.value;el.children[1].hidden=!['candle','hollow','ohlc'].includes(sel.value)});let d=chartData[k];if(d)graph(k,d.series,d.labels);if(activeChart===k&&$('chartModal').open)drawZoom()};sel.onchange=period.onchange=update;wrap.dataset.chartMode=k;wrap.append(sel,period);return wrap}
 function aggregateOHLC(times,values,hours){let buckets=new Map(),span=hours*3600000;times.forEach((t,i)=>{let v=values[i];if(!Number.isFinite(t)||!Number.isFinite(v))return;let b=Math.floor(t/span)*span;if(!buckets.has(b))buckets.set(b,[]);buckets.get(b).push([t,v])});return [...buckets].sort((a,b)=>a[0]-b[0]).map(([t,a])=>{a.sort((x,y)=>x[0]-y[0]);let v=a.map(x=>x[1]);return {t,o:v[0],h:Math.max(...v),l:Math.min(...v),c:v.at(-1),n:v.length}})}
 function chartLabel(t){return new Date(t).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
-graph=function(id,series,labels){let k=id==='zoomChart'?activeChart:id,c=$(id),m=modeFor(k);if(id!=='zoomChart'){chartData[id]={series,labels};c.onclick=()=>openChart(id);if(!c.previousElementSibling?.dataset.chartMode)c.before(controls(k))}let start=id==='zoomChart'?chartStart:0;if(id==='price'&&detailPriceRange){start=historyWindowStart(priceTimes,detailPriceRange);series=series.map(values=>values.slice(start));labels=labels.slice(start)}let candles=['candle','hollow','ohlc'].includes(m.type)&&k==='price',times=priceTimes.slice(start,start+labels.length),bars=candles?aggregateOHLC(times,series[0],m.hours):[];let vals=candles?bars.flatMap(b=>[b.l,b.h]):series.flat().filter(Number.isFinite),n=candles?bars.length:labels.length,w=c.clientWidth||350,h=id==='zoomChart'?420:id==='price'?250:220,ratio=devicePixelRatio||1;c.width=w*ratio;c.height=h*ratio;let g=c.getContext('2d');g.scale(ratio,ratio);let lo=Math.min(...vals),hi=Math.max(...vals);if(m.type==='bar')lo=Math.min(0,lo);if(lo===hi){lo-=Math.max(.0001,Math.abs(lo)*.01);hi+=Math.max(.0001,Math.abs(hi)*.01)}let left=65,right=w-12,top=15,bottom=h-35,step=(right-left)/Math.max(1,n),X=i=>left+(i+.5)*step,Y=v=>bottom-(v-lo)/(hi-lo)*(bottom-top),colors=[themeColor('--accent'),themeColor('--secondary')];function paint(){g.clearRect(0,0,w,h);g.font='11px system-ui';if(!vals.length){g.fillStyle=themeColor('--muted');g.fillText('Données indisponibles',20,30);return}for(let j=0;j<5;j++){let v=lo+(hi-lo)*j/4,y=Y(v);g.strokeStyle=themeColor('--line');g.beginPath();g.moveTo(left,y);g.lineTo(right,y);g.stroke();g.fillStyle=themeColor('--muted');g.fillText(v.toLocaleString('fr-FR',{maximumFractionDigits:k==='price'?4:2}),2,y)}if(candles){bars.forEach((b,i)=>{let x=X(i),bw=Math.max(1,Math.min(18,step*.65)),up=b.c>=b.o;g.strokeStyle=g.fillStyle=up?themeColor('--accent'):themeColor('--bad');g.lineWidth=1;g.beginPath();g.moveTo(x,Y(b.h));g.lineTo(x,Y(b.l));g.stroke();if(m.type==='ohlc'){g.beginPath();g.moveTo(x-bw/2,Y(b.o));g.lineTo(x,Y(b.o));g.moveTo(x,Y(b.c));g.lineTo(x+bw/2,Y(b.c));g.stroke()}else{let y=Math.min(Y(b.o),Y(b.c)),bh=Math.max(1,Math.abs(Y(b.o)-Y(b.c)));if(m.type==='hollow'&&up){g.fillStyle=themeColor('--panel');g.fillRect(x-bw/2,y,bw,bh);g.strokeRect(x-bw/2,y,bw,bh)}else g.fillRect(x-bw/2,y,bw,bh)}})}else series.forEach((s,j)=>{g.strokeStyle=g.fillStyle=colors[j%2];g.lineWidth=1.6;if(m.type==='bar'){s.forEach((v,i)=>{if(Number.isFinite(v)){let bw=Math.max(1,step*.8/series.length);g.fillRect(X(i)-step*.4+j*bw,Y(v),bw,Math.max(1,bottom-Y(v)))}});return}let run=[];function flush(){if(!run.length)return;g.beginPath();g.moveTo(X(run[0][0]),Y(run[0][1]));for(let a=1;a<run.length;a++){let [i,v]=run[a];if(m.type==='step')g.lineTo(X(i),Y(run[a-1][1]));g.lineTo(X(i),Y(v))}g.stroke();if(m.type==='area'){g.lineTo(X(run.at(-1)[0]),bottom);g.lineTo(X(run[0][0]),bottom);g.closePath();g.globalAlpha=.16;g.fill();g.globalAlpha=1}run=[]}s.forEach((v,i)=>{if(Number.isFinite(v))run.push([i,v]);else flush()});flush()});g.fillStyle=themeColor('--muted');for(let i=0;i<n;i+=Math.max(1,Math.ceil(n/5))){let l=candles?chartLabel(bars[i].t):labels[i];g.fillText(l,X(i)-Math.min(30,step/2),h-12)}}paint();c.onmousemove=null;c.onpointerleave=()=>{hoverTip.style.display='none';paint()};c.onpointermove=e=>{if(!n||!vals.length)return;let i=Math.max(0,Math.min(n-1,Math.floor((e.offsetX-left)/step))),x=X(i);paint();g.strokeStyle=themeColor('--muted');g.setLineDash([4,4]);g.beginPath();g.moveTo(x,top);g.lineTo(x,bottom);g.stroke();g.setLineDash([]);let fmt=v=>Number.isFinite(v)?v.toLocaleString('fr-FR',{maximumFractionDigits:4})+(['price','hour','day'].includes(k)?' g':''):'—';if(candles){let b=bars[i];hoverTip.textContent=chartLabel(b.t)+' · '+m.hours+'h (UTC aligné)\nO : '+fmt(b.o)+'\nH : '+fmt(b.h)+'\nL : '+fmt(b.l)+'\nC : '+fmt(b.c)+'\n'+b.n+' relevé(s) observé(s)'}else{hoverTip.textContent=labels[i]+'\n'+series.map((s,j)=>(k==='sales'?(j?'Corroborées : ':'Estimées : '):'')+fmt(s[i])).join('\n');series.forEach((s,j)=>{if(Number.isFinite(s[i])){g.fillStyle=colors[j%2];g.beginPath();g.arc(x,Y(s[i]),3,0,Math.PI*2);g.fill()}})}(id==='zoomChart'?$('chartModal'):document.body).append(hoverTip);hoverTip.style.display='block';hoverTip.style.left=Math.max(0,Math.min(e.clientX+14,innerWidth-hoverTip.offsetWidth-8))+'px';hoverTip.style.top=Math.max(0,Math.min(e.clientY+14,innerHeight-hoverTip.offsetHeight-8))+'px'}};
+graph=function(id,series,labels){let k=id==='zoomChart'?activeChart:id,c=$(id),m=modeFor(k);if(id!=='zoomChart'){chartData[id]={series,labels};c.onclick=()=>openChart(id);if(!c.previousElementSibling?.dataset.chartMode)c.before(controls(k))}let start=id==='zoomChart'?chartStart:0;if(id==='price'&&detailPriceRange){start=historyWindowStart(priceTimes,detailPriceRange);series=series.map(values=>values.slice(start));labels=labels.slice(start)}let candles=['candle','hollow','ohlc'].includes(m.type)&&k==='price',times=priceTimes.slice(start,start+labels.length),bars=candles?aggregateOHLC(times,series[0],m.hours):[];let vals=candles?bars.flatMap(b=>[b.l,b.h]):series.flat().filter(Number.isFinite),n=candles?bars.length:labels.length,w=c.clientWidth||350,h=id==='zoomChart'?420:id==='price'?250:220,ratio=devicePixelRatio||1;c.width=w*ratio;c.height=h*ratio;let g=c.getContext('2d');g.scale(ratio,ratio);let lo=Math.min(...vals),hi=Math.max(...vals);if(m.type==='bar')lo=Math.min(0,lo);if(lo===hi){lo-=Math.max(.0001,Math.abs(lo)*.01);hi+=Math.max(.0001,Math.abs(hi)*.01)}let monetary=['price','hour','day'].includes(k),left=monetary?Math.min(112,w*.36):65,right=w-12,top=15,bottom=h-35,step=(right-left)/Math.max(1,n),X=i=>left+(i+.5)*step,Y=v=>bottom-(v-lo)/(hi-lo)*(bottom-top),colors=[themeColor('--accent'),themeColor('--secondary')];function paint(){g.clearRect(0,0,w,h);g.font='11px system-ui';if(!vals.length){g.fillStyle=themeColor('--muted');g.fillText('Données indisponibles',20,30);return}for(let j=0;j<5;j++){let v=lo+(hi-lo)*j/4,y=Y(v);g.strokeStyle=themeColor('--line');g.beginPath();g.moveTo(left,y);g.lineTo(right,y);g.stroke();g.fillStyle=themeColor('--muted');if(monetary)canvasMoney(g,v,2,y,left-6);else g.fillText(v.toLocaleString('fr-FR',{maximumFractionDigits:2}),2,y)}if(candles){bars.forEach((b,i)=>{let x=X(i),bw=Math.max(1,Math.min(18,step*.65)),up=b.c>=b.o;g.strokeStyle=g.fillStyle=up?themeColor('--accent'):themeColor('--bad');g.lineWidth=1;g.beginPath();g.moveTo(x,Y(b.h));g.lineTo(x,Y(b.l));g.stroke();if(m.type==='ohlc'){g.beginPath();g.moveTo(x-bw/2,Y(b.o));g.lineTo(x,Y(b.o));g.moveTo(x,Y(b.c));g.lineTo(x+bw/2,Y(b.c));g.stroke()}else{let y=Math.min(Y(b.o),Y(b.c)),bh=Math.max(1,Math.abs(Y(b.o)-Y(b.c)));if(m.type==='hollow'&&up){g.fillStyle=themeColor('--panel');g.fillRect(x-bw/2,y,bw,bh);g.strokeRect(x-bw/2,y,bw,bh)}else g.fillRect(x-bw/2,y,bw,bh)}})}else series.forEach((s,j)=>{g.strokeStyle=g.fillStyle=colors[j%2];g.lineWidth=1.6;if(m.type==='bar'){s.forEach((v,i)=>{if(Number.isFinite(v)){let bw=Math.max(1,step*.8/series.length);g.fillRect(X(i)-step*.4+j*bw,Y(v),bw,Math.max(1,bottom-Y(v)))}});return}let run=[];function flush(){if(!run.length)return;g.beginPath();g.moveTo(X(run[0][0]),Y(run[0][1]));for(let a=1;a<run.length;a++){let [i,v]=run[a];if(m.type==='step')g.lineTo(X(i),Y(run[a-1][1]));g.lineTo(X(i),Y(v))}g.stroke();if(m.type==='area'){g.lineTo(X(run.at(-1)[0]),bottom);g.lineTo(X(run[0][0]),bottom);g.closePath();g.globalAlpha=.16;g.fill();g.globalAlpha=1}run=[]}s.forEach((v,i)=>{if(Number.isFinite(v))run.push([i,v]);else flush()});flush()});g.fillStyle=themeColor('--muted');const tickInterval=k==='day'||n<=7?1:Math.ceil(n/5);for(let i=0;i<n;i+=tickInterval){const label=candles?chartLabel(bars[i].t):labels[i],maxWidth=Math.min(75,step*tickInterval-3),width=Math.min(g.measureText(label).width,maxWidth);g.fillText(label,X(i)-width/2,h-12,maxWidth)}}paint();c.onmousemove=null;c.onpointerleave=()=>{hoverTip.style.display='none';paint()};c.onpointermove=e=>{if(!n||!vals.length)return;let i=Math.max(0,Math.min(n-1,Math.floor((e.offsetX-left)/step))),x=X(i);paint();g.strokeStyle=themeColor('--muted');g.setLineDash([4,4]);g.beginPath();g.moveTo(x,top);g.lineTo(x,bottom);g.stroke();g.setLineDash([]);let fmt=v=>monetary?goldHTML(v):Number.isFinite(v)?v.toLocaleString('fr-FR',{maximumFractionDigits:4}):'—';if(candles){let b=bars[i];hoverTip.innerHTML=esc(chartLabel(b.t))+' · '+m.hours+'h (UTC aligné)\nO : '+fmt(b.o)+'\nH : '+fmt(b.h)+'\nL : '+fmt(b.l)+'\nC : '+fmt(b.c)+'\n'+b.n+' relevé(s) observé(s)'}else{hoverTip.innerHTML=esc(labels[i])+'\n'+series.map((s,j)=>(k==='sales'?(j?'Corroborées : ':'Estimées : '):'')+fmt(s[i])).join('\n');series.forEach((s,j)=>{if(Number.isFinite(s[i])){g.fillStyle=colors[j%2];g.beginPath();g.arc(x,Y(s[i]),3,0,Math.PI*2);g.fill()}})}(id==='zoomChart'?$('chartModal'):document.body).append(hoverTip);hoverTip.style.display='block';hoverTip.style.left=Math.max(0,Math.min(e.clientX+14,innerWidth-hoverTip.offsetWidth-8))+'px';hoverTip.style.top=Math.max(0,Math.min(e.clientY+14,innerHeight-hoverTip.offsetHeight-8))+'px'}};
 const openChartOld=openChart;openChart=function(id){openChartOld(id);$('chartModeModal').replaceChildren(controls(id,true))};
 
 let tracks=[],page=0,filteredRows=[];
@@ -594,7 +738,7 @@ const prefKey='kazemarket.ui.v1';let prefs={theme:'dark',compact:false,hidden:[]
 function themeColor(k){return getComputedStyle(document.documentElement).getPropertyValue(k).trim()}
 function saveUI(){fetch('/preferences',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(prefs)}).then(r=>{if(!r.ok)throw Error(r.status)}).catch(e=>console.error('Preferences save failed',e))}
 function applyUI(){document.documentElement.dataset.theme=prefs.theme;document.body.classList.toggle('compact',prefs.compact);$('theme').value=prefs.theme;$('compact').checked=prefs.compact;saveUI();for(let [id,d] of Object.entries(chartData)){if(id!=='zoomChart'&&$(id)&&$(id).offsetWidth)graph(id,d.series,d.labels)}if($('chartModal').open&&activeChart)drawZoom()}
-const columnLabels=['Item','Catégorie','Sous-catégorie','Rareté','Niv.','Prix g','Médiane 7j g','Stock','Ventes estim.','Corroborées','Δ 24h','Profondeur 5%','ROI médiane','Signal'];
+const columnLabels=['Item','Catégorie','Sous-catégorie','Rareté','Niv.','Prix','Médiane 7j','Stock','Ventes estim.','Corroborées','Δ 24h','Profondeur 5%','ROI médiane','Signal'];
 function applyColumns(){let table=$('table').querySelector('table');if(!table)return;for(let row of table.rows){Array.from(row.cells).forEach(cell=>{const i=Number(cell.dataset.column);cell.style.display=i&&prefs.hidden.includes(i)?'none':'';if(row.parentElement.tagName==='TBODY'&&(i===11-1||i===12)){let n=parseFloat(cell.textContent);cell.classList.toggle('positive',n>0);cell.classList.toggle('negative',n<0)}})}}
 function columnControls(){$('columnOptions').replaceChildren(...columnLabels.slice(1).map((name,j)=>{let i=j+1,l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=!prefs.hidden.includes(i);c.onchange=()=>{prefs.hidden=prefs.hidden.filter(x=>x!==i);if(!c.checked)prefs.hidden.push(i);saveUI();applyColumns()};l.append(c,' '+name);return l}))}
 const baseRender=render;render=function(){let el=$('table'),left=el.scrollLeft,top=el.scrollTop;baseRender();applyColumns();el.scrollLeft=left;el.scrollTop=top};
@@ -609,10 +753,10 @@ function wallAnalysis(book,current,targetPrice,stock,volume){
  const ahead=a.filter(b=>b[0]<=goal).reduce((s,b)=>s+b[1],0),coverage=Number.isFinite(stock)&&stock>0?total/stock:null;
  return {a,total,base,threshold,goal,walls,ahead,coverage,hours:Number.isFinite(volume)&&volume>0?24*ahead/volume:null};
 }
-function wallHTML(book,current,targetPrice,row){const w=wallAnalysis(book,current,targetPrice,row?.listed,row?.vol24);if(!w)return '<p class="muted">Murs de vente : carnet absent ou format non reconnu.</p>';const g=p=>(p/10000).toFixed(4)+'g',pct=p=>(100*p).toFixed(1)+'%';return `<div class="trade-summary"><h3>Analyse des murs de vente</h3><p>${w.total} unités dans le carnet TK · couverture vs stock marché : ${w.coverage==null?'—':pct(w.coverage)} · horodatage propre au carnet non garanti.</p><p>Objectif analysé : ${g(w.goal)} · ${w.ahead} unités affichées à ce prix ou moins · ${w.hours==null?'volume indisponible':w.hours.toFixed(1)+'h de volume estimé au rythme 24h (pas un délai de vente)'}</p><p class="${w.walls.some(x=>x.blocking)?'bad':'muted'}">${w.walls.some(x=>x.blocking)?'Résistance potentielle avant objectif — prudence':w.walls.length?'Concentrations au-dessus de l’objectif':'Aucun mur selon les seuils choisis dans le carnet reçu'}</p>${w.walls.slice(0,10).map(x=>`<div style="margin:8px 0">${g(x.price)} · ${x.qty} unités · ${pct(x.share)} du carnet ${x.blocking?'· avant / à objectif':''}<div style="height:8px;background:var(--line)"><div style="height:8px;width:${100*x.share}%;background:var(--secondary)"></div></div></div>`).join('')}<small>Heuristique : ≥10 unités et ≥15% du carnet reçu au même prix. Carnet potentiellement partiel ou ancien ; aucune preuve de manipulation. Le modèle historique reste inchangé ; le signal d’achat tient compte des murs.</small></div>`;}
+function wallHTML(book,current,targetPrice,row){const w=wallAnalysis(book,current,targetPrice,row?.listed,row?.vol24);if(!w)return '<p class="muted">Murs de vente : carnet absent ou format non reconnu.</p>';const g=moneyHTML,pct=p=>(100*p).toFixed(1)+'%';return `<div class="trade-summary"><h3>Analyse des murs de vente</h3><p>${w.total} unités dans le carnet TK · couverture vs stock marché : ${w.coverage==null?'—':pct(w.coverage)} · horodatage propre au carnet non garanti.</p><p>Objectif analysé : ${g(w.goal)} · ${w.ahead} unités affichées à ce prix ou moins · ${w.hours==null?'volume indisponible':w.hours.toFixed(1)+'h de volume estimé au rythme 24h (pas un délai de vente)'}</p><p class="${w.walls.some(x=>x.blocking)?'bad':'muted'}">${w.walls.some(x=>x.blocking)?'Résistance potentielle avant objectif — prudence':w.walls.length?'Concentrations au-dessus de l’objectif':'Aucun mur selon les seuils choisis dans le carnet reçu'}</p>${w.walls.slice(0,10).map(x=>`<div style="margin:8px 0">${g(x.price)} · ${x.qty} unités · ${pct(x.share)} du carnet ${x.blocking?'· avant / à objectif':''}<div style="height:8px;background:var(--line)"><div style="height:8px;width:${100*x.share}%;background:var(--secondary)"></div></div></div>`).join('')}<small>Heuristique : ≥10 unités et ≥15% du carnet reçu au même prix. Carnet potentiellement partiel ou ancien ; aucune preuve de manipulation. Le modèle historique reste inchangé ; le signal d’achat tient compte des murs.</small></div>`;}
 
-function tradeSummary(c,f,last,i){let base=c/10000;if(c==null||!Number.isFinite(base)||base<=0||!f.length||!last)return '<div class="trade-summary">Données insuffisantes pour une estimation.</div>';let best=f.reduce((a,b)=>a.price>b.price?a:b),roi=100*(best.price*.95/base-1),threshold=base/.95;return `<div class="trade-summary"><strong class="${roi>0&&!best.risk?'good':'bad'}">${best.risk?'Risque élevé — vérifier la profondeur':roi>0?'Achat à étudier':'Attendre pour acheter'}</strong><p>${roi>0?'Le scénario central dépasse les frais, sans garantie de vente.':'La meilleure projection centrale ne couvre pas la commission de 5 %.'}</p><p>Seuil de revente : <b>${threshold.toFixed(4)}g</b> · Meilleur horizon estimé : ${best.h}h · ROI net : <b>${roi.toFixed(2)}%</b></p><p class="muted">Modèle expérimental, risque non calibré. Prix de départ du modèle : ${last.p.toFixed(4)}g.</p><label>Quantité <input type="number" min="1" max="100000" value="20" style="width:90px" oninput="tradeCalc(${i},${base},${best.price},${best.lo},${best.hi},this.value)"></label><div id="trade-${i}">Coût ${(20*base).toFixed(2)}g · Bénéfice net estimé ${(20*(best.price*.95-base)).toFixed(2)}g</div></div>`}
-function tradeCalc(i,b,p,l,h,q){q=Math.max(0,Math.min(100000,Math.floor(Number(q)||0)));$('trade-'+i).textContent=`Coût ${(q*b).toFixed(2)}g · Bénéfice net ${(q*(p*.95-b)).toFixed(2)}g · Scénarios ${(q*(l*.95-b)).toFixed(2)}g à ${(q*(h*.95-b)).toFixed(2)}g (hors invendus)`}
+function tradeSummary(c,f,last,i){let base=c/10000;if(c==null||!Number.isFinite(base)||base<=0||!f.length||!last)return '<div class="trade-summary">Données insuffisantes pour une estimation.</div>';let best=f.reduce((a,b)=>a.price>b.price?a:b),roi=100*(best.price*.95/base-1),threshold=base/.95;return `<div class="trade-summary"><strong class="${roi>0&&!best.risk?'good':'bad'}">${best.risk?'Risque élevé — vérifier la profondeur':roi>0?'Achat à étudier':'Attendre pour acheter'}</strong><p>${roi>0?'Le scénario central dépasse les frais, sans garantie de vente.':'La meilleure projection centrale ne couvre pas la commission de 5 %.'}</p><p>Seuil de revente : <b>${goldHTML(threshold)}</b> · Meilleur horizon estimé : ${best.h}h · ROI net : <b>${roi.toFixed(2)}%</b></p><p class="muted">Modèle expérimental, risque non calibré. Prix de départ du modèle : ${goldHTML(last.p)}.</p><label>Quantité <input type="number" min="1" max="100000" value="20" style="width:90px" oninput="tradeCalc(${i},${base},${best.price},${best.lo},${best.hi},this.value)"></label><div id="trade-${i}">Coût ${goldHTML(20*base)} · Bénéfice net estimé ${goldHTML(20*(best.price*.95-base))}</div></div>`}
+function tradeCalc(i,b,p,l,h,q){q=Math.max(0,Math.min(100000,Math.floor(Number(q)||0)));$('trade-'+i).innerHTML=`Coût ${goldHTML(q*b)} · Bénéfice net ${goldHTML(q*(p*.95-b))} · Scénarios ${goldHTML(q*(l*.95-b))} à ${goldHTML(q*(h*.95-b))} (hors invendus)`}
 const lessons=[
 ['Prix et commission','Un prix affiché est une offre, pas une vente. Si tu achètes à 10g et revends à 10,40g, la commission de 5 % laisse 9,88g. Le seuil exact est 10 / 0,95 = 10,5263g.','line','Tu achètes à 10g, revends à 10,40g. Ton résultat ?',['+0,40g','−0,12g','+0,12g'],1,'10,40 × 0,95 − 10 = −0,12g.'],
 ['Courbe, aire et escalier','La courbe relie les relevés. L’aire colore la zone sous la courbe. L’escalier maintient le dernier prix observé jusqu’au relevé suivant : cela ne prouve pas que le prix est resté stable.','line','Entre deux relevés, connaît-on le prix exact ?',['Oui','Non'],1,'Seuls les points observés sont connus.'],
@@ -625,8 +769,12 @@ const lessons=[
 ['Gestion du risque','Ne confonds pas rendement théorique et réalisé. Une annonce peut ne jamais se vendre. Diversifie, conserve des liquidités, teste de petites quantités et compare les sources.','forecast','Une projection très positive garantit-elle un bénéfice ?',['Oui','Non'],1,'Non : prix, liquidité et qualité des données peuvent changer.']];
 let completed=[];try{completed=JSON.parse(localStorage.getItem('kazeAcademy')||'[]');if(!Array.isArray(completed))completed=[]}catch{};
 function academyPlot(type){let axis='<path d="M45 15 V160 H450" stroke="currentColor" fill="none" opacity=".5"/>';let body='';let labels='';if(type==='candle'){body=[[90,110,65,125],[110,80,60,130],[80,50,30,95],[50,75,35,100]].map((a,i)=>`<line x1="${100+i*90}" x2="${100+i*90}" y1="${a[2]}" y2="${a[3]}" stroke="currentColor"/><rect x="${85+i*90}" y="${Math.min(a[0],a[1])}" width="30" height="${Math.abs(a[0]-a[1])}" fill="${a[1]<a[0]?'#168d68':'#c44c54'}"/>`).join('');labels='4 périodes · mèches = extrêmes observés'}else if(type==='bar'||type==='week'){let a=type==='week'?[75,90,85,80,65,35,50]:[100,70,50,85,40];body=a.map((v,i)=>`<rect x="${55+i*55}" y="${160-v}" width="35" height="${v}" fill="var(--accent)" opacity=".8"/><text x="${72+i*55}" y="177" text-anchor="middle" fill="currentColor" font-size="11">${type==='week'?['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'][i]:i+1}</text>`).join('');labels=type==='week'?'Exemple : samedi le moins cher':'Quantités par période'}else if(type==='forecast'){body='<polygon points="45,110 145,65 245,45 345,20 445,10 445,150 345,140 245,135 145,125" fill="var(--accent)" opacity=".18"/><path d="M45 110 L145 100 L245 90 L345 80 L445 70" stroke="var(--accent)" stroke-width="3" stroke-dasharray="6 4" fill="none"/><path d="M45 55 H445" stroke="currentColor" stroke-dasharray="3 4"/><text x="440" y="49" text-anchor="end" fill="currentColor" font-size="12">Seuil de rentabilité</text>';labels='Pointillés = projection · zone = incertitude'}else{body='<polyline points="45,125 125,90 205,105 285,50 365,80 445,35" fill="none" stroke="var(--accent)" stroke-width="3"/>'+[125,90,105,50,80,35].map((v,i)=>`<circle cx="${45+i*80}" cy="${v}" r="4" fill="var(--accent)"/>`).join('');labels='Points = relevés · axe horizontal = temps'}return `<svg class="academy-plot" viewBox="0 0 480 205" role="img" aria-label="${labels}">${axis}${body}<text x="240" y="195" text-anchor="middle" fill="currentColor" font-size="12">${labels}</text></svg>`}
-function lesson(i){let a=lessons[i];$('academyProgress').textContent=`Progression : ${completed.length}/${lessons.length} leçons validées (ce navigateur)`;$('academyNav').innerHTML=lessons.map((x,j)=>`<button class="${i===j?'academy-nav-active':''}" onclick="lesson(${j})">${completed.includes(j)?'✓ ':''}${j+1}. ${x[0]}</button>`).join('');$('academyLesson').innerHTML=`<div class="academy-lesson"><h3>${i+1}. ${a[0]}</h3><p>${a[1]}</p>${academyPlot(a[2])}<p class="muted">Schéma pédagogique fictif, pas de données de marché.</p><h3>À toi de jouer</h3><p>${a[3]}</p>${a[4].map((v,j)=>`<button class="academy-choice" onclick="answerLesson(${i},${j})">${v}</button>`).join('')}<div id="academyAnswer" aria-live="polite"></div><button onclick="lesson(${Math.max(0,i-1)})" ${i===0?'disabled':''}>Précédent</button> <button onclick="lesson(${Math.min(lessons.length-1,i+1)})" ${i===lessons.length-1?'disabled':''}>Suivant</button></div>`}
-function answerLesson(i,j){let a=lessons[i],ok=j===a[5];if(ok&&!completed.includes(i)){completed.push(i);try{localStorage.setItem('kazeAcademy',JSON.stringify(completed))}catch{}lesson(i)}$('academyAnswer').innerHTML=`<div class="academy-answer"><strong class="${ok?'good':'bad'}">${ok?'Bonne réponse !':'Pas tout à fait.'}</strong><p>${a[6]}</p></div>`}
+function lessonMoney(text) {
+  return esc(text).replace(/([+−-]?)(\d+(?:[,.]\d+)?)\s*g\b/g, (_, sign, value) =>
+    (sign === '+' ? '+' : '') + goldHTML(Number(value.replace(',', '.')) * (sign === '−' || sign === '-' ? -1 : 1)));
+}
+function lesson(i){let a=lessons[i];$('academyProgress').textContent=`Progression : ${completed.length}/${lessons.length} leçons validées (ce navigateur)`;$('academyNav').innerHTML=lessons.map((x,j)=>`<button class="${i===j?'academy-nav-active':''}" onclick="lesson(${j})">${completed.includes(j)?'✓ ':''}${j+1}. ${x[0]}</button>`).join('');$('academyLesson').innerHTML=`<div class="academy-lesson"><h3>${i+1}. ${a[0]}</h3><p>${lessonMoney(a[1])}</p>${academyPlot(a[2])}<p class="muted">Schéma pédagogique fictif, pas de données de marché.</p><h3>À toi de jouer</h3><p>${lessonMoney(a[3])}</p>${a[4].map((v,j)=>`<button class="academy-choice" onclick="answerLesson(${i},${j})">${lessonMoney(v)}</button>`).join('')}<div id="academyAnswer" aria-live="polite"></div><button onclick="lesson(${Math.max(0,i-1)})" ${i===0?'disabled':''}>Précédent</button> <button onclick="lesson(${Math.min(lessons.length-1,i+1)})" ${i===lessons.length-1?'disabled':''}>Suivant</button></div>`}
+function answerLesson(i,j){let a=lessons[i],ok=j===a[5];if(ok&&!completed.includes(i)){completed.push(i);try{localStorage.setItem('kazeAcademy',JSON.stringify(completed))}catch{}lesson(i)}$('academyAnswer').innerHTML=`<div class="academy-answer"><strong class="${ok?'good':'bad'}">${ok?'Bonne réponse !':'Pas tout à fait.'}</strong><p>${lessonMoney(a[6])}</p></div>`}
 $('learningMode').onchange=()=>{prefs.learningMode=$('learningMode').value;document.body.classList.toggle('expert',prefs.learningMode==='expert');saveUI()};
 lesson(0);
 
@@ -638,24 +786,28 @@ function changeTarget(){prefs.targetROI=Math.max(0,Math.min(100,Number($('target
 function featureUI(){for(let k of ['sector','pulse','craft','portfolio','wishlist','guide']){let b=document.querySelector(`nav button[onclick^="show('${k}')"]`);if(b)b.hidden=!enabled(k)}$('targetROI').value=target();$('featureOptions').replaceChildren(...Object.entries(featureNames).map(([k,n])=>{let l=document.createElement('label'),c=document.createElement('input');l.style.display='block';l.style.padding='8px';c.type='checkbox';c.checked=enabled(k);c.onchange=()=>{prefs.features={...prefs.features,[k]:c.checked};saveUI();featureUI()};l.append(c,' '+n);return l}))}
 function profile(full){prefs.features=Object.fromEntries(Object.keys(featureNames).map(k=>[k,full||['wishlist','guide','thresholds'].includes(k)]));saveUI();featureUI()}
 const oldShow10=show;show=function(id){if(id in featureNames&&!enabled(id))id='screen';oldShow10(id);if(id==='pulse')renderPulse();if(id==='settings')featureUI()};
-function renderPulse(){let min=Math.max(0,Number($('pulseMin').value)||0),a=rows.filter(x=>Number.isFinite(x.ask)&&x.ask>0&&Number.isFinite(x.vol24)&&x.vol24>=min);let delta=x=>x.open24>0?100*(x.ask/x.open24-1):null,roi=x=>x.m7>0?100*(.95*x.m7/x.ask-1):null;let panels=[['Hausses 24h',delta,1,'%'],['Baisses 24h',delta,-1,'%'],['Potentiel net vers médiane 7j',roi,1,'%'],['Ventes estimées 24h',x=>x.vol24,1,'']];$('pulseGrid').innerHTML=panels.map(([n,fn,dir,u])=>'<div><h3>'+n+'</h3><table><tbody>'+a.map(x=>({x,v:fn(x)})).filter(o=>Number.isFinite(o.v)&&(n==='Hausses 24h'?o.v>0:n==='Baisses 24h'?o.v<0:n.startsWith('Potentiel')?o.v>0:true)).sort((a,b)=>dir*(b.v-a.v)).slice(0,12).map(o=>`<tr><td><button class="item-link" onclick="detail(${Number(o.x.id)})">${esc(o.x.name)}</button></td><td><strong class="${n==='Baisses 24h'?'bad':u?'good':''}">${o.v.toLocaleString('fr-FR',{maximumFractionDigits:u?1:0})}${u}</strong><small>${gold(o.x.ask)} g</small></td></tr>`).join('')+'</tbody></table></div>').join('');}
-function thresholdChart(f,last,current){if(!f.length||!last)return '';let base=current/10000,valid=current!=null&&base>0,levels=valid&&enabled('thresholds')?[['Prix marché',base,'var(--muted)'],['Équilibre',base/.95,'#d7a83b'],['Objectif +'+target()+'%',base*(1+target()/100)/.95,'#219b68']]:[];if(target()===0)levels=levels.slice(0,2);let vals=[last.p,...f.flatMap(o=>enabled('band')?[o.lo,o.hi,o.price]:[o.price]),...levels.map(l=>l[1])],lo=Math.min(...vals),hi=Math.max(...vals),pad=(hi-lo||hi*.01)*.12;lo=Math.max(0,lo-pad);hi+=pad;let X=h=>55+h*13,Y=v=>175-150*(v-lo)/(hi-lo||1),pts=a=>a.map(([h,v])=>X(h)+','+Y(v)).join(' ');let band=enabled('band')?`<polygon points="${pts([[0,last.p],...f.map(o=>[o.h,o.hi]),...f.slice().reverse().map(o=>[o.h,o.lo])])}" fill="var(--accent)" opacity=".14"/>`:'';let grid=Array.from({length:5},(_,i)=>lo+(hi-lo)*i/4).map(v=>`<path d="M55 ${Y(v)} H367" stroke="var(--line)"/><text x="50" y="${Y(v)+3}" text-anchor="end" font-size="9" fill="currentColor">${v.toFixed(3)}g</text>`).join('');let best=f.reduce((a,b)=>a.price>b.price?a:b),buy=best.price*.95/(1+target()/100);return `<svg class="wish-chart" viewBox="0 0 400 205" role="img" aria-label="Projection et seuils de rentabilité">${grid}${band}${levels.map(l=>`<path d="M55 ${Y(l[1])} H367" stroke="${l[2]}" stroke-dasharray="5 3"/>`).join('')}<polyline points="${pts([[0,last.p],...f.map(o=>[o.h,o.price])])}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 3"/>${f.map(o=>`<circle cx="${X(o.h)}" cy="${Y(o.price)}" r="4" fill="var(--accent)"><title>+${o.h}h : ${o.price.toFixed(4)}g</title></circle>`).join('')}${[0,...f.map(o=>o.h)].map(h=>`<text x="${X(h)}" y="195" font-size="10" text-anchor="middle" fill="currentColor">${h}h</text>`).join('')}</svg><div class="toolbar"><small style="color:var(--accent)">● Projection</small>${levels.map(l=>`<small style="color:${l[2]}">— ${l[0]} : ${l[1].toFixed(4)}g</small>`).join('')}</div>${levels.length?`<p>Prix d'achat maximum pour +${target()}% net : <b>${buy.toFixed(4)}g</b> (projection centrale +${best.h}h).</p>`:''}<small>Hors dépôts perdus, invendus et profondeur. Fourchette non calibrée.</small>`}
+function renderPulse(){let min=Math.max(0,Number($('pulseMin').value)||0),a=rows.filter(x=>Number.isFinite(x.ask)&&x.ask>0&&Number.isFinite(x.vol24)&&x.vol24>=min);let delta=x=>x.open24>0?100*(x.ask/x.open24-1):null,roi=x=>x.m7>0?100*(.95*x.m7/x.ask-1):null;let panels=[['Hausses 24h',delta,1,'%'],['Baisses 24h',delta,-1,'%'],['Potentiel net vers médiane 7j',roi,1,'%'],['Ventes estimées 24h',x=>x.vol24,1,'']];$('pulseGrid').innerHTML=panels.map(([n,fn,dir,u])=>'<div><h3>'+n+'</h3><table><tbody>'+a.map(x=>({x,v:fn(x)})).filter(o=>Number.isFinite(o.v)&&(n==='Hausses 24h'?o.v>0:n==='Baisses 24h'?o.v<0:n.startsWith('Potentiel')?o.v>0:true)).sort((a,b)=>dir*(b.v-a.v)).slice(0,12).map(o=>`<tr><td><button class="item-link" onclick="detail(${Number(o.x.id)})">${esc(o.x.name)}</button></td><td><strong class="${n==='Baisses 24h'?'bad':u?'good':''}">${o.v.toLocaleString('fr-FR',{maximumFractionDigits:u?1:0})}${u}</strong><small>${gold(o.x.ask)}</small></td></tr>`).join('')+'</tbody></table></div>').join('');}
+function svgMoneyLabel(value, x, centerY, width, centered = false) {
+  return `<foreignObject x="${x}" y="${centerY-8}" width="${width}" height="16" aria-hidden="true"><div xmlns="http://www.w3.org/1999/xhtml" class="coin-axis${centered?' coin-axis-centered':''}">${goldHTML(value,true)}</div></foreignObject>`;
+}
+function thresholdChart(f,last,current){if(!f.length||!last)return '';let base=current/10000,valid=current!=null&&base>0,levels=valid&&enabled('thresholds')?[['Prix marché',base,'var(--muted)'],['Équilibre',base/.95,'#d7a83b'],['Objectif +'+target()+'%',base*(1+target()/100)/.95,'#219b68']]:[];if(target()===0)levels=levels.slice(0,2);let vals=[last.p,...f.flatMap(o=>enabled('band')?[o.lo,o.hi,o.price]:[o.price]),...levels.map(l=>l[1])],lo=Math.min(...vals),hi=Math.max(...vals),pad=(hi-lo||hi*.01)*.12;lo=Math.max(0,lo-pad);hi+=pad;let X=h=>96+h*12,Y=v=>175-150*(v-lo)/(hi-lo||1),pts=a=>a.map(([h,v])=>X(h)+','+Y(v)).join(' ');let band=enabled('band')?`<polygon points="${pts([[0,last.p],...f.map(o=>[o.h,o.hi]),...f.slice().reverse().map(o=>[o.h,o.lo])])}" fill="var(--accent)" opacity=".14"/>`:'';let grid=Array.from({length:5},(_,i)=>lo+(hi-lo)*i/4).map(v=>`<path d="M96 ${Y(v)} H384" stroke="var(--line)"/>${svgMoneyLabel(v,0,Y(v),92)}`).join('');let best=f.reduce((a,b)=>a.price>b.price?a:b),buy=best.price*.95/(1+target()/100);return `<svg class="wish-chart" viewBox="0 0 400 205" role="img" aria-label="Projection et seuils de rentabilité">${grid}${band}${levels.map(l=>`<path d="M96 ${Y(l[1])} H384" stroke="${l[2]}" stroke-dasharray="5 3"/>`).join('')}<polyline points="${pts([[0,last.p],...f.map(o=>[o.h,o.price])])}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 3"/>${f.map(o=>`<circle cx="${X(o.h)}" cy="${Y(o.price)}" r="4" fill="var(--accent)"><title>+${o.h}h : ${goldText(o.price,true)}</title></circle>`).join('')}${[0,...f.map(o=>o.h)].map(h=>`<text x="${X(h)}" y="195" font-size="10" text-anchor="middle" fill="currentColor">${h}h</text>`).join('')}</svg><div class="toolbar"><small style="color:var(--accent)">● Projection</small>${levels.map(l=>`<small style="color:${l[2]}">— ${l[0]} : ${goldHTML(l[1])}</small>`).join('')}</div>${levels.length?`<p>Prix d'achat maximum pour +${target()}% net : <b>${goldHTML(buy)}</b> (projection centrale +${best.h}h).</p>`:''}<small>Hors dépôts perdus, invendus et profondeur. Fourchette non calibrée.</small>`}
 lessons.push(['Seuils de rentabilité','Pour un achat à 10g, revendre à 10 / 0,95 = 10,5263g couvre la commission de 5 %. Pour viser 10 % net, il faut 11,5789g. Le prix cible ne garantit pas une vente.','forecast','À quel prix revendre un objet acheté 10g pour couvrir les frais ?',['10g','10,53g','10,40g'],1,'10,53 × 0,95 ≈ 10g. Les dépôts perdus ne sont pas inclus.']);
 fetch('/preferences').then(r=>r.json()).then(v=>{if(v&&!Array.isArray(v)&&typeof v==='object')Object.assign(prefs,v);if(!Array.isArray(prefs.hidden))prefs.hidden=[];if(!['dark','light','royal','ember','midnight'].includes(prefs.theme))prefs.theme='dark';$('learningMode').value=prefs.learningMode==='expert'?'expert':'simple';document.body.classList.toggle('expert',prefs.learningMode==='expert');columnControls();applyUI();featureUI()}).catch(()=>applyUI()).finally(()=>Promise.all([loadWishes(),loadTracks()]).then(init));
 const priorGraph11=graph;graph=function(id,s,l){priorGraph11(id,s,l);if(id!=='price'&&!(id==='zoomChart'&&activeChart==='price'))return;};
-function chartExtras(){let d=chartData.price;if(!d)return;let a=d.series[0],n=Number($('maPeriod').value),m=a.map((v,i)=>{let b=a.slice(Math.max(0,i-n+1),i+1);return b.length===n&&b.every(Number.isFinite)?b.reduce((x,y)=>x+y,0)/n:null});$('maResult').innerHTML= `<p>Dernier prix : ${a.filter(Number.isFinite).at(-1)?.toFixed(4)??'—'}g · Moyenne ${n} relevés : ${m.filter(Number.isFinite).at(-1)?.toFixed(4)??'—'}g</p>`;}
+function chartExtras(){let d=chartData.price;if(!d)return;let a=d.series[0],n=Number($('maPeriod').value),m=a.map((v,i)=>{let b=a.slice(Math.max(0,i-n+1),i+1);return b.length===n&&b.every(Number.isFinite)?b.reduce((x,y)=>x+y,0)/n:null});$('maResult').innerHTML= `<p>Dernier prix : ${goldHTML(a.filter(Number.isFinite).at(-1))} · Moyenne ${n} relevés : ${goldHTML(m.filter(Number.isFinite).at(-1))}</p>`;}
 
 function sectorRender(){let groups=new Map();for(let x of rows){let k=String(x.cls??'Non renseigné');if(!groups.has(k))groups.set(k,[]);groups.get(k).push(x)}$('sectorOut').innerHTML='<table><thead><tr><th>Catégorie (code broker)</th><th>Items</th><th>Variation médiane 24h</th><th>Ventes estimées</th><th>Couverture</th></tr></thead><tbody>'+[...groups].map(([k,a])=>{let v=a.filter(x=>x.ask>0&&x.open24>0).map(x=>100*(x.ask/x.open24-1)),s=a.filter(x=>Number.isFinite(x.vol24));return `<tr><td>${esc(k)}</td><td>${a.length}</td><td>${v.length?median(v).toFixed(2)+'%':'—'}</td><td>${s.length?s.reduce((t,x)=>t+x.vol24,0):'—'}</td><td>${v.length}/${a.length}</td></tr>`}).join('')+'</tbody></table>'}
 
-function alertsRender(){let a=prefs.alertRules||[];$('alertsOut').innerHTML=a.map((r,i)=>{let x=rows.find(x=>Number(x.id)===r.id),same=r.market===$('market').value,match=same&&x?.ask>0&&x.ask/10000<=r.max&&x.depth5>=r.qty;return `<p>${esc(r.name)} · ${r.max}g max · profondeur 5% ≥ ${r.qty} · ${!same?'Autre marché':match?'Seuil atteint (vérifier le carnet)':'Non déclenchée / données absentes'} <button onclick="removeAlert(${i})">Retirer</button></p>`}).join('')||'Aucune règle';}
+function alertsRender(){let a=prefs.alertRules||[];$('alertsOut').innerHTML=a.map((r,i)=>{let x=rows.find(x=>Number(x.id)===r.id),same=r.market===$('market').value,match=same&&x?.ask>0&&x.ask/10000<=r.max&&x.depth5>=r.qty;return `<p>${esc(r.name)} · ${goldHTML(Number(r.max))} max · profondeur 5% ≥ ${esc(r.qty)} · ${!same?'Autre marché':match?'Seuil atteint (vérifier le carnet)':'Non déclenchée / données absentes'} <button onclick="removeAlert(${i})">Retirer</button></p>`}).join('')||'Aucune règle';}
 function addAlert(){let q=$('alertItem').value.trim().toLowerCase(),x=rows.find(x=>String(x.id)===q||x.name.toLowerCase()===q),max=Number($('alertMax').value),qty=Number($('alertQty').value);if(!x||!(max>0)||!Number.isInteger(qty)||qty<1)return alert('Vérifier item, prix et quantité');(prefs.alertRules??=[]).push({id:Number(x.id),name:x.name,max,qty,market:$('market').value});saveUI();alertsRender()}
 function removeAlert(i){prefs.alertRules.splice(i,1);saveUI();alertsRender()}
 
-function indicators(){let a=chartData.price?.series[0]?.filter(Number.isFinite)||[],n=14;if(a.length<n+1){$('indicatorOut').textContent='Historique insuffisant';return}let b=a.slice(-n-1),d=b.slice(1).map((v,i)=>v-b[i]),up=d.reduce((s,v)=>s+Math.max(0,v),0),down=d.reduce((s,v)=>s+Math.max(0,-v),0),r=up+down===0?50:down===0?100:100-100/(1+up/down),m=a.slice(-20),avg=m.reduce((s,v)=>s+v,0)/m.length,sd=Math.sqrt(m.reduce((s,v)=>s+(v-avg)**2,0)/m.length);$('indicatorOut').textContent=`RSI simple 14 variations : ${r.toFixed(1)} · ${m.length===20?'Bollinger 20 : '+(avg-2*sd).toFixed(4)+' / '+avg.toFixed(4)+' / '+(avg+2*sd).toFixed(4):'Bollinger : données insuffisantes'}`}
+function indicators(){let a=chartData.price?.series[0]?.filter(Number.isFinite)||[],n=14;if(a.length<n+1){$('indicatorOut').textContent='Historique insuffisant';return}let b=a.slice(-n-1),d=b.slice(1).map((v,i)=>v-b[i]),up=d.reduce((s,v)=>s+Math.max(0,v),0),down=d.reduce((s,v)=>s+Math.max(0,-v),0),r=up+down===0?50:down===0?100:100-100/(1+up/down),m=a.slice(-20),avg=m.reduce((s,v)=>s+v,0)/m.length,sd=Math.sqrt(m.reduce((s,v)=>s+(v-avg)**2,0)/m.length);$('indicatorOut').innerHTML=`RSI simple 14 variations : ${r.toFixed(1)} · ${m.length===20?'Bollinger 20 : '+goldHTML(avg-2*sd)+' / '+goldHTML(avg)+' / '+goldHTML(avg+2*sd):'Bollinger : données insuffisantes'}`}
 function noteSave(){if(!selected)return;(prefs.notes??={})[$('market').value+'/'+selected]=$('itemNote').value;saveUI()}
 
 function paperState(){return prefs.paper??={cash:1000,positions:{},ledger:[]}}
-function paperRender(){let s=paperState();$('paperOut').innerHTML=`<h3>Solde fictif : ${s.cash.toFixed(2)}g</h3>`+Object.entries(s.positions).filter(([k,q])=>q>0).map(([k,q])=>`<p>${esc(rows.find(x=>k===$('market').value+'/'+x.id)?.name||s.ledger.slice().reverse().find(x=>x.key===k)?.name||"Objet non identifié")} : ${q} unités</p>`).join('')+'<h3>Journal</h3>'+s.ledger.slice(-30).reverse().map(x=>`<p>${esc(new Date(x.date).toLocaleString('fr-FR'))} · ${esc(x.side)} ${x.q} × ${esc(x.name)} à ${x.p.toFixed(4)}g</p>`).join('')}
+$('paperInitialCapital').innerHTML = goldHTML(1000);
+function paperRender(){let s=paperState();$('paperOut').innerHTML=`<h3>Solde fictif : ${goldHTML(s.cash)}</h3>`+Object.entries(s.positions).filter(([k,q])=>q>0).map(([k,q])=>`<p>${esc(rows.find(x=>k===$('market').value+'/'+x.id)?.name||s.ledger.slice().reverse().find(x=>x.key===k)?.name||"Objet non identifié")} : ${q} unités</p>`).join('')+'<h3>Journal</h3>'+s.ledger.slice(-30).reverse().map(x=>`<p>${esc(new Date(x.date).toLocaleString('fr-FR'))} · ${esc(x.side)} ${x.q} × ${esc(x.name)} à ${goldHTML(x.p)}</p>`).join('')}
 function paperTrade(side){let q=Number($('paperQty').value),v=$('paperItem').value.trim().toLowerCase(),x=rows.find(x=>String(x.id)===v||x.name.toLowerCase()===v);if(!x||!Number.isInteger(q)||q<1||!(x.ask>0))return alert('Item ou quantité invalide');let s=paperState(),k=$('market').value+'/'+x.id,p=x.ask/10000,owned=s.positions[k]||0;if(side==='achat'&&(q*p>s.cash||!Number.isFinite(x.listed)||q>x.listed))return alert('Solde ou stock insuffisant');if(side==='vente'&&q>owned)return alert('Position insuffisante');s.cash+=side==='achat'?-q*p:q*p*.95;s.positions[k]=owned+(side==='achat'?q:-q);s.ledger.push({date:new Date().toISOString(),side,q,p,key:k,name:x.name});saveUI();paperRender()}
 
 function backtest(){let a=chartData.price?.series[0]||[],t=priceTimes||[],h=Number($('btHours').value),trades=[],next=0;for(let i=24;i<a.length;i++){if(i<next||!(a[i]>0)||!Number.isFinite(t[i]))continue;let past=a.slice(0,i).filter((v,j)=>v>0&&t[j]>=t[i]-48*3600000);if(past.length<12)continue;let m=median(past);if(.95*m/a[i]-1<.10)continue;let j=i+1;while(j<a.length&&t[j]<t[i]+h*3600000)j++;if(j>=a.length)break;if(t[j]>t[i]+(h+2)*3600000||!(a[j]>0))continue;trades.push(.95*a[j]/a[i]-1);next=j+1}let equity=1,peak=1,dd=0;for(let r of trades){equity*=1+r;peak=Math.max(peak,equity);dd=Math.max(dd,1-equity/peak)}$('btOut').textContent=trades.length?`${trades.length} opérations · gains ${trades.filter(r=>r>0).length}/${trades.length} · rendement composé ${(100*(equity-1)).toFixed(2)}% · drawdown ${(100*dd).toFixed(2)}% · moyenne ${(100*trades.reduce((s,r)=>s+r,0)/trades.length).toFixed(2)}%`:'Aucune opération évaluable avec ces règles.'}
@@ -675,20 +827,213 @@ function brokerMillis(t){if(typeof t==="number"||typeof t==="string"&&/^\d+$/.te
 function depthRisk(f,book,current){return f.map(x=>{let w=wallAnalysis(book,current,x.price);return {...x,risk:x.risk||!!w?.walls.some(v=>v.blocking)}})}
 
 
-// Copper prices; whole recipe batches, no credit for unused output.
-function craftEngine(recipes, prices, vendor, maxDepth=5){
- const by=new Map(); const valid=recipes.filter(r=>Number.isSafeInteger(Number(r.item))&&Number.isSafeInteger(Number(r.qty))&&r.qty>0&&Array.isArray(r.r)&&r.r.length&&r.r.every(a=>Array.isArray(a)&&Number.isSafeInteger(Number(a[0]))&&Number.isSafeInteger(Number(a[1]))&&a[1]>0));
- for(const r of valid){let id=Number(r.item);if(!by.has(id))by.set(id,[]);by.get(id).push(r)}
- const positive=x=>Number.isFinite(Number(x))&&Number(x)>0;
- function direct(id,n){let a=prices.get(id)?.ask,v=vendor?.[id],opts=[];if(positive(a))opts.push({cost:Number(a)*n,lines:[`${id} ×${n} HV`]});if(positive(v))opts.push({cost:Number(v)*n,lines:[`${id} ×${n} marchand`]});return opts.sort((a,b)=>a.cost-b.cost)[0]||null}
- function plan(id,n,path,depth,budget){let best=direct(id,n);if(depth<=0||path.has(id)||--budget.left<0)return best;let next=new Set(path);next.add(id);for(const r of by.get(id)||[]){let p=batch(r,Math.ceil(n/Number(r.qty)),next,depth-1,budget);if(p&&(!best||p.cost<best.cost))best={cost:p.cost,lines:[`Fabriquer ${r.name||id} ×${Math.ceil(n/Number(r.qty))*Number(r.qty)}`,...p.lines]}}return best}
- function batch(r,n,path,depth,budget,recursive=true){let cost=0,lines=[],needs=new Map();for(let [id,q] of r.r){id=Number(id);needs.set(id,(needs.get(id)||0)+Number(q)*n)}for(let [id,q] of needs){let p=recursive?plan(id,q,path,depth,budget):direct(id,q);if(!p)return null;cost+=p.cost;lines.push(...p.lines)}return Number.isFinite(cost)?{cost,lines}:null}
- function evaluate(r,n=1){if(!valid.includes(r)||!Number.isSafeInteger(n)||n<1||n>1000)return null;let id=Number(r.item),qty=Number(r.qty)*n,ask=prices.get(id)?.ask,raw=batch(r,n,new Set([id]),0,{left:0},false),budget={left:3000},p=batch(r,n,new Set([id]),maxDepth,budget),buy=direct(id,qty);if(!p||!positive(ask)||p.cost<=0)return null;let revenue=Number(ask)*qty*.95;return {r,qty,cost:p.cost,directCost:raw?.cost??null,buyCost:buy?.cost??null,profit:revenue-p.cost,roi:(revenue/p.cost-1)*100,breakeven:p.cost/(qty*.95),vol:prices.get(id)?.vol24,components:p.lines.join(' → '),limited:budget.left<0}}
- return {evaluate,valid};
-}
-if(typeof module!=='undefined')module.exports=craftEngine;
+function craftIntelligence() {
+  const workspace = document.createElement('div');
+  workspace.innerHTML = `
+    <button type="button">Retour au tableau de bord</button>
+    <h2>Craft Intelligence</h2>
+    <form class="craft-controls">
+      <label>Lots par recette<input name="lots" type="number" min="1" max="1000" value="1" required></label>
+      <label>Recette ou métier<input name="query" type="search" data-craft-search placeholder="Nom, métier ou ID"></label>
+      <label>Trier par<select name="sort">
+        <option value="roi">ROI décroissant</option>
+        <option value="profit">Marge nette décroissante</option>
+        <option value="name">Nom de recette</option>
+        <option value="qty">Quantité décroissante</option>
+        <option value="directCost">Composants directs · coût croissant</option>
+        <option value="cost">Fabrication · coût croissant</option>
+        <option value="buyCost">Achat du produit · prix croissant</option>
+        <option value="breakeven">Seuil unitaire croissant</option>
+        <option value="vol">Ventes estimées décroissantes</option>
+      </select></label>
+      <label class="craft-toggle"><input name="profitable" type="checkbox" checked> Rentables uniquement</label>
+      <button type="submit" class="primary">Calculer</button>
+    </form>
+    <p class="craft-result-status muted" role="status"></p>
+    <div class="craft-card-grid"></div>
+    <details class="craft-calculation-notes">
+      <summary>Hypothèses de calcul</summary>
+      <p class="muted">Recettes TK.GG, compatibilité Forever non vérifiée. Prix minimum indicatifs, commission de 5 %, hors dépôts, délais de réutilisation et restrictions de métier. Calcul en lots entiers, sans valoriser les surplus. Les coûts estimatifs ne garantissent pas la profondeur du marché.</p>
+    </details>`;
+  mountWorkspace(workspace, 'craftIntelPage');
+  workspace.classList.add('craft-recipe-workspace');
+  workspace.firstElementChild.onclick = () => show('dashboard');
+  const form = workspace.querySelector('form');
+  const lots = form.elements.namedItem('lots');
+  const query = form.elements.namedItem('query');
+  const sort = form.elements.namedItem('sort');
+  const profitable = form.elements.namedItem('profitable');
+  const submit = form.querySelector('button');
+  const status = workspace.querySelector('[role="status"]');
+  const grid = workspace.querySelector('.craft-card-grid');
+  const marketKey = $('market').value;
+  const expandedRecipes = new Set();
+  const percent = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 });
+  let results = [];
 
-function craftIntelligence(){let d=document.createElement('div');d.style.cssText='width:min(96vw,1250px);max-height:85vh;overflow:auto;background:var(--panel);color:var(--fg)';d.innerHTML='<button>Fermer</button><h2>Craft Intelligence — v0.69</h2><p>Recettes TK.GG, compatibilité Forever non vérifiée. Prix minimum indicatifs, commission 5%, hors dépôts, cooldowns et restrictions de métier. Lots entiers, surplus non valorisé. Les coûts sont estimatifs et ne garantissent pas la profondeur.</p><label>Lots par recette <input type="number" min="1" max="1000" value="1"></label> <input placeholder="Recette ou métier"> <label><input type="checkbox" checked> Rentables uniquement</label> <button>Calculer</button><p class="status"></p><div class="results"></div>';mountWorkspace(d,'craftIntelPage');d.firstChild.onclick=()=>show('dashboard');d.onclose=()=>d.remove();let sortKey='roi',sortDir=-1;let [n,q,only]=d.querySelectorAll('input'),status=d.querySelector('.status'),out=d.querySelector('.results'),data=[],market=$('market').value;const fmt=x=>x==null?'—':(x/10000).toFixed(4);function render(){let a=data.filter(x=>(!only.checked||x.profit>0)&&[x.r.name,x.r.prof,x.r.item].join(' ').toLowerCase().includes(q.value.toLowerCase()));a.sort((x,y)=>{let v=sortKey==='name'?(x.r.name||'').localeCompare(y.r.name||''):(x[sortKey]??-Infinity)-(y[sortKey]??-Infinity);return sortDir*v});status.textContent=a.length+' recettes chiffrables filtrées / '+data.length+' · 100 premières';out.innerHTML='<table><thead><tr><th>Recette / chaîne</th><th>Quantité</th><th>Composants directs g</th><th>Coût récursif g</th><th>Achat produit g</th><th>Marge nette g</th><th>ROI</th><th>Seuil unitaire g</th><th>Ventes estim.</th></tr></thead><tbody>'+a.slice(0,100).map(x=>`<tr><td><details><summary>${esc(x.r.name||itemDisplayName(x.r.item))}</summary>${esc(x.components)}${x.limited?' (limite de recherche atteinte)':''}</details></td><td>${x.qty}</td><td>${fmt(x.directCost)}</td><td>${fmt(x.cost)}</td><td>${fmt(x.buyCost)}</td><td>${fmt(x.profit)}</td><td>${x.roi.toFixed(2)}%</td><td>${fmt(x.breakeven)}</td><td>${x.vol??'—'}</td></tr>`).join('')+'</tbody></table>';out.querySelectorAll('th').forEach((th,i)=>{let k=['name','qty','directCost','cost','buyCost','profit','roi','breakeven','vol'][i],b=document.createElement('button');b.className='sort-link';th.setAttribute('aria-sort',sortKey===k?(sortDir===1?'ascending':'descending'):'none');b.textContent=th.textContent+(sortKey===k?(sortDir===1?' ↑':' ↓'):' ↕');b.onclick=()=>{sortDir=sortKey===k?-sortDir:k==='name'?1:-1;sortKey=k;render()};th.replaceChildren(b)})}async function run(){let lots=Number(n.value);if(!Number.isInteger(lots)||lots<1||lots>1000){status.textContent='Nombre de lots invalide';return}status.textContent='Calcul…';try{if(!recipesCache)recipesCache=await get('tk/recipes');if(market!==$('market').value||!rows.length)throw Error('Actualiser le marché avant le calcul');let e=craftEngine(recipesCache.recipes,new Map(rows.map(x=>[Number(x.id),x])),recipesCache.vendor);data=e.valid.map(r=>e.evaluate(r,lots)).filter(Boolean).sort((a,b)=>b.roi-a.roi);render()}catch(e){status.textContent='Erreur : '+e.message;out.replaceChildren()}}q.oninput=only.onchange=render;d.querySelectorAll('button')[1].onclick=run;run()}
+  function metricList(values, className) {
+    const list = document.createElement('dl');
+    list.className = className;
+    for (const [label, value, tone, coins] of values) {
+      const metric = document.createElement('div');
+      const term = document.createElement('dt');
+      const description = document.createElement('dd');
+      term.textContent = label;
+      if (coins) description.innerHTML = value;
+      else description.textContent = value;
+      if (tone) metric.className = tone;
+      metric.append(term, description);
+      list.append(metric);
+    }
+    return list;
+  }
+
+  function cardFor({ result, title, outputName, steps }) {
+    const card = document.createElement('article');
+    card.className = 'craft-recipe-card';
+    const heading = document.createElement('h3');
+    heading.textContent = title;
+    const context = document.createElement('p');
+    context.className = 'muted';
+    context.textContent = [result.r.prof, num(result.qty) + (result.qty === 1 ? ' produit' : ' produits'),
+      outputName !== title ? outputName : ''].filter(Boolean).join(' · ');
+    const primary = metricList([
+      ['Fabrication', moneyHTML(result.cost), '', true],
+      ['Achat du produit', moneyHTML(result.buyCost), '', true],
+      ['Marge nette', (result.profit > 0 ? '+' : '') + moneyHTML(result.profit), result.profit > 0 ? 'good' : result.profit < 0 ? 'bad' : '', true]
+    ], 'craft-primary-metrics');
+    const secondary = metricList([
+      ['Composants directs', moneyHTML(result.directCost), '', true],
+      ['Seuil unitaire', moneyHTML(result.breakeven), '', true],
+      ['ROI', percent.format(result.roi) + ' %'],
+      ['Ventes estimées', num(result.vol)]
+    ], 'craft-secondary-metrics');
+    const details = document.createElement('details');
+    details.className = 'craft-chain';
+    const summary = document.createElement('summary');
+    summary.textContent = 'Chaîne de fabrication';
+    const count = document.createElement('small');
+    count.textContent = steps.length + (steps.length === 1 ? ' opération' : ' opérations');
+    summary.append(' ', count);
+    details.append(summary);
+    function showChain() {
+      if (details.querySelector('ul')) return;
+      const list = document.createElement('ul');
+      for (const step of steps) {
+        const row = document.createElement('li');
+        const action = document.createElement('span');
+        action.className = 'craft-action';
+        action.textContent = { craft: 'Fabriquer', auction: 'Acheter à l’HV', vendor: 'Acheter au marchand' }[step.action];
+        const name = document.createElement('span');
+        name.className = 'craft-step-name';
+        name.textContent = step.name;
+        if (step.recipeName && step.recipeName !== step.name) {
+          const label = document.createElement('small');
+          label.textContent = step.recipeName;
+          name.append(label);
+        }
+        name.title = 'ID ' + step.id;
+        const quantity = document.createElement('span');
+        quantity.className = 'craft-quantity';
+        quantity.textContent = '×' + num(step.quantity);
+        row.append(action, name, quantity);
+        list.append(row);
+      }
+      details.append(list);
+      if (result.limited) {
+        const warning = document.createElement('p');
+        warning.className = 'muted';
+        warning.textContent = 'Limite de recherche atteinte pour cette recette.';
+        details.append(warning);
+      }
+    }
+    if (expandedRecipes.has(result.r)) {
+      details.open = true;
+      showChain();
+    }
+    details.ontoggle = () => {
+      if (details.open) {
+        expandedRecipes.add(result.r);
+        showChain();
+      } else {
+        expandedRecipes.delete(result.r);
+      }
+    };
+    card.append(heading, context, primary, secondary, details);
+    return card;
+  }
+
+  function render() {
+    const needle = query.value.trim().toLocaleLowerCase('fr-FR');
+    const visible = results.filter(entry =>
+      (!profitable.checked || entry.result.profit > 0) && entry.search.includes(needle));
+    const order = sort.value;
+    const descending = ['roi', 'profit', 'qty', 'vol'].includes(order);
+    visible.sort((a, b) => {
+      if (order === 'name') return a.title.localeCompare(b.title, 'fr-FR');
+      const first = a.result[order], second = b.result[order];
+      if (first == null || second == null) return Number(first == null) - Number(second == null);
+      return (descending ? second - first : first - second) || a.title.localeCompare(b.title, 'fr-FR');
+    });
+    const page = visible.slice(0, 100);
+    status.textContent = !results.length ? 'Aucune recette chiffrable pour ce relevé.'
+      : !visible.length ? 'Aucune recette ne correspond aux filtres.'
+      : num(visible.length) + (visible.length === 1 ? ' recette' : ' recettes') +
+        ' sur ' + num(results.length) + (page.length < visible.length ? ' · ' + page.length + ' affichées' : '');
+    grid.replaceChildren(...page.map(cardFor));
+  }
+
+  async function run() {
+    if (!lots.reportValidity() || submit.disabled) return;
+    const quantity = Number(lots.value);
+    const snapshot = rows;
+    submit.disabled = true;
+    grid.setAttribute('aria-busy', 'true');
+    status.textContent = 'Calcul des recettes…';
+    try {
+      if (!marketKey || marketKey !== $('market').value || !snapshot.length) {
+        results = [];
+        grid.replaceChildren();
+        status.textContent = 'Actualisez les cotations du marché pour chiffrer les recettes.';
+        return;
+      }
+      const data = await getCraftRecipes();
+      if (!workspace.isConnected || marketKey !== $('market').value) return;
+      const prices = new Map(snapshot.map(item => [Number(item.id), item]));
+      const nameOf = id => resolveCraftItemName(id, prices.get(Number(id)), data.items) || 'Objet #' + id;
+      const engine = craftEngine(data.recipes, prices, data.vendor);
+      results = [];
+      for (const recipe of engine.valid) {
+        const result = engine.evaluate(recipe, quantity);
+        if (!result) continue;
+        const outputName = nameOf(recipe.item);
+        const title = recipe.name || outputName;
+        const steps = result.steps.map(step => ({ ...step, name: nameOf(step.id) }));
+        const search = [title, outputName, recipe.prof, recipe.item,
+          ...steps.flatMap(step => [step.name, step.id])].join(' ').toLocaleLowerCase('fr-FR');
+        results.push({ result, outputName, title, steps, search });
+      }
+      render();
+    } catch {
+      results = [];
+      grid.replaceChildren();
+      status.textContent = 'Catalogue de recettes indisponible. Réessayez avec Calculer.';
+    } finally {
+      submit.disabled = false;
+      grid.removeAttribute('aria-busy');
+    }
+  }
+
+  query.oninput = sort.onchange = profitable.onchange = () => {
+    if (!submit.disabled) render();
+  };
+  form.onsubmit = event => {
+    event.preventDefault();
+    void run();
+  };
+  void run();
+}
+
 let craftIntelButton=document.createElement('button');craftIntelButton.textContent='Craft Intelligence';craftIntelButton.onclick=craftIntelligence;document.querySelector('nav').append(craftIntelButton);
 function portfolioEngine(positions, trades, market, quotes, now=Date.now()) {
  const groups=new Map(); let realized=0, invalid=0;
@@ -703,7 +1048,7 @@ if(typeof module!=='undefined')module.exports={portfolioEngine,portfolioSale};
 
 function exposureGroups(groups,limit=8){const sorted=groups.filter(g=>Number.isFinite(g.cost)&&g.cost>0).slice().sort((a,b)=>b.cost-a.cost);const top=sorted.slice(0,limit);if(sorted.length>limit)top.push({name:'Autres ('+(sorted.length-limit)+')',cost:sorted.slice(limit).reduce((a,g)=>a+g.cost,0),other:true});return top}
 let exposureMode='auto',exposureSearch='';
-function renderExposure(groups,total){let root=$('exposureChart');if(!root)return;root.className='exposure';let mode=exposureMode==='auto'?(groups.length<=8?'donut':'bars'):exposureMode;let top=exposureGroups(groups),colors=['#65d9c7','#719de8','#e5c27d','#b69ae8','#e18c86','#82b8a0','#d3a2ce','#a7b5ca','#65758a'];let offset=0;let arcs=top.map((g,i)=>{let pct=total?100*g.cost/total:0;let a=`<circle cx="60" cy="60" r="44" fill="none" stroke="${colors[i]}" stroke-width="18" pathLength="100" stroke-dasharray="${pct} ${100-pct}" stroke-dashoffset="${-offset}" transform="rotate(-90 60 60)"><title>${esc(g.name)} : ${pct.toFixed(2)}%</title></circle>`;offset+=pct;return a}).join('');let list=mode==='donut'?top:groups.filter(g=>(g.name+' '+g.id).toLowerCase().includes(exposureSearch.toLowerCase()));root.innerHTML=`<div class="toolbar"><h3>Exposition du capital · ${groups.length} objets</h3><select aria-label="Type de graphique"><option value="auto">Automatique</option><option value="donut">Anneau (top 8 + autres)</option><option value="bars">Barres (tous les objets)</option></select></div><p class="muted">Répartition au coût d'acquisition, y compris les objets sans cotation. ${mode==='donut'?'Les positions restantes sont regroupées dans Autres.':'Toutes les positions sont consultables.'}</p>${mode==='bars'?'<input aria-label="Filtrer exposition" placeholder="Filtrer par nom ou ID">':''}<div class="${mode==='donut'?'exposure-layout':''}">${mode==='donut'&&total>0?`<svg viewBox="0 0 120 120" role="img" aria-label="Répartition du capital">${arcs}<text x="60" y="60" text-anchor="middle" fill="currentColor" font-size="10">${total.toFixed(1)} g</text><text x="60" y="73" text-anchor="middle" fill="currentColor" font-size="7">investis</text></svg>`:''}<div class="exposure-rows">${list.map((g,i)=>{let pct=total?100*g.cost/total:0;return `<div class="exposure-row"><span>${esc(g.name)}</span><div class="exposure-track"><i style="width:${pct}%;${mode==='donut'?'background:'+colors[i]:''}"></i></div><b>${pct.toFixed(2)} %</b></div>`}).join('')||'<p>Aucune position correspondante.</p>'}</div></div>`;let sel=root.querySelector('select');sel.value=exposureMode;sel.onchange=()=>{exposureMode=sel.value;renderExposure(groups,total);root.querySelector('select').focus()};let inp=root.querySelector('input');if(inp){inp.value=exposureSearch;inp.oninput=()=>{exposureSearch=inp.value;let pos=inp.selectionStart;renderExposure(groups,total);let next=root.querySelector('input');next.focus();next.setSelectionRange(pos,pos)}}}
+function renderExposure(groups,total){let root=$('exposureChart');if(!root)return;root.className='exposure';let mode=exposureMode==='auto'?(groups.length<=8?'donut':'bars'):exposureMode;let top=exposureGroups(groups),colors=['#65d9c7','#719de8','#e5c27d','#b69ae8','#e18c86','#82b8a0','#d3a2ce','#a7b5ca','#65758a'];let offset=0;let arcs=top.map((g,i)=>{let pct=total?100*g.cost/total:0;let a=`<circle cx="60" cy="60" r="44" fill="none" stroke="${colors[i]}" stroke-width="18" pathLength="100" stroke-dasharray="${pct} ${100-pct}" stroke-dashoffset="${-offset}" transform="rotate(-90 60 60)"><title>${esc(g.name)} : ${pct.toFixed(2)}%</title></circle>`;offset+=pct;return a}).join('');let list=mode==='donut'?top:groups.filter(g=>(g.name+' '+g.id).toLowerCase().includes(exposureSearch.toLowerCase()));root.innerHTML=`<div class="toolbar"><h3>Exposition du capital · ${groups.length} objets</h3><select aria-label="Type de graphique"><option value="auto">Automatique</option><option value="donut">Anneau (top 8 + autres)</option><option value="bars">Barres (tous les objets)</option></select></div><p class="muted">Répartition au coût d'acquisition, y compris les objets sans cotation. ${mode==='donut'?'Les positions restantes sont regroupées dans Autres.':'Toutes les positions sont consultables.'}</p>${mode==='bars'?'<input aria-label="Filtrer exposition" placeholder="Filtrer par nom ou ID">':''}<div class="${mode==='donut'?'exposure-layout':''}">${mode==='donut'&&total>0?`<svg viewBox="0 0 120 120" role="img" aria-label="Répartition du capital, ${goldText(total,true)} investis">${arcs}${svgMoneyLabel(total,27,57,66,true)}<text x="60" y="73" text-anchor="middle" fill="currentColor" font-size="7">investis</text></svg>`:''}<div class="exposure-rows">${list.map((g,i)=>{let pct=total?100*g.cost/total:0;return `<div class="exposure-row"><span>${esc(g.name)}</span><div class="exposure-track"><i style="width:${pct}%;${mode==='donut'?'background:'+colors[i]:''}"></i></div><b>${pct.toFixed(2)} %</b></div>`}).join('')||'<p>Aucune position correspondante.</p>'}</div></div>`;let sel=root.querySelector('select');sel.value=exposureMode;sel.onchange=()=>{exposureMode=sel.value;renderExposure(groups,total);root.querySelector('select').focus()};let inp=root.querySelector('input');if(inp){inp.value=exposureSearch;inp.oninput=()=>{exposureSearch=inp.value;let pos=inp.selectionStart;renderExposure(groups,total);let next=root.querySelector('input');next.focus();next.setSelectionRange(pos,pos)}}}
 new ResizeObserver(()=>document.documentElement.style.setProperty('--header-height',document.querySelector('header').offsetHeight+'px')).observe(document.querySelector('header'));
 
 const uxPages=['dashboard','craftIntelPage'];
@@ -716,9 +1061,7 @@ function renderDashboard() {
   const marketKey = $('market').value;
   const quotes = new Map(rows.map(item => [Number(item.id), item]));
   const portfolio = portfolioEngine(positions, portfolioTrades, marketKey, quotes);
-  const format = value => Number.isFinite(value)
-    ? value.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' g'
-    : '—';
+  const format = goldHTML;
   const values = [
     ['Objets cotés', rows.length ? num(rows.length) : '—'],
     ['Capital engagé', portfolioReady ? format(portfolio.cost) : '—'],
@@ -761,17 +1104,13 @@ function renderDashboard() {
       const id = Number(wish.id);
       const quote = quotes.get(id);
       return '<tr><td><button class="item-link" onclick="detail(' + id + ')">' + esc(quote?.name || wish.name || itemDisplayName(id)) +
-        '</button></td><td>' + (quote ? gold(quote.ask) + ' g' : '—') + '</td></tr>';
+        '</button></td><td>' + (quote ? gold(quote.ask) : '—') + '</td></tr>';
     }).join('') + '</tbody></table>'
     : '<p class="muted">Aucun objet suivi dans cette wishlist.</p>';
   setHistoryPreview(dashboardPreview, quotes.get(dashPreviewId));
 }
 
 const historyRanges = [[24, '24 h'], [168, '7 j'], [0, 'Tout']];
-const quoteFormat = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
-function quotePrice(copper) {
-  return Number.isFinite(copper) ? quoteFormat.format(copper / 10000) : '—';
-}
 
 let detailPriceRange = 168;
 let marketPreviewId = null;
@@ -829,8 +1168,8 @@ async function setHistoryPreview(view, item, retry = false) {
   view.open.hidden = !key;
   if (view.quotes) {
     view.quotes.hidden = !key;
-    view.quotes.querySelector('[data-quote-price]').textContent = quotePrice(item?.ask);
-    view.quotes.querySelector('[data-quote-median]').textContent = quotePrice(item?.m7);
+    view.quotes.querySelector('[data-quote-price]').innerHTML = moneyHTML(item?.ask);
+    view.quotes.querySelector('[data-quote-median]').innerHTML = moneyHTML(item?.m7);
     view.quotes.querySelector('[data-quote-stock]').textContent = num(item?.listed);
   }
   if (key && key === view.key) {
@@ -887,7 +1226,7 @@ function drawHistoryPreview(view) {
   const svgNS = 'http://www.w3.org/2000/svg';
   const chart = document.createElementNS(svgNS, 'svg');
   const height = view.quotes ? 126 : 145;
-  const left = 44, right = width - 8, top = 10, bottom = height - 23;
+  const left = Math.min(94, Math.round(width * .46)), right = width - 8, top = 10, bottom = height - 23;
   const first = samples[0].timestamp, last = samples.at(-1).timestamp;
   const low = Math.min(...values), high = Math.max(...values);
   const padding = (high - low || Math.max(low * .02, .0001)) * .2;
@@ -898,7 +1237,7 @@ function drawHistoryPreview(view) {
   chart.setAttribute('class', 'preview-line');
   chart.setAttribute('role', 'img');
   chart.setAttribute('aria-label', 'Prix minimum de ' + view.item.name + ' en or, entre ' +
-    low.toLocaleString('fr-FR') + ' et ' + high.toLocaleString('fr-FR') + ' g');
+    goldText(low, true) + ' et ' + goldText(high, true));
   function mark(tag, attrs, label) {
     const node = document.createElementNS(svgNS, tag);
     for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
@@ -908,7 +1247,7 @@ function drawHistoryPreview(view) {
   for (const value of [...new Set([low, (low + high) / 2, high])]) {
     const at = y(value);
     mark('line', { class: 'chart-rule', x1: left, x2: right, y1: at, y2: at });
-    mark('text', { x: left - 6, y: at + 4, 'text-anchor': 'end' }, value.toLocaleString('fr-FR', { maximumFractionDigits: 3 }));
+    chart.insertAdjacentHTML('beforeend', svgMoneyLabel(value, 0, at, left - 5));
   }
   let path = '', next = 'M';
   for (const sample of samples) {
@@ -933,16 +1272,21 @@ function renderMarketPreview(retry = false) {
   setHistoryPreview(marketPreview, item, retry);
 }
 
-function selectMarketPreview(id) {
+function selectMarketPreview(id, bringIntoView = true) {
   if (!marketRowsOnPage.some(item => Number(item.id) === id)) return;
   marketPreviewId = id;
   for (const row of $('table').querySelectorAll('[data-market-item]')) {
     const selected = Number(row.dataset.marketItem) === id;
     row.dataset.selected = selected;
-    row.querySelector('.market-object').setAttribute('aria-pressed', selected);
+    row.querySelector('.market-preview-button').setAttribute('aria-pressed', selected);
   }
   renderMarketPreview(true);
-  if (window.matchMedia('(max-width: 750px)').matches) $('marketPreview').scrollIntoView({ block: 'nearest' });
+  if (bringIntoView && window.matchMedia('(max-width: 750px)').matches) $('marketPreview').scrollIntoView({ block: 'nearest' });
+}
+
+function openMarketAnalysis(id) {
+  selectMarketPreview(id, false);
+  void detail(id);
 }
 
 function renderDetailWatch() {
@@ -960,7 +1304,7 @@ function renderDetailWatch() {
     const quote = rows.find(item => Number(item.id) === Number(track.id));
     if (quote?.ask != null) {
       const price = document.createElement('small');
-      price.textContent = quotePrice(quote.ask) + ' g';
+      price.innerHTML = moneyHTML(quote.ask);
       button.append(price);
     }
     return button;
@@ -1008,10 +1352,26 @@ const uxLoadWishes=loadWishes;loadWishes=async function(){await uxLoadWishes();i
 $('credits').parentElement.append($('credits'));show('dashboard');
 
 // Suggestions locales, limitées aux correspondances, sans appels réseau.
-const suggestSelector='#search,#wishQuery,#alertItem,#paperItem,#pn,[data-k="item"],#craftSearch,#craftIntelPage input[placeholder="Recette ou métier"]';
+const suggestSelector='#search,#wishQuery,#alertItem,#paperItem,#pn,[data-k="item"],#craftSearch,[data-craft-search]';
 const suggestList=document.createElement('datalist');suggestList.id='localSuggestions';document.body.append(suggestList);
 function suggest(e){const el=e.target;if(!el.matches(suggestSelector))return;el.setAttribute('list',suggestList.id);let q=el.value.trim().toLowerCase(),craft=el.id==='craftSearch'||el.closest('#craftIntelPage');let items=craft?(recipesCache?.recipes||[]).map(r=>({name:r.name,id:r.item})):rows;let matches=items.filter(x=>x.name&&(x.name.toLowerCase().includes(q)||String(x.id).includes(q))).slice(0,40);suggestList.replaceChildren(...matches.map(x=>new Option(el.id==='pn'?x.name:String(x.id),el.id==='pn'?String(x.id):x.name)));}
 document.addEventListener('focusin',suggest);document.addEventListener('input',suggest);
 
-function itemDisplayName(id){return rows.find(r=>Number(r.id)===Number(id))?.name||wishes.find(w=>Number(w.id)===Number(id)&&w.market===$('market').value)?.name||'Objet non identifié';}
+function itemDisplayName(id) {
+  const numeric = Number(id);
+  if (!Number.isSafeInteger(numeric) || numeric < 1) return 'Objet non identifié';
+  const marketKey = $('market').value;
+  const quote = rows.find(item => Number(item.id) === numeric);
+  const matching = item => Number(item.id) === numeric && item.market === marketKey;
+  return resolveCraftItemName(numeric, quote, recipesCache?.items)
+    || resolveCraftItemName(numeric, wishes.find(matching))
+    || resolveCraftItemName(numeric, tracks.find(matching))
+    || 'Objet #' + numeric;
+}
+loadCanvasCoins().then(() => {
+  for (const [key, data] of Object.entries(chartData)) {
+    if ($(key)?.offsetWidth) graph(key, data.series, data.labels);
+  }
+  if ($('chartModal').open && activeChart) drawZoom();
+});
 </script></html>

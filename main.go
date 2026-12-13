@@ -2,7 +2,7 @@ package main
 
 import (
 	"context"
-	_ "embed"
+	"embed"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -24,6 +24,15 @@ var page []byte
 
 //go:embed assets/kazemarket.ico
 var appIcon []byte
+
+//go:embed craft-engine.js
+var craftScript []byte
+
+//go:embed money.js
+var moneyScript []byte
+
+//go:embed assets/coins/*.png
+var coinAssets embed.FS
 
 var mu sync.Mutex
 var client = &http.Client{Timeout: 45 * time.Second}
@@ -55,6 +64,26 @@ func main() {
 		w.Header().Set("Content-Type", "image/vnd.microsoft.icon")
 		w.Write(appIcon)
 	})
+	mux.HandleFunc("GET /craft-engine.js", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/javascript; charset=utf-8")
+		w.Write(craftScript)
+	})
+	mux.HandleFunc("GET /money.js", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/javascript; charset=utf-8")
+		w.Write(moneyScript)
+	})
+	for _, metal := range []string{"gold", "silver", "copper"} {
+		path := "assets/coins/" + metal + ".png"
+		icon, err := coinAssets.ReadFile(path)
+		if err != nil {
+			log.Fatal(err)
+		}
+		mux.HandleFunc("GET /"+path, func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Set("Content-Type", "image/png")
+			w.Header().Set("Cache-Control", "public, max-age=3600")
+			w.Write(icon)
+		})
+	}
 	mux.HandleFunc("/api/", func(w http.ResponseWriter, r *http.Request) {
 		p := strings.TrimPrefix(r.URL.Path, "/api/")
 		var u string

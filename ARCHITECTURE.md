@@ -19,10 +19,14 @@
 
 Market calculations use copper unless a display or portfolio field is expressed in gold. Calculations typically apply a simulated 5% sale commission. Inferred sales, displayed offers, projections, and backtests have distinct meanings. See [Baseline audit](AUDIT.md) for limitations.
 
+The item analysis derives hourly and day-of-week medians from the same selectable 7-, 14-, 21- or 30-day window. The window ends at the newest available price and records the actual date range shown. Observations are grouped in the PC's local time zone. The summary and the per-day suggestions require a minimum number of observations and a price difference before ranking two slots. Changing the window reuses the loaded history.
+
+The currency formatter converts gold amounts to integer copper for presentation and uses local, embedded artwork in the HTML and charts. Stored and exported values keep their existing numeric units.
+
 ## Persistence
 
 The Go service stores `portfolio.json`, `wishlist.json`, `tracked.json`, and `preferences.json` in `%APPDATA%\KazeMarketTrader` on Windows. The service bounds incoming writes, validates JSON syntax, serializes access within one process, backs up an existing file to `.json.bak`, and replaces it via a temporary file. The temporary Edge profile and ephemeral origin make browser storage, including academy progress, unreliable across launches.
 
 ## Source layout
 
-The runtime frontend is one HTML file with inline CSS and JavaScript. The adjacent craft and portfolio modules support Node tests. The browser currently uses inline copies, with a different fallback name in the portfolio implementation. The exposure test also contains a copy of the function it exercises. Build and legacy installation helpers are PowerShell scripts.
+The runtime frontend uses embedded HTML, CSS and JavaScript. Go serves the same craft engine that the Node tests load, and the engine exposes structured fabrication and purchase steps. Recipe views use the item catalogue returned with TK.GG recipes to label materials, including vendor-only items. The portfolio browser implementation still has a separate test copy with different fallback name resolution. The exposure test also contains a copy of the function it exercises. Build and legacy installation helpers are PowerShell scripts.

@@ -21,7 +21,7 @@ Use a maintained Go toolchain that satisfies the Go 1.23 module directive and No
 ```powershell
 go test ./...
 go vet ./...
-node --test craft-engine.test.js exposure-engine.test.js portfolio-engine.test.js
+node --test *.test.js
 .\build.ps1
 ```
 
