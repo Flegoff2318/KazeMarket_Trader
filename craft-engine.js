@@ -56,7 +56,7 @@ function craftEngine(recipes, prices, vendor, maxDepth = 5) {
     return best;
   }
 
-  function batch(recipe, lots, path, depth, budget, recursive = true) {
+  function batch(recipe, lots, path, depth, budget) {
     const needs = new Map();
     for (const [item, quantity] of recipe.r) {
       const id = Number(item);
@@ -65,7 +65,7 @@ function craftEngine(recipes, prices, vendor, maxDepth = 5) {
     let cost = 0;
     const steps = [];
     for (const [id, quantity] of needs) {
-      const ingredient = recursive ? plan(id, quantity, path, depth, budget) : direct(id, quantity);
+      const ingredient = plan(id, quantity, path, depth, budget);
       if (!ingredient) return null;
       cost += ingredient.cost;
       steps.push(...ingredient.steps);
@@ -79,9 +79,10 @@ function craftEngine(recipes, prices, vendor, maxDepth = 5) {
     const quantity = Number(recipe.qty) * lots;
     const quote = prices.get(id);
     if (!positive(quote?.ask)) return null;
-    const directPlan = batch(recipe, lots, new Set([id]), 0, { left: 0 }, false);
+    const path = new Set([id]);
     const budget = { left: 3000 };
-    const route = batch(recipe, lots, new Set([id]), maxDepth, budget);
+    const directPlan = batch(recipe, lots, path, 0, budget);
+    const route = maxDepth > 0 ? batch(recipe, lots, path, maxDepth, budget) : directPlan;
     if (!route || route.cost <= 0) return null;
     const revenue = Number(quote.ask) * quantity * .95;
     return {

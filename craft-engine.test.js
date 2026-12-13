@@ -22,3 +22,21 @@ assert.deepEqual(result.steps.map(step => engine.resolveCraftItemName(step.id, s
   ['Flask of Distilled Wisdom', 'Heavy Thorium Ore']);
 assert.equal(engine.resolveCraftItemName(248819, null, catalog), null);
 assert.equal(result.components, '13511 ×2 marchand → 248815 ×3 HV');
+
+const mooncloth = { item: 14342, qty: 1, r: [[14256, 2]], name: 'Mooncloth' };
+const moonclothRobe = { item: 18486, qty: 1, r: [[14342, 6]], name: 'Mooncloth Robe' };
+const textileRecipes = [mooncloth, moonclothRobe];
+const textileQuotes = new Map([[14256, { ask: 100 }], [14342, { ask: 750 }], [18486, { ask: 3500 }]]);
+const made = engine(textileRecipes, textileQuotes, {}).evaluate(moonclothRobe, 2);
+const purchased = engine(textileRecipes, textileQuotes, {}, 0).evaluate(moonclothRobe, 2);
+assert.equal(made.cost, 2400);
+assert.equal(made.profit, 4250);
+assert.equal(purchased.cost, 9000);
+assert.equal(purchased.profit, -2350);
+assert.equal(purchased.directCost, purchased.cost);
+assert.deepEqual(purchased.steps, [{ action: 'auction', id: 14342, quantity: 12 }]);
+assert.equal(engine([vendorRecipe], new Map([[248815, oreQuote], [100, { ask: 1000 }]]), vendorOnly, 0)
+  .evaluate(vendorRecipe).cost, 600);
+textileQuotes.delete(14342);
+assert.equal(engine(textileRecipes, textileQuotes, {}, 0).evaluate(moonclothRobe), null);
+assert.equal(engine(textileRecipes, textileQuotes, {}).evaluate(moonclothRobe).cost, 1200);

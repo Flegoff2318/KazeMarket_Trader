@@ -23,6 +23,8 @@ The item analysis derives hourly and day-of-week medians from the same selectabl
 
 The currency formatter converts gold amounts to integer copper for presentation and uses local, embedded artwork in the HTML and charts. Stored and exported values keep their existing numeric units.
 
+Craft Intelligence defaults to pricing direct ingredients as purchases from the lowest available auction or vendor quote. Missing ingredient quotes make a recipe unpriceable in this mode. The alternative enables recursive crafting when it lowers cost. The preference is stored with other UI settings. The recipe catalogue provides no cooldown data, so the estimate does not add a time cost.
+
 ## Persistence
 
 The Go service stores `portfolio.json`, `wishlist.json`, `tracked.json`, and `preferences.json` in `%APPDATA%\KazeMarketTrader` on Windows. The service bounds incoming writes, validates JSON syntax, serializes access within one process, backs up an existing file to `.json.bak`, and replaces it via a temporary file. The temporary Edge profile and ephemeral origin make browser storage, including academy progress, unreliable across launches.

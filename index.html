@@ -846,9 +846,11 @@ function craftIntelligence() {
         <option value="breakeven">Seuil unitaire croissant</option>
         <option value="vol">Ventes estimées décroissantes</option>
       </select></label>
+      <label class="craft-toggle"><input name="buyComponents" type="checkbox" aria-describedby="craftAcquisitionNote"> Acheter les composants</label>
       <label class="craft-toggle"><input name="profitable" type="checkbox" checked> Rentables uniquement</label>
       <button type="submit" class="primary">Calculer</button>
     </form>
+    <p id="craftAcquisitionNote" class="muted"></p>
     <p class="craft-result-status muted" role="status"></p>
     <div class="craft-card-grid"></div>
     <details class="craft-calculation-notes">
@@ -862,6 +864,7 @@ function craftIntelligence() {
   const lots = form.elements.namedItem('lots');
   const query = form.elements.namedItem('query');
   const sort = form.elements.namedItem('sort');
+  const buyComponents = form.elements.namedItem('buyComponents');
   const profitable = form.elements.namedItem('profitable');
   const submit = form.querySelector('button');
   const status = workspace.querySelector('[role="status"]');
@@ -869,6 +872,8 @@ function craftIntelligence() {
   const marketKey = $('market').value;
   const expandedRecipes = new Set();
   const percent = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 });
+  const acquisitionNote = workspace.querySelector('#craftAcquisitionNote');
+  buyComponents.checked = prefs.craftBuyComponents !== false;
   let results = [];
 
   function metricList(values, className) {
@@ -903,7 +908,7 @@ function craftIntelligence() {
       ['Marge nette', (result.profit > 0 ? '+' : '') + moneyHTML(result.profit), result.profit > 0 ? 'good' : result.profit < 0 ? 'bad' : '', true]
     ], 'craft-primary-metrics');
     const secondary = metricList([
-      ['Composants directs', moneyHTML(result.directCost), '', true],
+      ...(!buyComponents.checked ? [['Composants achetés', moneyHTML(result.directCost), '', true]] : []),
       ['Seuil unitaire', moneyHTML(result.breakeven), '', true],
       ['ROI', percent.format(result.roi) + ' %'],
       ['Ventes estimées', num(result.vol)]
@@ -984,10 +989,21 @@ function craftIntelligence() {
   }
 
   async function run() {
-    if (!lots.reportValidity() || submit.disabled) return;
+    if (submit.disabled) return;
+    const purchaseOnly = buyComponents.checked;
+    acquisitionNote.textContent = purchaseOnly
+      ? 'Les composants directs sont chiffrés à l’achat à l’hôtel des ventes ou chez un marchand. Le temps de recharge de la recette finale reste à vérifier.'
+      : 'Les composants moins chers à fabriquer sont inclus dans la chaîne. Les temps de recharge et les restrictions de métier restent à vérifier.';
+    if (!lots.reportValidity()) {
+      results = [];
+      grid.replaceChildren();
+      status.textContent = 'Saisissez un nombre de lots valide pour chiffrer les recettes.';
+      return;
+    }
     const quantity = Number(lots.value);
     const snapshot = rows;
     submit.disabled = true;
+    buyComponents.disabled = true;
     grid.setAttribute('aria-busy', 'true');
     status.textContent = 'Calcul des recettes…';
     try {
@@ -1001,7 +1017,7 @@ function craftIntelligence() {
       if (!workspace.isConnected || marketKey !== $('market').value) return;
       const prices = new Map(snapshot.map(item => [Number(item.id), item]));
       const nameOf = id => resolveCraftItemName(id, prices.get(Number(id)), data.items) || 'Objet #' + id;
-      const engine = craftEngine(data.recipes, prices, data.vendor);
+      const engine = craftEngine(data.recipes, prices, data.vendor, purchaseOnly ? 0 : undefined);
       results = [];
       for (const recipe of engine.valid) {
         const result = engine.evaluate(recipe, quantity);
@@ -1020,12 +1036,18 @@ function craftIntelligence() {
       status.textContent = 'Catalogue de recettes indisponible. Réessayez avec Calculer.';
     } finally {
       submit.disabled = false;
+      buyComponents.disabled = false;
       grid.removeAttribute('aria-busy');
     }
   }
 
   query.oninput = sort.onchange = profitable.onchange = () => {
     if (!submit.disabled) render();
+  };
+  buyComponents.onchange = () => {
+    prefs.craftBuyComponents = buyComponents.checked;
+    saveUI();
+    void run();
   };
   form.onsubmit = event => {
     event.preventDefault();
