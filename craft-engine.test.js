@@ -40,3 +40,27 @@ assert.equal(engine([vendorRecipe], new Map([[248815, oreQuote], [100, { ask: 10
 textileQuotes.delete(14342);
 assert.equal(engine(textileRecipes, textileQuotes, {}, 0).evaluate(moonclothRobe), null);
 assert.equal(engine(textileRecipes, textileQuotes, {}).evaluate(moonclothRobe).cost, 1200);
+
+const thread = { item: 12, qty: 2, r: [[13, 1]], name: 'Thread' };
+const mix = { item: 14, qty: 1, r: [[14342, 3], [12, 3]], name: 'Mixed craft' };
+const choicesQuotes = new Map([[14256, { ask: 100 }], [14342, { ask: 750 }], [14, { ask: 2900 }],
+  [12, { ask: 80 }], [13, { ask: 25 }]]);
+const allRecipes = [mooncloth, thread, mix];
+const buyFirst = engine(allRecipes, choicesQuotes, {}, 0);
+const makeFirst = engine(allRecipes, choicesQuotes, {});
+const defaults = buyFirst.evaluate(mix);
+assert.equal(defaults.cost, 2490);
+assert.equal(defaults.profit, 265);
+const manual = buyFirst.evaluate(mix, 1, new Map([[14342, 'craft']]));
+assert.equal(manual.cost, 840);
+assert.equal(manual.profit, 1915);
+assert.equal(manual.directCost, defaults.cost);
+assert.deepEqual(manual.steps.map(({ id, action }) => [id, action]),
+  [[14342, 'craft'], [14256, 'auction'], [12, 'auction']]);
+assert.equal(makeFirst.evaluate(mix, 1, new Map([[14342, 'buy']])).cost, 2300);
+assert.equal(buyFirst.evaluate(mix, 1, new Map([[12, 'craft']])).steps.find(step => step.id === 12).quantity, 4);
+assert.equal(buyFirst.canChoose(14342), true);
+assert.equal(buyFirst.canChoose(14256), false);
+choicesQuotes.delete(14256);
+assert.equal(buyFirst.evaluate(mix, 1, new Map([[14342, 'craft']])), null);
+assert.equal(buyFirst.evaluate(mix).cost, defaults.cost);

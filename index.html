@@ -103,6 +103,9 @@ button.item-link:hover,button.sort-link:hover{background:var(--panel)!important;
 .craft-step-name { min-width:0; overflow-wrap:anywhere; }
 .craft-step-name small { display:block; font-size:11px; }
 .craft-action { color:var(--muted); overflow-wrap:anywhere; }
+.craft-action button { margin:0; padding:3px 6px; font-size:12px; }
+.craft-action button[aria-pressed=true] { border-color:var(--accent); color:var(--accent); }
+.craft-choice-reset { margin-top:8px; }
 .craft-quantity { white-space:nowrap; font-variant-numeric:tabular-nums; }
 .craft-calculation-notes { margin-top:12px; }
 #table .market-preview-button { border-color:transparent; padding:4px 6px; background:transparent; }
@@ -1324,10 +1327,13 @@ function craftIntelligence() {
   const grid = workspace.querySelector('.craft-card-grid');
   const marketKey = $('market').value;
   const expandedRecipes = new Set();
+  const recipeChoices = new Map();
   const percent = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 });
   const acquisitionNote = workspace.querySelector('#craftAcquisitionNote');
   buyComponents.checked = prefs.craftBuyComponents !== false;
   let results = [];
+  let costRecipe;
+  let canChooseComponent;
 
   function metricList(values, className) {
     const list = document.createElement('dl');
@@ -1346,7 +1352,8 @@ function craftIntelligence() {
     return list;
   }
 
-  function cardFor({ result, title, outputName, steps }) {
+  function cardFor(entry) {
+    const { result, title, outputName, steps } = entry;
     const card = document.createElement('article');
     card.className = 'craft-recipe-card';
     const heading = document.createElement('h3');
@@ -1361,7 +1368,8 @@ function craftIntelligence() {
       ['Marge nette', (result.profit > 0 ? '+' : '') + moneyHTML(result.profit), result.profit > 0 ? 'good' : result.profit < 0 ? 'bad' : '', true]
     ], 'craft-primary-metrics');
     const secondary = metricList([
-      ...(!buyComponents.checked ? [['Composants achetés', moneyHTML(result.directCost), '', true]] : []),
+      ...(!buyComponents.checked || recipeChoices.has(result.r)
+        ? [['Composants achetés', moneyHTML(result.directCost), '', true]] : []),
       ['Seuil unitaire', moneyHTML(result.breakeven), '', true],
       ['ROI', percent.format(result.roi) + ' %'],
       ['Ventes estimées', num(result.vol)]
@@ -1381,7 +1389,23 @@ function craftIntelligence() {
         const row = document.createElement('li');
         const action = document.createElement('span');
         action.className = 'craft-action';
-        action.textContent = { craft: 'Fabriquer', auction: 'Acheter à l’HV', vendor: 'Acheter au marchand' }[step.action];
+        const label = { craft: 'Fabriquer', auction: 'Achat HV', vendor: 'Achat marchand' }[step.action];
+        if (canChooseComponent(step.id)) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.dataset.craftChoice = step.id;
+          button.textContent = label;
+          button.setAttribute('aria-label', 'Fabriquer ' + step.name);
+          button.setAttribute('aria-pressed', String(step.action === 'craft'));
+          button.onclick = () => {
+            const choices = new Map(recipeChoices.get(result.r));
+            choices.set(step.id, step.action === 'craft' ? 'buy' : 'craft');
+            updateRecipe(entry, choices, step.id);
+          };
+          action.append(button);
+        } else {
+          action.textContent = label;
+        }
         const name = document.createElement('span');
         name.className = 'craft-step-name';
         name.textContent = step.name;
@@ -1398,6 +1422,14 @@ function craftIntelligence() {
         list.append(row);
       }
       details.append(list);
+      if (recipeChoices.has(result.r)) {
+        const reset = document.createElement('button');
+        reset.type = 'button';
+        reset.className = 'craft-choice-reset';
+        reset.textContent = 'Réinitialiser les choix';
+        reset.onclick = () => updateRecipe(entry, new Map());
+        details.append(reset);
+      }
       if (result.limited) {
         const warning = document.createElement('p');
         warning.className = 'muted';
@@ -1421,7 +1453,20 @@ function craftIntelligence() {
     return card;
   }
 
-  function render() {
+  function updateRecipe(entry, choices, component) {
+    if (submit.disabled) return;
+    const updated = costRecipe(entry.result.r, choices);
+    if (!updated) {
+      status.textContent = 'Impossible de chiffrer la recette avec ce choix. Le calcul précédent est conservé.';
+      return;
+    }
+    if (choices.size) recipeChoices.set(entry.result.r, choices);
+    else recipeChoices.delete(entry.result.r);
+    results[results.indexOf(entry)] = updated;
+    render(updated, component);
+  }
+
+  function render(updated, component) {
     const needle = query.value.trim().toLocaleLowerCase('fr-FR');
     const visible = results.filter(entry =>
       (!profitable.checked || entry.result.profit > 0) && entry.search.includes(needle));
@@ -1434,18 +1479,28 @@ function craftIntelligence() {
       return (descending ? second - first : first - second) || a.title.localeCompare(b.title, 'fr-FR');
     });
     const page = visible.slice(0, 100);
+    if (updated && !page.includes(updated)) {
+      if (page.length === 100) page.pop();
+      page.unshift(updated);
+    }
     status.textContent = !results.length ? 'Aucune recette chiffrable pour ce relevé.'
       : !visible.length ? 'Aucune recette ne correspond aux filtres.'
       : num(visible.length) + (visible.length === 1 ? ' recette' : ' recettes') +
         ' sur ' + num(results.length) + (page.length < visible.length ? ' · ' + page.length + ' affichées' : '');
+    if (updated && !visible.includes(updated)) status.textContent += ' La recette modifiée reste affichée.';
     grid.replaceChildren(...page.map(cardFor));
+    if (updated) {
+      const card = grid.children[page.indexOf(updated)];
+      const button = component && card.querySelector('[data-craft-choice="' + component + '"]');
+      (button || card.querySelector('summary')).focus({ preventScroll: true });
+    }
   }
 
   async function run() {
     if (submit.disabled) return;
     const purchaseOnly = buyComponents.checked;
     acquisitionNote.textContent = purchaseOnly
-      ? 'Les composants directs sont chiffrés à l’achat à l’hôtel des ventes ou chez un marchand. Le temps de recharge de la recette finale reste à vérifier.'
+      ? 'Les composants sont chiffrés à l’achat par défaut. Basculez le badge d’un composant pour le fabriquer. Les temps de recharge restent à vérifier.'
       : 'Les composants moins chers à fabriquer sont inclus dans la chaîne. Les temps de recharge et les restrictions de métier restent à vérifier.';
     if (!lots.reportValidity()) {
       results = [];
@@ -1471,17 +1526,18 @@ function craftIntelligence() {
       const prices = new Map(snapshot.map(item => [Number(item.id), item]));
       const nameOf = id => resolveCraftItemName(id, prices.get(Number(id)), data.items) || 'Objet #' + id;
       const engine = craftEngine(data.recipes, prices, data.vendor, purchaseOnly ? 0 : undefined);
-      results = [];
-      for (const recipe of engine.valid) {
-        const result = engine.evaluate(recipe, quantity);
-        if (!result) continue;
+      canChooseComponent = engine.canChoose;
+      costRecipe = (recipe, choices) => {
+        const result = engine.evaluate(recipe, quantity, choices);
+        if (!result) return null;
         const outputName = nameOf(recipe.item);
         const title = recipe.name || outputName;
         const steps = result.steps.map(step => ({ ...step, name: nameOf(step.id) }));
         const search = [title, outputName, recipe.prof, recipe.item,
           ...steps.flatMap(step => [step.name, step.id])].join(' ').toLocaleLowerCase('fr-FR');
-        results.push({ result, outputName, title, steps, search });
-      }
+        return { result, outputName, title, steps, search };
+      };
+      results = engine.valid.map(recipe => costRecipe(recipe, recipeChoices.get(recipe))).filter(Boolean);
       render();
     } catch {
       results = [];

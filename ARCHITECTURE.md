@@ -25,7 +25,7 @@ The wishlist loads history only for the selected item, through the shared market
 
 The currency formatter converts gold amounts to integer copper for presentation and uses local, embedded artwork in the HTML and charts. Stored and exported values keep their existing numeric units.
 
-Craft Intelligence defaults to pricing direct ingredients as purchases from the lowest available auction or vendor quote. Missing ingredient quotes make a recipe unpriceable in this mode. The alternative enables recursive crafting when it lowers cost. The preference is stored with other UI settings. The recipe catalogue provides no cooldown data, so the estimate does not add a time cost.
+Craft Intelligence defaults to pricing direct ingredients as purchases from the lowest available auction or vendor quote. Missing ingredient quotes make a recipe unpriceable in this mode. The alternative enables recursive crafting when it lowers cost. The preference is stored with other UI settings. A recipe's component choices override that default for all occurrences of the selected item ID in the plan while the workspace is open. Costs, whole batches, commission, and margins are recomputed from the resulting plan. The recipe catalogue provides no cooldown data, so the estimate does not add a time cost.
 
 Portfolio entries accept coins as whole denominations. A lot total is converted to the existing unit price in gold without rounding to whole copper per item. The same conversion applies to gross sale amounts before the existing fee and weighted average cost calculations.
 

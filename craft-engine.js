@@ -26,6 +26,7 @@ function craftEngine(recipes, prices, vendor, maxDepth = 5) {
   }
   const validSet = new Set(valid);
   const positive = value => Number.isFinite(Number(value)) && Number(value) > 0;
+  const buyAll = { autoCraft: false };
 
   function direct(id, quantity) {
     const ask = prices.get(id)?.ask;
@@ -39,13 +40,15 @@ function craftEngine(recipes, prices, vendor, maxDepth = 5) {
     return null;
   }
 
-  function plan(id, quantity, path, depth, budget) {
-    let best = direct(id, quantity);
-    if (depth <= 0 || path.has(id) || --budget.left < 0) return best;
+  function plan(id, quantity, path, depth, budget, options) {
+    const choice = options.choices?.get(id);
+    let best = choice === 'craft' ? null : direct(id, quantity);
+    const allowCraft = choice === 'craft' || (options.autoCraft && choice !== 'buy');
+    if (!allowCraft || depth <= 0 || path.has(id) || --budget.left < 0) return best;
     const next = new Set(path).add(id);
     for (const recipe of byItem.get(id) || []) {
       const batches = Math.ceil(quantity / Number(recipe.qty));
-      const ingredients = batch(recipe, batches, next, depth - 1, budget);
+      const ingredients = batch(recipe, batches, next, depth - 1, budget, options);
       if (ingredients && (!best || ingredients.cost < best.cost)) {
         best = {
           cost: ingredients.cost,
@@ -56,7 +59,7 @@ function craftEngine(recipes, prices, vendor, maxDepth = 5) {
     return best;
   }
 
-  function batch(recipe, lots, path, depth, budget) {
+  function batch(recipe, lots, path, depth, budget, options) {
     const needs = new Map();
     for (const [item, quantity] of recipe.r) {
       const id = Number(item);
@@ -65,7 +68,7 @@ function craftEngine(recipes, prices, vendor, maxDepth = 5) {
     let cost = 0;
     const steps = [];
     for (const [id, quantity] of needs) {
-      const ingredient = plan(id, quantity, path, depth, budget);
+      const ingredient = plan(id, quantity, path, depth, budget, options);
       if (!ingredient) return null;
       cost += ingredient.cost;
       steps.push(...ingredient.steps);
@@ -73,7 +76,7 @@ function craftEngine(recipes, prices, vendor, maxDepth = 5) {
     return Number.isFinite(cost) ? { cost, steps } : null;
   }
 
-  function evaluate(recipe, lots = 1) {
+  function evaluate(recipe, lots = 1, choices) {
     if (!validSet.has(recipe) || !Number.isSafeInteger(lots) || lots < 1 || lots > 1000) return null;
     const id = Number(recipe.item);
     const quantity = Number(recipe.qty) * lots;
@@ -81,8 +84,10 @@ function craftEngine(recipes, prices, vendor, maxDepth = 5) {
     if (!positive(quote?.ask)) return null;
     const path = new Set([id]);
     const budget = { left: 3000 };
-    const directPlan = batch(recipe, lots, path, 0, budget);
-    const route = maxDepth > 0 ? batch(recipe, lots, path, maxDepth, budget) : directPlan;
+    const directPlan = batch(recipe, lots, path, 0, budget, buyAll);
+    const route = maxDepth > 0 || choices?.size
+      ? batch(recipe, lots, path, maxDepth || 5, budget, { autoCraft: maxDepth > 0, choices })
+      : directPlan;
     if (!route || route.cost <= 0) return null;
     const revenue = Number(quote.ask) * quantity * .95;
     return {
@@ -98,7 +103,11 @@ function craftEngine(recipes, prices, vendor, maxDepth = 5) {
     };
   }
 
-  return { evaluate, valid };
+  function canChoose(id) {
+    return byItem.has(id) && direct(id, 1) !== null;
+  }
+
+  return { evaluate, valid, canChoose };
 }
 
 if (typeof module !== 'undefined') {
