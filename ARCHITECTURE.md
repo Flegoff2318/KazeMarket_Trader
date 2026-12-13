@@ -27,6 +27,8 @@ Craft Intelligence defaults to pricing direct ingredients as purchases from the 
 
 Portfolio entries accept coins as whole denominations. A lot total is converted to the existing unit price in gold without rounding to whole copper per item. The same conversion applies to gross sale amounts before the existing fee and weighted average cost calculations.
 
+The portfolio suggests item names from the current market snapshot and that market's named watchlists. Exact names are resolved to numeric IDs at submission. Names shared by multiple IDs are labelled with the ID in the suggestions, and manual ID entry remains available for items absent from the local data.
+
 ## Persistence
 
 The Go service stores `portfolio.json`, `wishlist.json`, `tracked.json`, and `preferences.json` in `%APPDATA%\KazeMarketTrader` on Windows. The service bounds incoming writes, validates JSON syntax, serializes access within one process, backs up an existing file to `.json.bak`, and replaces it via a temporary file. The temporary Edge profile and ephemeral origin make browser storage, including academy progress, unreliable across launches.

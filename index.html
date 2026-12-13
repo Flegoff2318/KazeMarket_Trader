@@ -55,7 +55,8 @@ button.item-link:hover,button.sort-link:hover{background:var(--panel)!important;
 .position-fields label { display:grid; gap:4px; min-width:0; }
 .position-fields label > input,.position-fields label > select { max-width:100%; margin:0; }
 .position-fields input[type=number] { width:92px; }
-.position-fields input#pn { width:125px; }
+.position-fields .position-object { flex:0 1 270px; }
+.position-object input { width:100%; }
 .position-price { margin-block:12px; padding:8px 12px 12px; min-width:0; border:1px solid var(--line); border-radius:8px; }
 .position-price output:not([hidden]) { display:block; margin-top:8px; }
 .craft-primary-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -304,7 +305,8 @@ button.item-link:hover,button.sort-link:hover{background:var(--panel)!important;
     <h2>Positions locales</h2>
     <form id="positionForm">
       <div class="position-fields">
-        <label>ID de l’objet<input id="pn" type="number" min="1" step="1" inputmode="numeric" required></label>
+        <label class="position-object">Objet<input id="pn" type="text" list="positionItemSuggestions" placeholder="Ex. Dreamfoil" autocomplete="off" required></label>
+        <datalist id="positionItemSuggestions"></datalist>
         <label>Quantité<input id="pq" type="number" min="1" step="1" inputmode="numeric" required></label>
       </div>
       <fieldset class="position-price">
@@ -638,7 +640,64 @@ function renderCycles() {
 let portfolioTrades=[],portfolioReady=false,portfolioBusy=false;
 async function savePortfolio(next,trades){if(!portfolioReady||portfolioBusy)throw Error('Portefeuille indisponible ou en cours de sauvegarde');portfolioBusy=true;try{let r=await fetch('/portfolio',{method:'POST',body:JSON.stringify({positions:next,trades})});if(!r.ok)throw Error('Sauvegarde échouée');positions=next;portfolioTrades=trades;renderPositions()}finally{portfolioBusy=false}}
 const positionForm = $('positionForm');
+const positionItem = $('pn');
+const positionItemSuggestions = $('positionItemSuggestions');
 const positionCoinInputs = moneyUnits.map(unit => $('position-' + unit.metal));
+const positionItemOrder = new Intl.Collator('fr-FR', { numeric: true });
+
+function positionItemKey(value) {
+  return value.trim().replace(/\s+/gu, ' ').normalize('NFC').toLocaleLowerCase('fr-FR');
+}
+
+function positionItemChoices(market) {
+  const names = new Map();
+  const saved = [...tracks, ...wishes].filter(item => item?.market === market);
+  for (const item of [...rows, ...saved]) {
+    const id = Number(item.id);
+    if (names.has(id)) continue;
+    const name = resolveCraftItemName(id, item, recipesCache?.items);
+    if (name) names.set(id, name);
+  }
+  const counts = new Map();
+  for (const name of names.values()) {
+    const key = positionItemKey(name);
+    counts.set(key, (counts.get(key) || 0) + 1);
+  }
+  return [...names].map(([id, name]) => {
+    const key = positionItemKey(name);
+    return { id, key, value: counts.get(key) > 1 ? `${name} · #${id}` : name };
+  });
+}
+
+function suggestPositionItems() {
+  const query = positionItemKey(positionItem.value);
+  const choices = query ? positionItemChoices($('market').value)
+    .filter(item => positionItemKey(item.value).includes(query))
+    .sort((a, b) => Number(b.key.startsWith(query)) - Number(a.key.startsWith(query)) ||
+      positionItemOrder.compare(a.value, b.value)) : [];
+  positionItemSuggestions.replaceChildren(...choices.slice(0, 16).map(item => new Option('', item.value)));
+}
+
+function resolvePositionItem(value, market) {
+  const query = positionItemKey(value);
+  if (/^#?[0-9]+$/u.test(query)) {
+    const id = Number(query.replace(/^#/, ''));
+    if (Number.isSafeInteger(id) && id > 0) return id;
+  }
+  const choices = positionItemChoices(market);
+  const match = choices.find(item => positionItemKey(item.value) === query);
+  if (match) return match.id;
+  if (choices.some(item => item.key === query)) throw Error('Plusieurs objets portent ce nom. Choisissez le bon objet dans les suggestions.');
+  throw Error('Choisissez un objet dans les suggestions ou saisissez son nom exact.');
+}
+
+positionItem.addEventListener('input', suggestPositionItems);
+positionItem.addEventListener('focus', suggestPositionItems);
+$('market').addEventListener('change', () => {
+  positionItem.value = '';
+  positionItemSuggestions.replaceChildren();
+  $('positionError').hidden = true;
+});
 
 function readPositionPrice() {
   const quantity = $('pq').valueAsNumber;
@@ -661,11 +720,10 @@ positionForm.addEventListener('submit', async event => {
   event.preventDefault();
   const error = $('positionError');
   error.hidden = true;
-  const id = $('pn').valueAsNumber;
   const { quantity, price } = readPositionPrice();
   const market = $('market').value;
   try {
-    if (!Number.isSafeInteger(id) || id <= 0) throw Error('Saisissez un ID d’objet valide.');
+    const id = resolvePositionItem(positionItem.value, market);
     if (!price) throw Error('Saisissez une quantité et un prix positifs avec des nombres entiers de pièces.');
     if (event.submitter?.value === 'sell') {
       const { positions: next, trade } = portfolioSale(positions, market, id, quantity, price.unitGold);
@@ -1452,9 +1510,9 @@ const uxLoadWishes=loadWishes;loadWishes=async function(){await uxLoadWishes();i
 $('credits').parentElement.append($('credits'));show('dashboard');
 
 // Suggestions locales, limitées aux correspondances, sans appels réseau.
-const suggestSelector='#search,#wishQuery,#alertItem,#paperItem,#pn,[data-k="item"],#craftSearch,[data-craft-search]';
+const suggestSelector='#search,#wishQuery,#alertItem,#paperItem,[data-k="item"],#craftSearch,[data-craft-search]';
 const suggestList=document.createElement('datalist');suggestList.id='localSuggestions';document.body.append(suggestList);
-function suggest(e){const el=e.target;if(!el.matches(suggestSelector))return;el.setAttribute('list',suggestList.id);let q=el.value.trim().toLowerCase(),craft=el.id==='craftSearch'||el.closest('#craftIntelPage');let items=craft?(recipesCache?.recipes||[]).map(r=>({name:r.name,id:r.item})):rows;let matches=items.filter(x=>x.name&&(x.name.toLowerCase().includes(q)||String(x.id).includes(q))).slice(0,40);suggestList.replaceChildren(...matches.map(x=>new Option(el.id==='pn'?x.name:String(x.id),el.id==='pn'?String(x.id):x.name)));}
+function suggest(e){const el=e.target;if(!el.matches(suggestSelector))return;el.setAttribute('list',suggestList.id);let q=el.value.trim().toLowerCase(),craft=el.id==='craftSearch'||el.closest('#craftIntelPage');let items=craft?(recipesCache?.recipes||[]).map(r=>({name:r.name,id:r.item})):rows;let matches=items.filter(x=>x.name&&(x.name.toLowerCase().includes(q)||String(x.id).includes(q))).slice(0,40);suggestList.replaceChildren(...matches.map(x=>new Option(String(x.id),x.name)));}
 document.addEventListener('focusin',suggest);document.addEventListener('input',suggest);
 
 function itemDisplayName(id) {
