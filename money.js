@@ -5,6 +5,16 @@ const moneyUnits = [
 ];
 const coinDigits = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
 
+function portfolioPrice(denominations, quantity, total) {
+  if (!Number.isSafeInteger(quantity) || quantity <= 0 ||
+      denominations.length !== moneyUnits.length ||
+      denominations.some(value => !Number.isSafeInteger(value) || value < 0)) return null;
+  const copper = moneyUnits.reduce((sum, unit, index) => sum + denominations[index] * unit.place, 0);
+  const totalCopper = total ? copper : copper * quantity;
+  if (!Number.isSafeInteger(totalCopper) || totalCopper <= 0) return null;
+  return { unitGold: total ? copper / 10000 / quantity : copper / 10000, totalCopper };
+}
+
 function copperParts(value, compact = false) {
   if (!Number.isFinite(value)) return null;
   const amount = Math.round(Math.abs(value));
@@ -86,4 +96,4 @@ function canvasMoney(context, gold, x, y, maxWidth) {
   context.restore();
 }
 
-if (typeof module !== 'undefined') module.exports = { copperParts, moneyText, moneyHTML, goldHTML };
+if (typeof module !== 'undefined') module.exports = { copperParts, moneyText, moneyHTML, goldHTML, portfolioPrice };

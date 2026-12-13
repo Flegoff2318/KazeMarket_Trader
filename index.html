@@ -51,6 +51,13 @@ button.item-link:hover,button.sort-link:hover{background:var(--panel)!important;
 .cycle-panel h4 { margin-bottom:8px; }
 .cycle-panel .grid > div { min-width:0; }
 .cycle-panel table { width:100%; }
+.position-fields { display:flex; flex-wrap:wrap; align-items:end; gap:8px 12px; }
+.position-fields label { display:grid; gap:4px; min-width:0; }
+.position-fields label > input,.position-fields label > select { max-width:100%; margin:0; }
+.position-fields input[type=number] { width:92px; }
+.position-fields input#pn { width:125px; }
+.position-price { margin-block:12px; padding:8px 12px 12px; min-width:0; border:1px solid var(--line); border-radius:8px; }
+.position-price output:not([hidden]) { display:block; margin-top:8px; }
 .craft-primary-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .craft-secondary-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .craft-primary-metrics div { min-width:0; padding:6px 8px; border-radius:6px; background:var(--panel); }
@@ -292,7 +299,38 @@ button.item-link:hover,button.sort-link:hover{background:var(--panel)!important;
     </div>
   </div>
 </div>
-<div id="portfolio" hidden><section><h2>Positions locales</h2><input id="pn" placeholder="Item ID"><input id="pq" type="number" placeholder="Quantité"><input id="pp" type="number" step="any" placeholder="Prix unitaire g"><button onclick="addPosition()">Enregistrer achat</button><button onclick="sellPosition()">Enregistrer vente</button><p>Transactions réelles saisies manuellement, distinctes du paper trading. Ventes au coût moyen pondéré.</p><div id="positions"></div></section></div><div id="craft" hidden><section><h2>Rentabilité des crafts</h2><button onclick="loadCraft()">Charger les recettes du broker</button><p class="muted">Recettes Blizzard via TK. Prix minimum affiché, vendeur PNJ si disponible. Hors profondeur, cooldowns et invendus.</p><div class="toolbar"><input id="craftSearch" placeholder="Recette, métier, composant ou ID"><label><input type="checkbox" id="craftProfit"> Rentables uniquement</label><select id="craftLimit"><option>200</option><option>500</option><option>2000</option></select></div><div id="craftrows"></div></section></div><div id="wishlist" hidden><section><h2>Wishlist personnelle</h2><input id="wishQuery" placeholder="Nom exact ou ID"><button onclick="addWishQuery()">Ajouter</button><button onclick="renderWish()">Actualiser les analyses</button><p class="muted">Médianes par jour, minimum 3 dates distinctes. Projections indicatives, pas des garanties.</p><div id="wishRows"></div></section></div><div id="guide" hidden><section><h2>KazeMarket Trading Academy</h2><p>Apprends à lire le marché sans risquer tes golds. Tous les exemples du guide sont fictifs.</p><div id="academyProgress"></div><div class="toolbar" id="academyNav"></div><article id="academyLesson"></article></section></div><div id="pulse" hidden><section><h2>Market Pulse</h2><p class="muted">Classements du dernier relevé TK.GG et médiane AHledger si disponible. Ventes inférées, pas garanties.</p><label>Ventes estimées minimum <input id="pulseMin" type="number" min="0" value="100" onchange="renderPulse()"></label><div class="grid" id="pulseGrid"></div></section></div><div id="settings" hidden><section><h2>Fonctionnalités</h2><div class="toolbar"><button onclick="profile(false)">Minimaliste</button><button onclick="profile(true)">Complet</button></div><div id="featureOptions"></div><label>Objectif net (%) <input id="targetROI" type="number" min="0" max="100" step="1" onchange="changeTarget()"></label><p class="muted">Les modules désactivés sont masqués. Les projections et cycles désactivés ne sont pas calculés dans la wishlist. Les données personnelles sont conservées.</p></section></div><div id="sector" hidden><section><h2>Secteurs</h2><button onclick="sectorRender()">Actualiser</button><div id="sectorOut"></div></section></div><div id="alerts" hidden><section><h2>Alertes</h2><input id="alertItem" placeholder="Nom exact ou ID"><input id="alertMax" type="number" step="any" placeholder="Prix max g"><input id="alertQty" type="number" value="1" min="1"><button onclick="addAlert()">Ajouter</button><button onclick="alertsRender()">Vérifier</button><p>Alertes visuelles sur le dernier relevé. La profondeur 5% ne garantit pas la quantité au prix cible.</p><div id="alertsOut"></div></section></div><div id="paper" hidden><section><h2>Paper trading</h2><p>Portefeuille fictif de <span id="paperInitialCapital"></span>. Exécution simulée au prix affiché, sans garantie de liquidité ni slippage.</p><input id="paperItem" placeholder="Nom exact ou ID"><input id="paperQty" type="number" min="1" value="1"><button onclick="paperTrade('achat')">Acheter fictivement</button><button onclick="paperTrade('vente')">Vendre fictivement</button><button onclick="paperRender()">Afficher</button><div id="paperOut"></div></section></div></main><dialog id="chartModal"><div class="toolbar"><h2 id="chartTitle"></h2><button onclick="$('chartModal').close()">Fermer ✕</button></div><div class="toolbar" id="chartRanges"></div><div id="chartModeModal"></div><canvas id="zoomChart"></canvas><div class="toolbar"><button onclick="shiftChart(-1)">← Précédent</button><button onclick="shiftChart(1)">Suivant →</button><button onclick="zoomChartBy(.5)">Zoom +</button><button onclick="zoomChartBy(2)">Zoom −</button><button onclick="exportChart()">CSV</button><span id="chartWindow"></span></div><input id="chartSlider" type="range" min="0" max="100" value="100" style="width:95%"><p class="muted">Molette : zoom · curseur : déplacement · survol : valeurs.</p><div id="chartHover"></div></dialog><script src="/craft-engine.js"></script><script src="/money.js"></script><script>
+<div id="portfolio" hidden>
+  <section>
+    <h2>Positions locales</h2>
+    <form id="positionForm">
+      <div class="position-fields">
+        <label>ID de l’objet<input id="pn" type="number" min="1" step="1" inputmode="numeric" required></label>
+        <label>Quantité<input id="pq" type="number" min="1" step="1" inputmode="numeric" required></label>
+      </div>
+      <fieldset class="position-price">
+        <legend>Prix de la transaction</legend>
+        <div class="position-fields">
+          <label>Type de prix<select id="positionPriceBasis">
+            <option value="unit">Prix unitaire</option>
+            <option value="total">Prix total du lot</option>
+          </select></label>
+          <label>Or<input id="position-gold" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label>
+          <label>Argent<input id="position-silver" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label>
+          <label>Cuivre<input id="position-copper" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label>
+        </div>
+        <output id="positionPricePreview" class="muted" for="pq positionPriceBasis position-gold position-silver position-copper" hidden></output>
+      </fieldset>
+      <div class="toolbar">
+        <button type="submit" value="buy">Enregistrer achat</button>
+        <button type="submit" value="sell">Enregistrer vente</button>
+      </div>
+      <p class="bad" id="positionError" role="alert" hidden></p>
+    </form>
+    <p>Transactions réelles saisies manuellement, distinctes du paper trading. Les ventes sont saisies avant commission et calculées au coût moyen pondéré.</p>
+    <div id="positions"></div>
+  </section>
+</div>
+<div id="craft" hidden><section><h2>Rentabilité des crafts</h2><button onclick="loadCraft()">Charger les recettes du broker</button><p class="muted">Recettes Blizzard via TK. Prix minimum affiché, vendeur PNJ si disponible. Hors profondeur, cooldowns et invendus.</p><div class="toolbar"><input id="craftSearch" placeholder="Recette, métier, composant ou ID"><label><input type="checkbox" id="craftProfit"> Rentables uniquement</label><select id="craftLimit"><option>200</option><option>500</option><option>2000</option></select></div><div id="craftrows"></div></section></div><div id="wishlist" hidden><section><h2>Wishlist personnelle</h2><input id="wishQuery" placeholder="Nom exact ou ID"><button onclick="addWishQuery()">Ajouter</button><button onclick="renderWish()">Actualiser les analyses</button><p class="muted">Médianes par jour, minimum 3 dates distinctes. Projections indicatives, pas des garanties.</p><div id="wishRows"></div></section></div><div id="guide" hidden><section><h2>KazeMarket Trading Academy</h2><p>Apprends à lire le marché sans risquer tes golds. Tous les exemples du guide sont fictifs.</p><div id="academyProgress"></div><div class="toolbar" id="academyNav"></div><article id="academyLesson"></article></section></div><div id="pulse" hidden><section><h2>Market Pulse</h2><p class="muted">Classements du dernier relevé TK.GG et médiane AHledger si disponible. Ventes inférées, pas garanties.</p><label>Ventes estimées minimum <input id="pulseMin" type="number" min="0" value="100" onchange="renderPulse()"></label><div class="grid" id="pulseGrid"></div></section></div><div id="settings" hidden><section><h2>Fonctionnalités</h2><div class="toolbar"><button onclick="profile(false)">Minimaliste</button><button onclick="profile(true)">Complet</button></div><div id="featureOptions"></div><label>Objectif net (%) <input id="targetROI" type="number" min="0" max="100" step="1" onchange="changeTarget()"></label><p class="muted">Les modules désactivés sont masqués. Les projections et cycles désactivés ne sont pas calculés dans la wishlist. Les données personnelles sont conservées.</p></section></div><div id="sector" hidden><section><h2>Secteurs</h2><button onclick="sectorRender()">Actualiser</button><div id="sectorOut"></div></section></div><div id="alerts" hidden><section><h2>Alertes</h2><input id="alertItem" placeholder="Nom exact ou ID"><input id="alertMax" type="number" step="any" placeholder="Prix max g"><input id="alertQty" type="number" value="1" min="1"><button onclick="addAlert()">Ajouter</button><button onclick="alertsRender()">Vérifier</button><p>Alertes visuelles sur le dernier relevé. La profondeur 5% ne garantit pas la quantité au prix cible.</p><div id="alertsOut"></div></section></div><div id="paper" hidden><section><h2>Paper trading</h2><p>Portefeuille fictif de <span id="paperInitialCapital"></span>. Exécution simulée au prix affiché, sans garantie de liquidité ni slippage.</p><input id="paperItem" placeholder="Nom exact ou ID"><input id="paperQty" type="number" min="1" value="1"><button onclick="paperTrade('achat')">Acheter fictivement</button><button onclick="paperTrade('vente')">Vendre fictivement</button><button onclick="paperRender()">Afficher</button><div id="paperOut"></div></section></div></main><dialog id="chartModal"><div class="toolbar"><h2 id="chartTitle"></h2><button onclick="$('chartModal').close()">Fermer ✕</button></div><div class="toolbar" id="chartRanges"></div><div id="chartModeModal"></div><canvas id="zoomChart"></canvas><div class="toolbar"><button onclick="shiftChart(-1)">← Précédent</button><button onclick="shiftChart(1)">Suivant →</button><button onclick="zoomChartBy(.5)">Zoom +</button><button onclick="zoomChartBy(2)">Zoom −</button><button onclick="exportChart()">CSV</button><span id="chartWindow"></span></div><input id="chartSlider" type="range" min="0" max="100" value="100" style="width:95%"><p class="muted">Molette : zoom · curseur : déplacement · survol : valeurs.</p><div id="chartHover"></div></dialog><script src="/craft-engine.js"></script><script src="/money.js"></script><script>
 const $=id=>document.getElementById(id), watchNames=['Arcane Crystal','Death Lotus','Black Lotus','Essence of Water','Dreamfoil','Elemental Fire','Small Flame Sac','Mountain Silversage','Plaguebloom','Fel Crystal','Thorium Ore','Gromsblood','Large Brilliant Shard','Greater Eternal Essence','Arcanite Bar','Raw Winter Squid','Grilled Squid','Raw Nightfin Snapper','Nightfin Soup','Stonescale Eel','Stonescale Oil'];let houses=[],rows=[],positions=[],last={},busy=false,sort='name',asc=true,selected=null;const gold=moneyHTML,num=v=>v==null?'—':v.toLocaleString('fr-FR'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), get=async p=>{let r=await fetch('/api/'+p);if(!r.ok)throw Error(r.status+' '+await r.text());return r.json()}, map=(f,o)=>Object.fromEntries(f.map((k,i)=>[k,o[i]]));function show(id){for(let x of ['screen','detail','portfolio','craft','wishlist','guide','pulse','settings','sector','alerts','paper'])$(x).hidden=x!==id;if(id==='portfolio')renderPositions()};function market(){return houses.find(h=>h.key===$('market').value)}function ahl(){let h=market();return h&&h.grp===1?`forever.pvp.${h.faction}.${h.region}`:null} async function init(){try{houses=(await get('tk/markets')).houses;for(let h of houses){let o=document.createElement('option');o.value=h.key;o.textContent=`${h.region.toUpperCase()} / Groupe ${h.grp} / ${h.faction} (${h.key})`;$('market').append(o)}let def=houses.find(h=>h.region==='eu'&&h.grp===1&&h.faction==='horde');if(def)$('market').value=def.key;let stored=await fetch('/portfolio').then(r=>{if(!r.ok)throw Error("Portefeuille inaccessible");return r.json()});positions=Array.isArray(stored)?stored:stored.positions;portfolioTrades=Array.isArray(stored)?[]:stored.trades;if(!Array.isArray(positions)||!Array.isArray(portfolioTrades))throw Error("Portefeuille invalide");portfolioReady=true;await refresh()}catch(e){$('status').textContent='Erreur initialisation : '+e.message}}let marketRequest;
 let desktopConnection;
 window.addEventListener('pageshow', () => {
@@ -599,9 +637,49 @@ function renderCycles() {
 
 let portfolioTrades=[],portfolioReady=false,portfolioBusy=false;
 async function savePortfolio(next,trades){if(!portfolioReady||portfolioBusy)throw Error('Portefeuille indisponible ou en cours de sauvegarde');portfolioBusy=true;try{let r=await fetch('/portfolio',{method:'POST',body:JSON.stringify({positions:next,trades})});if(!r.ok)throw Error('Sauvegarde échouée');positions=next;portfolioTrades=trades;renderPositions()}finally{portfolioBusy=false}}
-async function addPosition(){let id=Number($('pn').value),q=Number($('pq').value),p=Number($('pp').value);if(!Number.isSafeInteger(id)||id<=0||!Number.isSafeInteger(q)||q<=0||!Number.isFinite(p)||p<=0)return alert('Achat invalide');try{await savePortfolio([...positions,{id,q,p,market:$('market').value}],portfolioTrades)}catch(e){alert(e.message)}}
-async function sellPosition(){try{let x=portfolioSale(positions,$('market').value,Number($('pn').value),Number($('pq').value),Number($('pp').value));if(confirm('Enregistrer cette vente réelle ?'))await savePortfolio(x.positions,[...portfolioTrades,x.trade])}catch(e){alert(e.message)}}
-function renderPositions(){let m=$('market').value, a=portfolioEngine(positions,portfolioTrades,m,new Map(rows.map(x=>[Number(x.id),x]))),fmt=goldHTML;$('positions').innerHTML=`<p class="muted">Marché : ${esc(m)}</p><div class="ux-kpis">${[['Capital engagé',a.cost],['Valeur nette indicative',a.value],['P&L latent (cotés)',a.latent],['P&L réalisé',a.realized]].map(([n,v])=>`<div><small>${n}</small><strong>${fmt(v)}</strong></div>`).join('')}</div><div id="exposureChart"></div><p>Capital coté ${fmt(a.markedCost)} / ${fmt(a.cost)} · ${a.invalid} positions invalides ignorées. Cotations affichées, non garanties ni contrôlées en fraîcheur. Commission 5%, hors dépôts.</p><table><tr><th>Objet</th><th>Quantité</th><th>PRU</th><th>Coût</th><th>Exposition</th><th>Valeur nette</th><th>P&L latent</th></tr>${a.groups.map(g=>`<tr><td><span title="ID ${g.id}">${esc(g.name)}</span></td><td>${g.q}</td><td>${goldHTML(g.avg)}</td><td>${fmt(g.cost)}</td><td>${g.exposure.toFixed(2)}%</td><td>${fmt(g.net)}</td><td>${fmt(g.latent)}</td></tr>`).join('')}</table><h3>Lots enregistrés</h3>${positions.map((p,i)=>p.market===m?`<p><span title="ID ${esc(p.id)}">${esc(itemDisplayName(p.id))}</span> × ${esc(p.q)} à ${goldHTML(Number(p.p))} <button onclick="removePosition(${i})">Corriger / supprimer</button></p>`:'').join('')}<h3>Journal des ventes (50 dernières)</h3>${portfolioTrades.filter(t=>t.market===m).slice(-50).reverse().map(t=>`<p>${esc(t.date)} · <span title="ID ${esc(t.id)}">${esc(itemDisplayName(t.id))}</span> × ${esc(t.q)} à ${goldHTML(Number(t.price))} · P&L ${fmt(t.profit)}</p>`).join('')}`;renderExposure(a.groups,a.cost)}
+const positionForm = $('positionForm');
+const positionCoinInputs = moneyUnits.map(unit => $('position-' + unit.metal));
+
+function readPositionPrice() {
+  const quantity = $('pq').valueAsNumber;
+  const total = $('positionPriceBasis').value === 'total';
+  const denominations = positionCoinInputs.map(input => !input.value && !input.validity.badInput ? 0 : input.valueAsNumber);
+  return { quantity, total, price: portfolioPrice(denominations, quantity, total) };
+}
+
+positionForm.addEventListener('input', () => {
+  const { price, total } = readPositionPrice();
+  const preview = $('positionPricePreview');
+  $('positionError').hidden = true;
+  preview.hidden = !price;
+  preview.innerHTML = !price ? '' : total
+    ? 'Prix unitaire moyen (arrondi à l’affichage) · ' + goldHTML(price.unitGold)
+    : 'Prix total du lot · ' + moneyHTML(price.totalCopper);
+});
+
+positionForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const error = $('positionError');
+  error.hidden = true;
+  const id = $('pn').valueAsNumber;
+  const { quantity, price } = readPositionPrice();
+  const market = $('market').value;
+  try {
+    if (!Number.isSafeInteger(id) || id <= 0) throw Error('Saisissez un ID d’objet valide.');
+    if (!price) throw Error('Saisissez une quantité et un prix positifs avec des nombres entiers de pièces.');
+    if (event.submitter?.value === 'sell') {
+      const { positions: next, trade } = portfolioSale(positions, market, id, quantity, price.unitGold);
+      if (confirm('Enregistrer cette vente réelle ?')) await savePortfolio(next, [...portfolioTrades, trade]);
+    } else {
+      const lot = { id, q: quantity, p: price.unitGold, market };
+      await savePortfolio([...positions, lot], portfolioTrades);
+    }
+  } catch (failure) {
+    error.textContent = failure.message;
+    error.hidden = false;
+  }
+});
+function renderPositions(){let m=$('market').value, a=portfolioEngine(positions,portfolioTrades,m,new Map(rows.map(x=>[Number(x.id),x]))),fmt=goldHTML;$('positions').innerHTML=`<p class="muted">Marché : ${esc(m)}</p><div class="ux-kpis">${[['Capital engagé',a.cost],['Valeur nette indicative',a.value],['P&L latent (cotés)',a.latent],['P&L réalisé',a.realized]].map(([n,v])=>`<div><small>${n}</small><strong>${fmt(v)}</strong></div>`).join('')}</div><div id="exposureChart"></div><p>Capital coté ${fmt(a.markedCost)} / ${fmt(a.cost)} · ${a.invalid} positions invalides ignorées. Cotations affichées, non garanties ni contrôlées en fraîcheur. Commission 5%, hors dépôts.</p><table><tr><th>Objet</th><th>Quantité</th><th>PRU</th><th>Coût</th><th>Exposition</th><th>Valeur nette</th><th>P&L latent</th></tr>${a.groups.map(g=>`<tr><td><span title="ID ${g.id}">${esc(g.name)}</span></td><td>${g.q}</td><td>${goldHTML(g.avg)}</td><td>${fmt(g.cost)}</td><td>${g.exposure.toFixed(2)}%</td><td>${fmt(g.net)}</td><td>${fmt(g.latent)}</td></tr>`).join('')}</table><h3>Lots enregistrés</h3>${positions.map((p,i)=>p.market===m?`<p><span title="ID ${esc(p.id)}">${esc(itemDisplayName(p.id))}</span> × ${esc(p.q)} · Total ${goldHTML(p.q * p.p)} · ${goldHTML(Number(p.p))} par unité <button onclick="removePosition(${i})">Corriger / supprimer</button></p>`:'').join('')}<h3>Journal des ventes (50 dernières)</h3>${portfolioTrades.filter(t=>t.market===m).slice(-50).reverse().map(t=>`<p>${esc(t.date)} · <span title="ID ${esc(t.id)}">${esc(itemDisplayName(t.id))}</span> × ${esc(t.q)} · Total ${goldHTML(t.q * t.price)} · ${goldHTML(Number(t.price))} par unité · P&L ${fmt(t.profit)}</p>`).join('')}`;renderExposure(a.groups,a.cost)}
 async function removePosition(i){if(!confirm('Supprimer ce lot sans enregistrer de vente ?'))return;try{await savePortfolio(positions.filter((_,j)=>j!==i),portfolioTrades)}catch(e){alert(e.message)}}
 let recipesCache = null;
 let recipesRequest;
