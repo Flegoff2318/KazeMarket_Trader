@@ -4,11 +4,10 @@
 :root[data-theme=royal]{--bg:#0a1427;--panel:#14243d;--control:#203654;--line:#405a80;--fg:#e9f2ff;--muted:#a9c5e8;--accent:#a9dcff;--primary:#245b94;--bad:#ff9eae;--secondary:#f4d18a;--head:#203451}
 :root[data-theme=ember]{--bg:#19100d;--panel:#281c17;--control:#392820;--line:#624638;--fg:#fff0df;--muted:#d6b49b;--accent:#ffbd75;--primary:#a64e20;--bad:#ff9292;--secondary:#f9dd82;--head:#38251d}
 :root[data-theme=midnight]{--bg:#09090e;--panel:#15141e;--control:#242333;--line:#414057;--fg:#f0edff;--muted:#b7b2d0;--accent:#c0a8ff;--primary:#6946b2;--bad:#ff9caf;--secondary:#e7c56e;--head:#242136}
-*{box-sizing:border-box}body{background:var(--bg);color:var(--fg);font-size:14px}header,main{max-width:none;width:100%;padding:16px clamp(12px,2vw,32px)}header{border-bottom:1px solid var(--line);background:var(--panel)}h1{color:var(--accent);font-size:23px;letter-spacing:-.7px}h2{margin:0 0 16px;font-size:20px}button,input,select{background:var(--control);color:var(--fg);border-color:var(--line);font:inherit;max-width:100%}button.primary{background:var(--primary);color:white}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}section{background:var(--panel);border-color:var(--line);overflow:visible;min-width:0;padding:16px;border-radius:12px}nav{border-bottom:1px solid var(--line);padding-bottom:10px}nav button{background:transparent;border-color:transparent}nav button.active{background:var(--control);color:var(--accent);border-color:var(--line)}small,.muted{color:var(--muted)}a,.good{color:var(--accent)}.bad{color:var(--bad)}.kpis{margin:12px 0}.kpis span{background:var(--control);border:1px solid var(--line);padding:10px 16px;font-weight:600}td,th{border-color:var(--line);padding:10px 12px;font-variant-numeric:tabular-nums}th{background:var(--head);color:var(--muted);z-index:2}tr:hover{background:var(--control)}#table,#craftrows,#positions,#wishRows,#book,#weekday,#forecast{overflow:auto;max-width:100%;min-width:0}#table{max-height:65vh;border:1px solid var(--line);border-radius:8px;scrollbar-color:var(--muted) var(--control)}#table table{border-collapse:separate;border-spacing:0;min-width:max-content}#table td:first-child,#table th:first-child{position:sticky;left:0;background:var(--panel);z-index:1;box-shadow:1px 0 var(--line)}#table th:first-child{background:var(--head);z-index:3}#table tr:hover td:first-child{background:var(--control)}#table td:first-child button[aria-pressed=true]{color:var(--accent)}#table tr{cursor:pointer}body.compact td,body.compact th{padding:4px 8px}body.compact #table td button{padding:4px 7px}.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}.grid>div{min-width:0;border:1px solid var(--line);border-radius:10px;padding:12px}dialog{background:var(--panel);color:var(--fg);border-color:var(--line)}#credits{font-size:12px;color:var(--muted);padding:10px 14px}#status{font-size:12px;color:var(--muted);flex:1;min-width:180px}details.filters{border:1px solid var(--line);border-radius:8px;padding:10px;margin:12px 0}summary{cursor:pointer;color:var(--accent);font-weight:600}.preferences{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#columnOptions{display:flex;gap:10px;flex-wrap:wrap;padding:10px 0}#columnOptions label{white-space:nowrap}#table .positive{color:var(--accent)}#table .negative{color:var(--bad)}@media(max-width:700px){header,main{padding:10px}section{padding:10px}#table{max-height:60vh}#table td:first-child{max-width:160px;white-space:normal}dialog{width:95vw;padding:10px}}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--fg);font-size:14px}header,main{max-width:none;width:100%;padding:16px clamp(12px,2vw,32px)}header{border-bottom:1px solid var(--line);background:var(--panel)}h1{color:var(--accent);font-size:23px;letter-spacing:-.7px}h2{margin:0 0 16px;font-size:20px}button,input,select{background:var(--control);color:var(--fg);border-color:var(--line);font:inherit;max-width:100%}button.primary{background:var(--primary);color:white}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}section{background:var(--panel);border-color:var(--line);overflow:visible;min-width:0;padding:16px;border-radius:12px}nav{border-bottom:1px solid var(--line);padding-bottom:10px}nav button{background:transparent;border-color:transparent}nav button.active{background:var(--control);color:var(--accent);border-color:var(--line)}small,.muted{color:var(--muted)}a,.good{color:var(--accent)}.bad{color:var(--bad)}.kpis{margin:12px 0}.kpis span{background:var(--control);border:1px solid var(--line);padding:10px 16px;font-weight:600}td,th{border-color:var(--line);padding:10px 12px;font-variant-numeric:tabular-nums}th{background:var(--head);color:var(--muted);z-index:2}tr:hover{background:var(--control)}#table,#craftrows,#positions,#book,#weekday,#forecast{overflow:auto;max-width:100%;min-width:0}#table{max-height:65vh;border:1px solid var(--line);border-radius:8px;scrollbar-color:var(--muted) var(--control)}#table table{border-collapse:separate;border-spacing:0;min-width:max-content}#table td:first-child,#table th:first-child{position:sticky;left:0;background:var(--panel);z-index:1;box-shadow:1px 0 var(--line)}#table th:first-child{background:var(--head);z-index:3}#table tr:hover td:first-child{background:var(--control)}#table td:first-child button[aria-pressed=true]{color:var(--accent)}#table tr{cursor:pointer}body.compact td,body.compact th{padding:4px 8px}body.compact #table td button{padding:4px 7px}.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}.grid>div{min-width:0;border:1px solid var(--line);border-radius:10px;padding:12px}dialog{background:var(--panel);color:var(--fg);border-color:var(--line)}#credits{font-size:12px;color:var(--muted);padding:10px 14px}#status{font-size:12px;color:var(--muted);flex:1;min-width:180px}details.filters{border:1px solid var(--line);border-radius:8px;padding:10px;margin:12px 0}summary{cursor:pointer;color:var(--accent);font-weight:600}.preferences{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#columnOptions{display:flex;gap:10px;flex-wrap:wrap;padding:10px 0}#columnOptions label{white-space:nowrap}#table .positive{color:var(--accent)}#table .negative{color:var(--bad)}@media(max-width:700px){header,main{padding:10px}section{padding:10px}#table{max-height:60vh}#table td:first-child{max-width:160px;white-space:normal}dialog{width:95vw;padding:10px}}
 
 :root{--stripe:#1b2939}:root[data-theme=light]{--stripe:#edf3f9}:root[data-theme=royal]{--stripe:#1b304d}:root[data-theme=ember]{--stripe:#33241c}:root[data-theme=midnight]{--stripe:#201e2c}
-tr{--row-bg:var(--panel)}tr:nth-child(even){--row-bg:var(--stripe)}tr:hover{--row-bg:var(--control)}tr td,#table tr td:first-child{background:var(--row-bg)}
-#wishRows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:14px;overflow:visible}.wish-card{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--stripe);min-width:0}.wish-top,.wish-kpis,.wish-horizons{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.wish-top{justify-content:space-between}.wish-top button:first-child{font-weight:700;font-size:16px}.wish-kpis{margin:14px 0;align-items:stretch}.wish-kpis>div,.wish-horizons>div{flex:1;background:var(--panel);padding:10px;border-radius:8px;min-width:95px}.wish-kpis strong,.wish-horizons strong{display:block;font-size:17px;margin:5px 0}.wish-horizons{gap:5px}.wish-horizons>div{min-width:80px;padding:8px}.wish-card small{display:block}.wish-up{color:var(--accent)}.wish-down{color:var(--bad)}.wish-chart{width:100%;height:auto;display:block;margin:10px 0;color:var(--accent)}.wish-card .muted{font-size:12px}.wish-card button{margin:0}.wish-card .wish-horizons strong{font-size:14px}
+tr{--row-bg:var(--panel)}tr:nth-child(even){--row-bg:var(--stripe)}tr:hover{--row-bg:var(--control)}tr td,#table tr td:first-child{background:var(--row-bg)}.wish-chart{width:100%;height:auto;display:block;margin:10px 0;color:var(--accent)}
 
 .academy-plot{width:100%;max-width:680px;display:block;margin:16px 0;background:var(--bg);border-radius:8px}.academy-answer{padding:12px;border:1px solid var(--line);border-radius:8px;margin:12px 0}.academy-choice{display:block;margin:8px 0;text-align:left}.academy-lesson{max-width:900px;line-height:1.65}.academy-lesson h3{color:var(--accent)}.simple-only{display:block}body.expert .simple-only{display:none}body:not(.expert) .expert-only{display:none}.trade-summary{padding:12px;background:var(--bg);border-radius:8px;margin:10px 0}.trade-summary strong{font-size:17px}.trade-summary p{margin:6px 0}.academy-nav-active{border-color:var(--accent)}
 
@@ -21,7 +20,7 @@ body{font-family:Segoe UI,system-ui,sans-serif;line-height:1.5}header{position:s
 
 /* UI consistency: item navigation is distinct from actions and sort controls. */
 button.item-link,button.sort-link{background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;padding:4px 6px!important;min-height:0!important;color:var(--text, var(--fg))!important;font:inherit;text-align:left;white-space:normal;overflow-wrap:anywhere;max-width:100%;border-radius:5px;cursor:pointer}
-button.item-link:hover,button.sort-link:hover{background:var(--panel)!important;text-decoration:underline;border-color:var(--muted)!important}button.item-link:focus-visible,button.sort-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button.sort-link{font-weight:600;white-space:normal} .ux-tag{display:inline-block;margin:3px 6px;padding:2px 6px;border:1px solid var(--muted);border-radius:5px;font-size:11px;vertical-align:middle}.wish-overview{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;padding:8px 0 12px}.wish-overview strong{font-size:1.2rem}.wish-overview span{color:var(--muted)}.wish-top{gap:12px}.wish-details summary{padding:8px 0;cursor:pointer}#pulseGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}#pulseGrid>div{min-width:0;padding:14px}#pulseGrid table{table-layout:fixed;width:100%}#pulseGrid td:first-child{width:62%;text-align:left}#pulseGrid td:last-child{width:38%;text-align:right;white-space:normal;font-variant-numeric:tabular-nums}#pulseGrid td:last-child strong,#pulseGrid td:last-child small{display:block;line-height:1.5}#pulseGrid td:last-child small{color:var(--muted);font-size:11px}#pulseGrid td{padding:8px 6px}#pulseGrid h3{min-height:2.5em;margin-bottom:8px}#craftIntelPage summary{cursor:pointer;padding:4px 6px} .workspace .results{overflow-x:auto}
+button.item-link:hover,button.sort-link:hover{background:var(--panel)!important;text-decoration:underline;border-color:var(--muted)!important}button.item-link:focus-visible,button.sort-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button.sort-link{font-weight:600;white-space:normal} .ux-tag{display:inline-block;margin:3px 6px;padding:2px 6px;border:1px solid var(--muted);border-radius:5px;font-size:11px;vertical-align:middle}#pulseGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}#pulseGrid>div{min-width:0;padding:14px}#pulseGrid table{table-layout:fixed;width:100%}#pulseGrid td:first-child{width:62%;text-align:left}#pulseGrid td:last-child{width:38%;text-align:right;white-space:normal;font-variant-numeric:tabular-nums}#pulseGrid td:last-child strong,#pulseGrid td:last-child small{display:block;line-height:1.5}#pulseGrid td:last-child small{color:var(--muted);font-size:11px}#pulseGrid td{padding:8px 6px}#pulseGrid h3{min-height:2.5em;margin-bottom:8px}#craftIntelPage summary{cursor:pointer;padding:4px 6px} .workspace .results{overflow-x:auto}
 
 /* Craft analysis cards */
 #craftIntelPage .craft-recipe-workspace { padding:clamp(12px,2vw,24px); }
@@ -51,6 +50,35 @@ button.item-link:hover,button.sort-link:hover{background:var(--panel)!important;
 .cycle-panel h4 { margin-bottom:8px; }
 .cycle-panel .grid > div { min-width:0; }
 .cycle-panel table { width:100%; }
+.wish-toolbar { margin-bottom:12px; }
+.wish-layout { display:grid; grid-template-columns:minmax(205px,.7fr) minmax(0,1.8fr); gap:12px; align-items:start; }
+.wish-list #wishRows { display:grid; gap:5px; margin-top:9px; }
+.wish-list button { display:grid; gap:3px; margin:0; text-align:left; overflow-wrap:anywhere; }
+.wish-list button[aria-pressed=true] { border-color:var(--accent); background:var(--control); }
+.wish-row-price { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 9px; }
+.wish-row-price small { color:var(--muted); }
+.wish-header { display:flex; flex-wrap:wrap; gap:5px 8px; align-items:center; }
+.wish-header h3 { margin-inline-end:auto; overflow-wrap:anywhere; }
+.wish-header select { max-width:100%; margin:0; }
+.wish-prices { display:flex; flex-wrap:wrap; gap:6px 24px; margin:12px 0; }
+.wish-prices dt { color:var(--muted); }
+.wish-prices dd { margin:2px 0 0; font-weight:650; }
+#wishAnalysis { min-width:0; }
+#wishAnalysis h4 { margin:0 0 4px; }
+.wish-caption { margin:3px 0 6px; }
+.wish-history-legend { display:flex; flex-wrap:wrap; gap:4px 14px; }
+.wish-history-legend span::before { content:""; display:inline-block; width:17px; margin-right:6px; vertical-align:middle; border-top:2px solid var(--accent); }
+.wish-history-legend .wish-legend-reference::before { border-top:2px dashed var(--muted); }
+.wish-history-plot .preview-line { height:224px; }
+.wish-actions { margin-top:10px; }
+.wish-cycles,.wish-horizon-list { list-style:none; padding:0; }
+.wish-cycles li { display:grid; grid-template-columns:6em minmax(12px,1fr) minmax(8em,auto); gap:8px; align-items:center; margin:5px 0; }
+.wish-cycle-track { height:8px; background:var(--control); border-radius:4px; }
+.wish-cycle-track i { display:block; height:100%; background:var(--accent); border-radius:inherit; }
+.wish-horizon-list li { margin:5px 0; }
+@media (max-width:760px) {
+  .wish-layout { grid-template-columns:minmax(0,1fr); }
+}
 .position-fields { display:flex; flex-wrap:wrap; align-items:end; gap:8px 12px; }
 .position-fields label { display:grid; gap:4px; min-width:0; }
 .position-fields label > input,.position-fields label > select { max-width:100%; margin:0; }
@@ -332,7 +360,47 @@ button.item-link:hover,button.sort-link:hover{background:var(--panel)!important;
     <div id="positions"></div>
   </section>
 </div>
-<div id="craft" hidden><section><h2>Rentabilité des crafts</h2><button onclick="loadCraft()">Charger les recettes du broker</button><p class="muted">Recettes Blizzard via TK. Prix minimum affiché, vendeur PNJ si disponible. Hors profondeur, cooldowns et invendus.</p><div class="toolbar"><input id="craftSearch" placeholder="Recette, métier, composant ou ID"><label><input type="checkbox" id="craftProfit"> Rentables uniquement</label><select id="craftLimit"><option>200</option><option>500</option><option>2000</option></select></div><div id="craftrows"></div></section></div><div id="wishlist" hidden><section><h2>Wishlist personnelle</h2><input id="wishQuery" placeholder="Nom exact ou ID"><button onclick="addWishQuery()">Ajouter</button><button onclick="renderWish()">Actualiser les analyses</button><p class="muted">Médianes par jour, minimum 3 dates distinctes. Projections indicatives, pas des garanties.</p><div id="wishRows"></div></section></div><div id="guide" hidden><section><h2>KazeMarket Trading Academy</h2><p>Apprends à lire le marché sans risquer tes golds. Tous les exemples du guide sont fictifs.</p><div id="academyProgress"></div><div class="toolbar" id="academyNav"></div><article id="academyLesson"></article></section></div><div id="pulse" hidden><section><h2>Market Pulse</h2><p class="muted">Classements du dernier relevé TK.GG et médiane AHledger si disponible. Ventes inférées, pas garanties.</p><label>Ventes estimées minimum <input id="pulseMin" type="number" min="0" value="100" onchange="renderPulse()"></label><div class="grid" id="pulseGrid"></div></section></div><div id="settings" hidden><section><h2>Fonctionnalités</h2><div class="toolbar"><button onclick="profile(false)">Minimaliste</button><button onclick="profile(true)">Complet</button></div><div id="featureOptions"></div><label>Objectif net (%) <input id="targetROI" type="number" min="0" max="100" step="1" onchange="changeTarget()"></label><p class="muted">Les modules désactivés sont masqués. Les projections et cycles désactivés ne sont pas calculés dans la wishlist. Les données personnelles sont conservées.</p></section></div><div id="sector" hidden><section><h2>Secteurs</h2><button onclick="sectorRender()">Actualiser</button><div id="sectorOut"></div></section></div><div id="alerts" hidden><section><h2>Alertes</h2><input id="alertItem" placeholder="Nom exact ou ID"><input id="alertMax" type="number" step="any" placeholder="Prix max g"><input id="alertQty" type="number" value="1" min="1"><button onclick="addAlert()">Ajouter</button><button onclick="alertsRender()">Vérifier</button><p>Alertes visuelles sur le dernier relevé. La profondeur 5% ne garantit pas la quantité au prix cible.</p><div id="alertsOut"></div></section></div><div id="paper" hidden><section><h2>Paper trading</h2><p>Portefeuille fictif de <span id="paperInitialCapital"></span>. Exécution simulée au prix affiché, sans garantie de liquidité ni slippage.</p><input id="paperItem" placeholder="Nom exact ou ID"><input id="paperQty" type="number" min="1" value="1"><button onclick="paperTrade('achat')">Acheter fictivement</button><button onclick="paperTrade('vente')">Vendre fictivement</button><button onclick="paperRender()">Afficher</button><div id="paperOut"></div></section></div></main><dialog id="chartModal"><div class="toolbar"><h2 id="chartTitle"></h2><button onclick="$('chartModal').close()">Fermer ✕</button></div><div class="toolbar" id="chartRanges"></div><div id="chartModeModal"></div><canvas id="zoomChart"></canvas><div class="toolbar"><button onclick="shiftChart(-1)">← Précédent</button><button onclick="shiftChart(1)">Suivant →</button><button onclick="zoomChartBy(.5)">Zoom +</button><button onclick="zoomChartBy(2)">Zoom −</button><button onclick="exportChart()">CSV</button><span id="chartWindow"></span></div><input id="chartSlider" type="range" min="0" max="100" value="100" style="width:95%"><p class="muted">Molette : zoom · curseur : déplacement · survol : valeurs.</p><div id="chartHover"></div></dialog><script src="/craft-engine.js"></script><script src="/money.js"></script><script>
+<div id="craft" hidden><section><h2>Rentabilité des crafts</h2><button onclick="loadCraft()">Charger les recettes du broker</button><p class="muted">Recettes Blizzard via TK. Prix minimum affiché, vendeur PNJ si disponible. Hors profondeur, cooldowns et invendus.</p><div class="toolbar"><input id="craftSearch" placeholder="Recette, métier, composant ou ID"><label><input type="checkbox" id="craftProfit"> Rentables uniquement</label><select id="craftLimit"><option>200</option><option>500</option><option>2000</option></select></div><div id="craftrows"></div></section></div><div id="wishlist" hidden>
+  <div class="page-head"><h2>Wishlist</h2></div>
+  <div class="toolbar wish-toolbar">
+    <label for="wishQuery">Objet à suivre</label>
+    <input id="wishQuery" type="search" placeholder="Nom ou ID">
+    <button type="button" onclick="addWishQuery()">Ajouter</button>
+    <button type="button" id="wishRefresh" onclick="renderWish(true)">Actualiser l’analyse</button>
+  </div>
+  <div class="wish-layout">
+    <section class="polish-panel wish-list" aria-labelledby="wishListHeading">
+      <h3 id="wishListHeading">Objets suivis</h3>
+      <div id="wishRows"></div>
+    </section>
+    <section class="polish-panel wish-inspector" id="wishInspector" aria-labelledby="wishTitle" hidden>
+      <div class="wish-header">
+        <h3 id="wishTitle"></h3>
+        <label for="wishView">Afficher</label>
+        <select id="wishView">
+          <option value="reference">Historique et médiane</option>
+          <option value="history">Historique des prix</option>
+          <option value="daily">Médianes quotidiennes</option>
+          <option value="cycles">Cycles hebdomadaires</option>
+          <option value="forecast">Projections et seuils</option>
+          <option value="book">Carnet d’ordres</option>
+        </select>
+      </div>
+      <dl class="wish-prices">
+        <div><dt>Prix actuel</dt><dd id="wishCurrentPrice">—</dd></div>
+        <div><dt>Médiane 7 j</dt><dd id="wishMedianPrice">—</dd></div>
+        <div><dt>Écart à la médiane</dt><dd id="wishPriceDelta">—</dd></div>
+      </dl>
+      <p class="preview-status" id="wishStatus" role="status" hidden></p>
+      <div id="wishAnalysis"></div>
+      <div class="toolbar wish-actions">
+        <button type="button" id="wishOpenAnalysis">Ouvrir l’analyse complète</button>
+        <button type="button" id="wishRemove">Retirer de la wishlist</button>
+      </div>
+    </section>
+  </div>
+</div>
+<div id="guide" hidden><section><h2>KazeMarket Trading Academy</h2><p>Apprends à lire le marché sans risquer tes golds. Tous les exemples du guide sont fictifs.</p><div id="academyProgress"></div><div class="toolbar" id="academyNav"></div><article id="academyLesson"></article></section></div><div id="pulse" hidden><section><h2>Market Pulse</h2><p class="muted">Classements du dernier relevé TK.GG et médiane AHledger si disponible. Ventes inférées, pas garanties.</p><label>Ventes estimées minimum <input id="pulseMin" type="number" min="0" value="100" onchange="renderPulse()"></label><div class="grid" id="pulseGrid"></div></section></div><div id="settings" hidden><section><h2>Fonctionnalités</h2><div class="toolbar"><button onclick="profile(false)">Minimaliste</button><button onclick="profile(true)">Complet</button></div><div id="featureOptions"></div><label>Objectif net (%) <input id="targetROI" type="number" min="0" max="100" step="1" onchange="changeTarget()"></label><p class="muted">Les modules désactivés sont masqués. Les projections et cycles désactivés ne sont pas calculés dans la wishlist. Les données personnelles sont conservées.</p></section></div><div id="sector" hidden><section><h2>Secteurs</h2><button onclick="sectorRender()">Actualiser</button><div id="sectorOut"></div></section></div><div id="alerts" hidden><section><h2>Alertes</h2><input id="alertItem" placeholder="Nom exact ou ID"><input id="alertMax" type="number" step="any" placeholder="Prix max g"><input id="alertQty" type="number" value="1" min="1"><button onclick="addAlert()">Ajouter</button><button onclick="alertsRender()">Vérifier</button><p>Alertes visuelles sur le dernier relevé. La profondeur 5% ne garantit pas la quantité au prix cible.</p><div id="alertsOut"></div></section></div><div id="paper" hidden><section><h2>Paper trading</h2><p>Portefeuille fictif de <span id="paperInitialCapital"></span>. Exécution simulée au prix affiché, sans garantie de liquidité ni slippage.</p><input id="paperItem" placeholder="Nom exact ou ID"><input id="paperQty" type="number" min="1" value="1"><button onclick="paperTrade('achat')">Acheter fictivement</button><button onclick="paperTrade('vente')">Vendre fictivement</button><button onclick="paperRender()">Afficher</button><div id="paperOut"></div></section></div></main><dialog id="chartModal"><div class="toolbar"><h2 id="chartTitle"></h2><button onclick="$('chartModal').close()">Fermer ✕</button></div><div class="toolbar" id="chartRanges"></div><div id="chartModeModal"></div><canvas id="zoomChart"></canvas><div class="toolbar"><button onclick="shiftChart(-1)">← Précédent</button><button onclick="shiftChart(1)">Suivant →</button><button onclick="zoomChartBy(.5)">Zoom +</button><button onclick="zoomChartBy(2)">Zoom −</button><button onclick="exportChart()">CSV</button><span id="chartWindow"></span></div><input id="chartSlider" type="range" min="0" max="100" value="100" style="width:95%"><p class="muted">Molette : zoom · curseur : déplacement · survol : valeurs.</p><div id="chartHover"></div></dialog><script src="/craft-engine.js"></script><script src="/money.js"></script><script>
 const $=id=>document.getElementById(id), watchNames=['Arcane Crystal','Death Lotus','Black Lotus','Essence of Water','Dreamfoil','Elemental Fire','Small Flame Sac','Mountain Silversage','Plaguebloom','Fel Crystal','Thorium Ore','Gromsblood','Large Brilliant Shard','Greater Eternal Essence','Arcanite Bar','Raw Winter Squid','Grilled Squid','Raw Nightfin Snapper','Nightfin Soup','Stonescale Eel','Stonescale Oil'];let houses=[],rows=[],positions=[],last={},busy=false,sort='name',asc=true,selected=null;const gold=moneyHTML,num=v=>v==null?'—':v.toLocaleString('fr-FR'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), get=async p=>{let r=await fetch('/api/'+p);if(!r.ok)throw Error(r.status+' '+await r.text());return r.json()}, map=(f,o)=>Object.fromEntries(f.map((k,i)=>[k,o[i]]));function show(id){for(let x of ['screen','detail','portfolio','craft','wishlist','guide','pulse','settings','sector','alerts','paper'])$(x).hidden=x!==id;if(id==='portfolio')renderPositions()};function market(){return houses.find(h=>h.key===$('market').value)}function ahl(){let h=market();return h&&h.grp===1?`forever.pvp.${h.faction}.${h.region}`:null} async function init(){try{houses=(await get('tk/markets')).houses;for(let h of houses){let o=document.createElement('option');o.value=h.key;o.textContent=`${h.region.toUpperCase()} / Groupe ${h.grp} / ${h.faction} (${h.key})`;$('market').append(o)}let def=houses.find(h=>h.region==='eu'&&h.grp===1&&h.faction==='horde');if(def)$('market').value=def.key;let stored=await fetch('/portfolio').then(r=>{if(!r.ok)throw Error("Portefeuille inaccessible");return r.json()});positions=Array.isArray(stored)?stored:stored.positions;portfolioTrades=Array.isArray(stored)?[]:stored.trades;if(!Array.isArray(positions)||!Array.isArray(portfolioTrades))throw Error("Portefeuille invalide");portfolioReady=true;await refresh()}catch(e){$('status').textContent='Erreur initialisation : '+e.message}}let marketRequest;
 let desktopConnection;
 window.addEventListener('pageshow', () => {
@@ -819,24 +887,273 @@ function backtestHTML(t,p,s,v){return '<details><summary>Backtest chronologique 
 
 function renderForecast(t,p,s=[],v=[]){let a=projections(t,p,s,v);$('forecast').innerHTML=a.length?'<p class="muted">Modèle mixte : tendance 48h et retour progressif à la médiane observée 7j. Fourchette non calibrée.</p><table><tr><th>Horizon</th><th>Prix estimé</th><th>Fourchette</th><th>Variation</th></tr>'+a.map(v=>`<tr><td>+${v.h}h</td><td>${goldHTML(v.price)}</td><td>${goldHTML(v.lo)} – ${goldHTML(v.hi)}</td><td>${v.change.toFixed(2)}%</td></tr>`).join('')+'</table>'+modelNotes(a)+backtestHTML(t,p,s,v):'Données insuffisantes ou dernier relevé trop ancien.'}
 let wishes=[];async function loadWishes(){try{wishes=await fetch('/wishlist').then(r=>r.json());if(!Array.isArray(wishes))wishes=[]}catch{wishes=[]}}async function saveWishes(){let r=await fetch('/wishlist',{method:'POST',body:JSON.stringify(wishes)});if(!r.ok)throw Error('Sauvegarde impossible')}
-async function addWish(id){let x=rows.find(x=>Number(x.id)===Number(id));if(!x)return;if(!wishes.some(w=>w.id===Number(id)&&w.market===$('market').value)){wishes.push({id:Number(id),name:x.name,market:$('market').value});await saveWishes()}show('wishlist');renderWish()}
+async function addWish(id) {
+  id = Number(id);
+  const market = $('market').value;
+  const item = rows.find(row => Number(row.id) === id);
+  if (!item) return;
+  if (!wishes.some(wish => Number(wish.id) === id && wish.market === market)) {
+    wishes.push({ id, name: item.name, market });
+    await saveWishes();
+  }
+  if (market !== $('market').value) return;
+  wishMarket = market;
+  wishSelectedId = id;
+  show('wishlist');
+  renderWish();
+}
 function addWishQuery(){let q=$('wishQuery').value.trim().toLowerCase(),x=rows.find(x=>String(x.id)===q||x.name.toLowerCase()===q);if(x)addWish(x.id);else alert('Item introuvable : utilise le nom exact ou son ID.')}
 async function removeWish(i){wishes.splice(i,1);await saveWishes();renderWish()}
-let wishRun=0;
-async function renderWish(){
- let run=++wishRun,key=$('market').value,names=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
- let list=wishes.map((w,i)=>({...w,i})).filter(w=>w.market===key);
- $('wishRows').innerHTML=list.length?list.map(w=>`<article class="wish-card"><div class="wish-top"><button class="item-link" onclick="detail(${w.id})">${esc(w.name)}</button><button onclick="removeWish(${w.i})">Retirer</button></div><div id="wish-${w.i}">Chargement…</div></article>`).join(''):'<p class="muted">Ajoute un objet pour commencer ton suivi.</p>';
- for(let w of list){if(run!==wishRun)return;let cell=$('wish-'+w.i);try{
- if(!enabled('forecast')&&!enabled('cycles')){cell.innerHTML='Prix marché : '+gold(rows.find(x=>Number(x.id)===w.id)?.ask);continue}let d=await readItemHistory(key,w.id);
- let t=d.series.t.map(v=>new Date(v)),p=d.series.ask.map(v=>v==null?null:v/10000),groups=Array.from({length:7},()=>new Map());
- if(enabled('cycles'))t.forEach((v,i)=>{if(!Number.isFinite(p[i])||p[i]<=0||!Number.isFinite(+v))return;let g=groups[(v.getDay()+6)%7],day=v.toLocaleDateString('fr-FR');if(!g.has(day))g.set(day,[]);g.get(day).push(p[i])});
- let ranked=enabled('cycles')?groups.map((g,i)=>({i,n:g.size,v:median([...g.values()].map(median))})).filter(x=>x.n>=3).sort((a,b)=>a.v-b.v):[],f=enabled('forecast')?projections(t,p,d.series.listed||[],d.series.sold||[]):[],last=t.map((v,i)=>({t:+v,p:p[i]})).filter(x=>Number.isFinite(x.t)&&Number.isFinite(x.p)&&x.p>0).sort((a,b)=>a.t-b.t).at(-1),fmt=goldHTML,day=x=>x?`<strong>${names[x.i]}</strong>${fmt(x.v)}<small>${x.n} dates</small>`:'<strong>—</strong><small>Historique insuffisant</small>',current=rows.find(x=>Number(x.id)===w.id)?.ask;
- if(run!==wishRun)return;
- f=depthRisk(f,d.book,current); let chart=enabled('forecast')?thresholdChart(f,last,current):'';
- cell.innerHTML=`<div class="wish-overview"><strong>${gold(current)}</strong><span>${f.length?'ROI net maximal : '+(100*(Math.max(...f.map(x=>x.price))*.95/(current/10000)-1)).toFixed(2)+' %':'Projection indisponible'}</span></div><details class="wish-details"><summary>Analyse détaillée et projections</summary>${enabled('forecast')?tradeSummary(current,f,last,w.i):''}${wallHTML(d.book,current,f.length?f.reduce((a,b)=>a.price>b.price?a:b).price:null,rows.find(x=>Number(x.id)===w.id))}<div class="wish-kpis"><div><small>Prix marché</small><strong>${gold(current)}</strong></div><div><small>Jour achat historique</small>${day(ranked[0])}</div><div><small>Jour vente historique</small>${day(ranked.at(-1))}</div></div><small class="expert-only">Projection depuis ${last?new Date(last.t).toLocaleString('fr-FR'):'—'} · base ${fmt(last?.p)}</small><div>${chart}${modelNotes(f)}</div><div class="wish-horizons expert-only">${f.length?f.map(x=>`<div><small>+${x.h}h</small><strong>${fmt(x.price)}</strong><span class="${x.change>=0?'wish-up':'wish-down'}">${x.change>=0?'+':''}${x.change.toFixed(2)}%</span><small title="Fourchette indicative non calibrée">${fmt(x.lo)} – ${fmt(x.hi)}</small></div>`).join(''):'<p class="muted">Projection indisponible : données insuffisantes ou anciennes.</p>'}</div><p class="muted">Historique limité ; backtest exploratoire dans le détail, sans validation indépendante. <button onclick="show('guide');lesson(6)">Comprendre les projections</button></p></details>`;
- }catch(e){if(run===wishRun)cell.textContent='Historique indisponible : '+e.message}}
+let wishRun = 0;
+let wishMarket;
+let wishSelectedId;
+let wishQuote;
+let wishHistory;
+let wishPlotObserver;
+const wishPercent = new Intl.NumberFormat('fr-FR', { style: 'percent', signDisplay: 'exceptZero', maximumFractionDigits: 1 });
+const wishDate = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short' });
+
+function positivePrice(copper) {
+  return Number.isFinite(copper) && copper > 0;
 }
+
+function wishReference(quote, history) {
+  if (positivePrice(quote?.m7)) return { copper: quote.m7, source: 'AHledger' };
+  const prices = history?.week.filter(sample => sample.price !== null);
+  return prices?.length >= 2
+    ? { copper: median(prices.map(sample => sample.price * 10000)), source: 'relevés TK.GG' }
+    : null;
+}
+
+function wishDelta(quote, reference) {
+  return positivePrice(quote?.ask) && reference ? quote.ask / reference.copper - 1 : null;
+}
+
+function renderWishRows(watch, quotes) {
+  const focused = document.activeElement?.dataset?.wishItem;
+  $('wishRows').innerHTML = watch.length ? watch.map(item => {
+    const quote = quotes.get(item.id);
+    const selected = item.id === wishSelectedId;
+    const delta = wishDelta(quote, wishReference(quote, selected ? wishHistory : null));
+    return `<button type="button" data-wish-item="${item.id}" aria-pressed="${selected}">
+      <strong>${esc(item.name)}</strong>
+      <span class="wish-row-price">${moneyHTML(quote?.ask)}${delta === null ? '' :
+        `<small aria-label="${wishPercent.format(delta)} par rapport à la médiane">${wishPercent.format(delta)}</small>`}</span>
+    </button>`;
+  }).join('') : '<p class="muted">Ajoute un objet pour commencer ton suivi.</p>';
+  if (focused) {
+    [...$('wishRows').querySelectorAll('[data-wish-item]')].find(button => button.dataset.wishItem === focused)
+      ?.focus({ preventScroll: true });
+  }
+}
+
+function wishDailyMedians(samples) {
+  const groups = new Map();
+  for (const { timestamp, price } of samples) {
+    if (price === null) continue;
+    const day = new Date(timestamp);
+    day.setHours(0, 0, 0, 0);
+    const key = Number(day);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(price);
+  }
+  return new Map([...groups].map(([day, prices]) => [day, median(prices)]));
+}
+
+function renderWishCycles(container, samples) {
+  const groups = Array.from({ length: 7 }, () => []);
+  for (const [timestamp, price] of wishDailyMedians(samples)) {
+    groups[(new Date(timestamp).getDay() + 6) % 7].push(price);
+  }
+  const days = groups.map((prices, i) => ({
+    name: cycleDayNames[i], count: prices.length, price: prices.length >= 3 ? median(prices) : null
+  }));
+  const ranked = days.filter(day => day.price !== null).sort((a, b) => a.price - b.price);
+  if (!ranked.length) {
+    container.textContent = 'Historique insuffisant pour les cycles. Il faut au moins trois dates par jour de la semaine.';
+    return;
+  }
+  const low = ranked[0], high = ranked.at(-1);
+  const timing = low.price < high.price ? `<p><strong>Médiane la plus basse</strong> ${low.name} ·
+    <strong>Médiane la plus haute</strong> ${high.name}</p>` : '';
+  container.innerHTML = timing + '<p class="muted">Médianes observées par jour · au moins 3 dates · heure locale</p>' +
+    '<ul class="wish-cycles" aria-label="Médianes par jour de la semaine">' + days.map(day => `<li>
+      <span>${day.name}</span>
+      <span class="wish-cycle-track" aria-hidden="true"><i style="width:${day.price === null ? 0 : day.price / high.price * 100}%"></i></span>
+      <span>${goldHTML(day.price)} <small class="muted">(${day.count})</small></span>
+    </li>`).join('') + '</ul>';
+}
+
+function wishCaption(text) {
+  const caption = document.createElement('p');
+  caption.className = 'wish-caption muted';
+  caption.textContent = text;
+  return caption;
+}
+
+function renderWishAnalysis() {
+  const container = $('wishAnalysis');
+  wishPlotObserver?.disconnect();
+  const reference = wishReference(wishQuote, wishHistory);
+  const delta = wishDelta(wishQuote, reference);
+  $('wishCurrentPrice').innerHTML = moneyHTML(wishQuote?.ask);
+  $('wishMedianPrice').innerHTML = moneyHTML(reference?.copper);
+  $('wishMedianPrice').title = reference?.source || '';
+  $('wishPriceDelta').textContent = delta === null ? '—' : wishPercent.format(delta);
+  container.replaceChildren();
+  if (!wishHistory) return;
+
+  const mode = $('wishView').value;
+  const { data, samples, week, latest } = wishHistory;
+  if (mode === 'cycles') {
+    renderWishCycles(container, samples);
+    return;
+  }
+  if (mode === 'forecast' || mode === 'book') {
+    const t = data.series.t.map(value => new Date(brokerMillis(value)));
+    const p = data.series.ask.map(value => positivePrice(value) ? value / 10000 : null);
+    const forecast = enabled('forecast')
+      ? depthRisk(projections(t, p, data.series.listed || [], data.series.sold || []), data.book, wishQuote?.ask) : [];
+    if (mode === 'book') {
+      const target = forecast.length ? Math.max(...forecast.map(point => point.price)) : null;
+      container.innerHTML = wallHTML(data.book, wishQuote?.ask, target, wishQuote);
+      return;
+    }
+    if (!forecast.length || !latest) {
+      container.textContent = 'Données insuffisantes ou dernier relevé trop ancien.';
+      return;
+    }
+    const last = { t: latest.timestamp, p: latest.price };
+    container.innerHTML = thresholdChart(forecast, last, wishQuote?.ask) +
+      tradeSummary(wishQuote?.ask, forecast, last, wishSelectedId) +
+      `<details class="wish-forecast-details"><summary>Hypothèses et horizons</summary>
+      ${modelNotes(forecast)}<ul class="wish-horizon-list">${forecast.map(point => `<li>
+        <strong>+${point.h} h</strong> ${goldHTML(point.price)} <small class="muted">${goldHTML(point.lo)} – ${goldHTML(point.hi)}</small>
+      </li>`).join('')}</ul><button type="button" onclick="show('guide');lesson(6)">Comprendre les projections</button></details>`;
+    return;
+  }
+  if (!latest || !week.length) {
+    container.textContent = 'Aucun prix disponible sur les 7 derniers jours observés.';
+    return;
+  }
+
+  const daily = mode === 'daily';
+  const plotSamples = daily ? wishDailySeries(week, latest.timestamp) : week;
+  const plot = document.createElement('div');
+  plot.className = 'wish-history-plot';
+  const heading = document.createElement('h4');
+  heading.textContent = daily ? 'Médianes quotidiennes · 7 jours' : 'Historique des prix · 7 jours';
+  container.append(heading);
+  const line = mode === 'reference' ? reference : null;
+  if (line) {
+    const legend = wishCaption('');
+    legend.classList.add('wish-history-legend');
+    const price = document.createElement('span'), medianLine = document.createElement('span');
+    price.textContent = 'Prix minimum observé';
+    medianLine.className = 'wish-legend-reference';
+    medianLine.textContent = 'Médiane 7 j (' + line.source + ')';
+    legend.append(price, medianLine);
+    container.append(legend);
+  } else if (mode === 'reference') {
+    container.append(wishCaption('Médiane 7 j indisponible.'));
+  }
+  const first = week.find(sample => sample.price !== null);
+  container.append(plot, wishCaption('Relevés du ' + wishDate.format(first.timestamp) + ' au ' + wishDate.format(latest.timestamp)));
+  const options = { height: 224, reference: line ? line.copper / 10000 : null, label: daily ? 'Médianes quotidiennes' : 'Prix minimum' };
+  const name = $('wishTitle').textContent;
+  const draw = () => drawPriceHistory(plot, name, plotSamples, options);
+  draw();
+  wishPlotObserver = new ResizeObserver(draw);
+  wishPlotObserver.observe(plot);
+}
+
+function wishDailySeries(samples, latest) {
+  const medians = wishDailyMedians(samples);
+  const date = new Date(medians.keys().next().value);
+  const series = [];
+  while (Number(date) <= latest) {
+    const timestamp = Number(date);
+    series.push({ timestamp, price: medians.get(timestamp) ?? null });
+    date.setDate(date.getDate() + 1);
+  }
+  return series;
+}
+
+async function renderWish(retry = false) {
+  const run = ++wishRun;
+  const market = $('market').value;
+  if (wishMarket !== market) {
+    wishMarket = market;
+    wishSelectedId = null;
+  }
+  const watch = wishes.flatMap((item, index) => {
+    const id = Number(item?.id);
+    return item?.market === market && Number.isSafeInteger(id) && id > 0
+      ? [{ id, index, name: itemDisplayName(id) }] : [];
+  });
+  const item = watch.find(item => item.id === wishSelectedId) || watch[0];
+  wishSelectedId = item?.id ?? null;
+  const quotes = new Map(rows.map(quote => [Number(quote.id), quote]));
+  wishQuote = quotes.get(wishSelectedId);
+  wishHistory = null;
+  $('wishInspector').hidden = !item;
+  $('wishRefresh').disabled = !item;
+  renderWishRows(watch, quotes);
+  if (!item) {
+    renderWishAnalysis();
+    return;
+  }
+
+  $('wishTitle').textContent = item.name;
+  $('wishOpenAnalysis').onclick = () => detail(item.id);
+  $('wishRemove').onclick = () => removeWish(item.index);
+  for (const option of $('wishView').options) {
+    option.hidden = ['cycles', 'forecast'].includes(option.value) && !enabled(option.value);
+    option.disabled = option.hidden;
+  }
+  if ($('wishView').selectedOptions[0]?.disabled) $('wishView').value = 'reference';
+  renderWishAnalysis();
+  const status = $('wishStatus');
+  status.dataset.state = 'loading';
+  status.hidden = false;
+  status.textContent = 'Chargement de l’historique…';
+  if (retry) historyCache.delete(market + '/' + item.id);
+  try {
+    const data = await readItemHistory(market, item.id);
+    if (run !== wishRun || market !== $('market').value) return;
+    const samples = historyPriceSamples(data.series);
+    const latest = samples.findLast(sample => sample.price !== null);
+    const week = latest ? samples.filter(sample => sample.timestamp >= latest.timestamp - 168 * 3600000 &&
+      sample.timestamp <= latest.timestamp) : [];
+    wishHistory = { data, samples, latest, week };
+    status.hidden = true;
+    status.dataset.state = '';
+    renderWishRows(watch, quotes);
+    renderWishAnalysis();
+  } catch {
+    if (run !== wishRun || market !== $('market').value) return;
+    status.dataset.state = 'error';
+    status.hidden = false;
+    status.textContent = 'Historique indisponible.';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = 'Réessayer';
+    button.onclick = () => renderWish(true);
+    status.append(' ', button);
+  }
+}
+
+$('wishView').onchange = renderWishAnalysis;
+$('market').addEventListener('change', () => {
+  if (!$('wishlist').hidden) void renderWish();
+});
+$('wishRows').onclick = event => {
+  const button = event.target.closest('[data-wish-item]');
+  if (!button || Number(button.dataset.wishItem) === wishSelectedId) return;
+  wishSelectedId = Number(button.dataset.wishItem);
+  void renderWish();
+};
+
 // Chart rendering v0.5. OHLC uses observed samples only.
 const chartModes={};let priceTimes=[];
 const modes=[['line','Courbe'],['area','Aire'],['step','Escalier'],['bar','Histogramme'],['candle','Bougies'],['hollow','Bougies creuses'],['ohlc','OHLC']];
@@ -1348,11 +1665,7 @@ async function setHistoryPreview(view, item, retry = false) {
   try {
     const { series } = await readItemHistory(marketKey, Number(item.id));
     if (view.request !== request || $('market').value !== marketKey) return;
-    view.samples = series.t.map((value, i) => {
-      const timestamp = brokerMillis(value);
-      const copper = series.ask[i];
-      return { timestamp, price: Number.isFinite(copper) && copper > 0 ? copper / 10000 : null };
-    }).filter(sample => Number.isFinite(sample.timestamp)).sort((a, b) => a.timestamp - b.timestamp);
+    view.samples = historyPriceSamples(series);
     view.status.dataset.state = '';
     view.periods.hidden = !view.samples.some(sample => sample.price !== null);
     drawHistoryPreview(view);
@@ -1368,44 +1681,67 @@ async function setHistoryPreview(view, item, retry = false) {
   }
 }
 
+function historyPriceSamples(series) {
+  return series.t.map((value, i) => {
+    const timestamp = brokerMillis(value);
+    const copper = series.ask[i];
+    return { timestamp, price: positivePrice(copper) ? copper / 10000 : null };
+  }).filter(sample => Number.isFinite(sample.timestamp)).sort((a, b) => a.timestamp - b.timestamp);
+}
+
 function drawHistoryPreview(view) {
   if (!view.samples) return;
-  const width = view.plot.clientWidth;
-  if (width < 135) return;
   const start = historyWindowStart(view.samples.map(sample => sample.timestamp), view.range);
   const samples = view.samples.slice(start);
-  const values = samples.map(sample => sample.price).filter(Number.isFinite);
-  view.status.hidden = values.length > 0;
-  if (!values.length) {
+  view.status.hidden = samples.some(sample => sample.price !== null);
+  if (!view.status.hidden) {
     view.status.textContent = 'Aucun prix disponible sur cette période.';
     view.plot.replaceChildren();
     return;
   }
+  drawPriceHistory(view.plot, view.item.name, samples, { height: view.quotes ? 126 : 145 });
+}
+
+function drawPriceHistory(plot, name, samples, { height, reference = null, label = 'Prix minimum' }) {
+  const width = plot.clientWidth;
+  if (width < 135) return;
+  const values = samples.map(sample => sample.price).filter(Number.isFinite);
   const svgNS = 'http://www.w3.org/2000/svg';
   const chart = document.createElementNS(svgNS, 'svg');
-  const height = view.quotes ? 126 : 145;
   const left = Math.min(94, Math.round(width * .46)), right = width - 8, top = 10, bottom = height - 23;
   const first = samples[0].timestamp, last = samples.at(-1).timestamp;
   const low = Math.min(...values), high = Math.max(...values);
   const padding = (high - low || Math.max(low * .02, .0001)) * .2;
-  const min = low - padding, max = high + padding;
+  const min = Math.max(0, Math.min(low, reference ?? low) - padding);
+  const max = Math.max(high, reference ?? high) + padding;
   const x = time => first === last ? (left + right) / 2 : left + (time - first) / (last - first) * (right - left);
   const y = price => bottom - (price - min) / (max - min) * (bottom - top);
   chart.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
   chart.setAttribute('class', 'preview-line');
   chart.setAttribute('role', 'img');
-  chart.setAttribute('aria-label', 'Prix minimum de ' + view.item.name + ' en or, entre ' +
-    goldText(low, true) + ' et ' + goldText(high, true));
+  chart.setAttribute('aria-label', label + ' de ' + name + ' en or, entre ' +
+    goldText(low, true) + ' et ' + goldText(high, true) +
+    (reference === null ? '' : '. Médiane 7 jours ' + goldText(reference, true)));
   function mark(tag, attrs, label) {
     const node = document.createElementNS(svgNS, tag);
     for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
     if (label !== undefined) node.textContent = label;
     chart.append(node);
+    return node;
   }
-  for (const value of [...new Set([low, (low + high) / 2, high])]) {
+  const gridLow = Math.min(low, reference ?? low), gridHigh = Math.max(high, reference ?? high);
+  for (const value of [...new Set([gridLow, (gridLow + gridHigh) / 2, gridHigh])]) {
     const at = y(value);
     mark('line', { class: 'chart-rule', x1: left, x2: right, y1: at, y2: at });
     chart.insertAdjacentHTML('beforeend', svgMoneyLabel(value, 0, at, left - 5));
+  }
+  if (reference !== null) {
+    const at = y(reference);
+    const line = mark('line', { class: 'wish-median-reference', x1: left, x2: right, y1: at, y2: at,
+      stroke: 'var(--muted)', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' });
+    const title = document.createElementNS(svgNS, 'title');
+    title.textContent = 'Médiane 7 j · ' + goldText(reference, true);
+    line.append(title);
   }
   let path = '', next = 'M';
   for (const sample of samples) {
@@ -1421,8 +1757,11 @@ function drawHistoryPreview(view) {
   mark('circle', { cx: x(latest.timestamp), cy: y(latest.price), r: 3, fill: 'currentColor' });
   const formatTime = timestamp => new Date(timestamp).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' });
   mark('text', { x: left, y: height - 5 }, formatTime(first));
+  if (height >= 200 && width > 340 && last - first >= 3 * 86400000) {
+    mark('text', { x: (left + right) / 2, y: height - 5, 'text-anchor': 'middle' }, formatTime((first + last) / 2));
+  }
   if (first < last) mark('text', { x: right, y: height - 5, 'text-anchor': 'end' }, formatTime(last));
-  view.plot.replaceChildren(chart);
+  plot.replaceChildren(chart);
 }
 
 function renderMarketPreview(retry = false) {

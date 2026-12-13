@@ -21,6 +21,8 @@ Market calculations use copper unless a display or portfolio field is expressed 
 
 The item analysis derives hourly and day-of-week medians from the same selectable 7-, 14-, 21- or 30-day window. The window ends at the newest available price and records the actual date range shown. Observations are grouped in the PC's local time zone. The summary and the per-day suggestions require a minimum number of observations and a price difference before ranking two slots. Changing the window reuses the loaded history.
 
+The wishlist loads history only for the selected item, through the shared market-scoped cache. Its default chart shows observed minimum prices over the seven days ending at the last priced sample. The dashed reference uses the AHledger seven-day quote when available and falls back to the median of those TK.GG observations. Daily medians use the local calendar and leave gaps for unobserved days. Cycles, projections and order-book analysis are available separately in the selected-item panel.
+
 The currency formatter converts gold amounts to integer copper for presentation and uses local, embedded artwork in the HTML and charts. Stored and exported values keep their existing numeric units.
 
 Craft Intelligence defaults to pricing direct ingredients as purchases from the lowest available auction or vendor quote. Missing ingredient quotes make a recipe unpriceable in this mode. The alternative enables recursive crafting when it lowers cost. The preference is stored with other UI settings. The recipe catalogue provides no cooldown data, so the estimate does not add a time cost.
