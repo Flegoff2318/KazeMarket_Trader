@@ -43,6 +43,15 @@ func main() {
 		log.Fatal(err)
 	}
 	dir = filepath.Join(dir, "KazeMarketTrader")
+	releaseDesktop, err := claimDesktopInstance(dir)
+	if err != nil {
+		reportError("Could not check the existing KazeMarket Trader window: " + err.Error())
+		return
+	}
+	if releaseDesktop == nil {
+		return
+	}
+	defer releaseDesktop()
 	if err := os.MkdirAll(dir, 0700); err != nil {
 		log.Fatal(err)
 	}
