@@ -1,12 +1,116 @@
-// Copper prices; whole recipe batches, no credit for unused output.
-function craftEngine(recipes, prices, vendor, maxDepth=5){
- const by=new Map(); const valid=recipes.filter(r=>Number.isSafeInteger(Number(r.item))&&Number.isSafeInteger(Number(r.qty))&&r.qty>0&&Array.isArray(r.r)&&r.r.length&&r.r.every(a=>Array.isArray(a)&&Number.isSafeInteger(Number(a[0]))&&Number.isSafeInteger(Number(a[1]))&&a[1]>0));
- for(const r of valid){let id=Number(r.item);if(!by.has(id))by.set(id,[]);by.get(id).push(r)}
- const positive=x=>Number.isFinite(Number(x))&&Number(x)>0;
- function direct(id,n){let a=prices.get(id)?.ask,v=vendor?.[id],opts=[];if(positive(a))opts.push({cost:Number(a)*n,lines:[`${id} ×${n} HV`]});if(positive(v))opts.push({cost:Number(v)*n,lines:[`${id} ×${n} marchand`]});return opts.sort((a,b)=>a.cost-b.cost)[0]||null}
- function plan(id,n,path,depth,budget){let best=direct(id,n);if(depth<=0||path.has(id)||--budget.left<0)return best;let next=new Set(path);next.add(id);for(const r of by.get(id)||[]){let p=batch(r,Math.ceil(n/Number(r.qty)),next,depth-1,budget);if(p&&(!best||p.cost<best.cost))best={cost:p.cost,lines:[`Fabriquer ${r.name||id} ×${Math.ceil(n/Number(r.qty))*Number(r.qty)}`,...p.lines]}}return best}
- function batch(r,n,path,depth,budget,recursive=true){let cost=0,lines=[],needs=new Map();for(let [id,q] of r.r){id=Number(id);needs.set(id,(needs.get(id)||0)+Number(q)*n)}for(let [id,q] of needs){let p=recursive?plan(id,q,path,depth,budget):direct(id,q);if(!p)return null;cost+=p.cost;lines.push(...p.lines)}return Number.isFinite(cost)?{cost,lines}:null}
- function evaluate(r,n=1){if(!valid.includes(r)||!Number.isSafeInteger(n)||n<1||n>1000)return null;let id=Number(r.item),qty=Number(r.qty)*n,ask=prices.get(id)?.ask,raw=batch(r,n,new Set([id]),0,{left:0},false),budget={left:3000},p=batch(r,n,new Set([id]),maxDepth,budget),buy=direct(id,qty);if(!p||!positive(ask)||p.cost<=0)return null;let revenue=Number(ask)*qty*.95;return {r,qty,cost:p.cost,directCost:raw?.cost??null,buyCost:buy?.cost??null,profit:revenue-p.cost,roi:(revenue/p.cost-1)*100,breakeven:p.cost/(qty*.95),vol:prices.get(id)?.vol24,components:p.lines.join(' → '),limited:budget.left<0}}
- return {evaluate,valid};
+function resolveCraftItemName(id, quote, catalog) {
+  id = Number(id);
+  if (!Number.isSafeInteger(id) || id < 1) return null;
+  const entry = catalog?.[id];
+  const catalogName = entry?.id == null || Number(entry.id) === id ? entry?.name : null;
+  for (const candidate of [quote?.name, catalogName]) {
+    if (typeof candidate !== 'string') continue;
+    const name = candidate.trim();
+    if (name && name !== String(id)) return name;
+  }
+  return null;
 }
-if(typeof module!=='undefined')module.exports=craftEngine;
+
+// Prices are in copper. Intermediate recipes use whole batches and give no
+// credit for unused output.
+function craftEngine(recipes, prices, vendor, maxDepth = 5) {
+  const positiveInteger = value => Number.isSafeInteger(Number(value)) && Number(value) > 0;
+  const valid = recipes.filter(recipe => recipe && positiveInteger(recipe.item) && positiveInteger(recipe.qty) &&
+    Array.isArray(recipe.r) && recipe.r.length > 0 && recipe.r.every(reagent => Array.isArray(reagent) &&
+      positiveInteger(reagent[0]) && positiveInteger(reagent[1])));
+  const byItem = new Map();
+  for (const recipe of valid) {
+    const id = Number(recipe.item);
+    if (!byItem.has(id)) byItem.set(id, []);
+    byItem.get(id).push(recipe);
+  }
+  const validSet = new Set(valid);
+  const positive = value => Number.isFinite(Number(value)) && Number(value) > 0;
+  const buyAll = { autoCraft: false };
+
+  function direct(id, quantity) {
+    const ask = prices.get(id)?.ask;
+    const vendorPrice = vendor?.[id];
+    if (positive(ask) && (!positive(vendorPrice) || Number(ask) <= Number(vendorPrice))) {
+      return { cost: Number(ask) * quantity, steps: [{ action: 'auction', id, quantity }] };
+    }
+    if (positive(vendorPrice)) {
+      return { cost: Number(vendorPrice) * quantity, steps: [{ action: 'vendor', id, quantity }] };
+    }
+    return null;
+  }
+
+  function plan(id, quantity, path, depth, budget, options) {
+    const choice = options.choices?.get(id);
+    let best = choice === 'craft' ? null : direct(id, quantity);
+    const allowCraft = choice === 'craft' || (options.autoCraft && choice !== 'buy');
+    if (!allowCraft || depth <= 0 || path.has(id) || --budget.left < 0) return best;
+    const next = new Set(path).add(id);
+    for (const recipe of byItem.get(id) || []) {
+      const batches = Math.ceil(quantity / Number(recipe.qty));
+      const ingredients = batch(recipe, batches, next, depth - 1, budget, options);
+      if (ingredients && (!best || ingredients.cost < best.cost)) {
+        best = {
+          cost: ingredients.cost,
+          steps: [{ action: 'craft', id, quantity: batches * Number(recipe.qty), recipeName: recipe.name }, ...ingredients.steps]
+        };
+      }
+    }
+    return best;
+  }
+
+  function batch(recipe, lots, path, depth, budget, options) {
+    const needs = new Map();
+    for (const [item, quantity] of recipe.r) {
+      const id = Number(item);
+      needs.set(id, (needs.get(id) || 0) + Number(quantity) * lots);
+    }
+    let cost = 0;
+    const steps = [];
+    for (const [id, quantity] of needs) {
+      const ingredient = plan(id, quantity, path, depth, budget, options);
+      if (!ingredient) return null;
+      cost += ingredient.cost;
+      steps.push(...ingredient.steps);
+    }
+    return Number.isFinite(cost) ? { cost, steps } : null;
+  }
+
+  function evaluate(recipe, lots = 1, choices) {
+    if (!validSet.has(recipe) || !Number.isSafeInteger(lots) || lots < 1 || lots > 1000) return null;
+    const id = Number(recipe.item);
+    const quantity = Number(recipe.qty) * lots;
+    const quote = prices.get(id);
+    if (!positive(quote?.ask)) return null;
+    const path = new Set([id]);
+    const budget = { left: 3000 };
+    const directPlan = batch(recipe, lots, path, 0, budget, buyAll);
+    const route = maxDepth > 0 || choices?.size
+      ? batch(recipe, lots, path, maxDepth || 5, budget, { autoCraft: maxDepth > 0, choices })
+      : directPlan;
+    if (!route || route.cost <= 0) return null;
+    const revenue = Number(quote.ask) * quantity * .95;
+    return {
+      r: recipe, qty: quantity, cost: route.cost,
+      directCost: directPlan?.cost ?? null, buyCost: direct(id, quantity)?.cost ?? null,
+      profit: revenue - route.cost, roi: (revenue / route.cost - 1) * 100,
+      breakeven: route.cost / (quantity * .95), vol: quote.vol24,
+      steps: route.steps,
+      components: route.steps.map(step => step.action === 'craft'
+        ? `Fabriquer ${step.recipeName || step.id} ×${step.quantity}`
+        : `${step.id} ×${step.quantity} ${step.action === 'auction' ? 'HV' : 'marchand'}`).join(' → '),
+      limited: budget.left < 0
+    };
+  }
+
+  function canChoose(id) {
+    return byItem.has(id) && direct(id, 1) !== null;
+  }
+
+  return { evaluate, valid, canChoose };
+}
+
+if (typeof module !== 'undefined') {
+  module.exports = craftEngine;
+  module.exports.resolveCraftItemName = resolveCraftItemName;
+}

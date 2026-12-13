@@ -4,7 +4,7 @@
 
 `main.go` embeds `index.html`, creates a per-user configuration directory, and binds an HTTP server to `127.0.0.1:0`. The server exposes the page, a provider proxy, and four local JSON routes. It applies exact Host and HTTP Origin rules, browser fetch metadata checks, and server timeouts. Its proxy uses a Go HTTP client and the standard library.
 
-`desktop_windows.go` launches Microsoft Edge in app mode with a temporary profile, waits for the Edge process, and returns control to the server for shutdown. `desktop_other.go` supplies non-Windows stubs, and the non-Windows code path serves the page from a foreground process. Windows x64 is the supported build target.
+`desktop_windows.go` launches Microsoft Edge in app mode with a temporary profile. A session-local Windows mutex keyed by the user data directory allows one listener per profile. Additional launches restore the existing app window and exit. During a close or a startup they briefly retry, without allocating a browser profile or binding a second listener. The embedded page opens a loopback event stream so the server can track the window across browser process handoffs and page reloads. The server stops shortly after the final window disconnects. `desktop_other.go` supplies non-Windows stubs, and the non-Windows code path serves the page from a foreground process. Windows x64 is the supported build target.
 
 ## Data flows
 
@@ -19,10 +19,22 @@
 
 Market calculations use copper unless a display or portfolio field is expressed in gold. Calculations typically apply a simulated 5% sale commission. Inferred sales, displayed offers, projections, and backtests have distinct meanings. See [Baseline audit](AUDIT.md) for limitations.
 
+The item analysis derives hourly and day-of-week medians from the same selectable 7-, 14-, 21- or 30-day window. The window ends at the newest available price and records the actual date range shown. Observations are grouped in the PC's local time zone. The summary and the per-day suggestions require a minimum number of observations and a price difference before ranking two slots. Changing the window reuses the loaded history.
+
+The wishlist loads history only for the selected item, through the shared market-scoped cache. Its default chart shows observed minimum prices over the seven days ending at the last priced sample. The dashed reference uses the AHledger seven-day quote when available and falls back to the median of those TK.GG observations. Daily medians use the local calendar and leave gaps for unobserved days. Cycles, projections and order-book analysis are available separately in the selected-item panel.
+
+The currency formatter converts gold amounts to integer copper for presentation and uses local, embedded artwork in the HTML and charts. Stored and exported values keep their existing numeric units.
+
+Craft Intelligence defaults to pricing direct ingredients as purchases from the lowest available auction or vendor quote. Missing ingredient quotes make a recipe unpriceable in this mode. The alternative enables recursive crafting when it lowers cost. The preference is stored with other UI settings. A recipe's component choices override that default for all occurrences of the selected item ID in the plan while the workspace is open. Costs, whole batches, commission, and margins are recomputed from the resulting plan. The recipe catalogue provides no cooldown data, so the estimate does not add a time cost.
+
+Portfolio entries accept coins as whole denominations. A lot total is converted to the existing unit price in gold without rounding to whole copper per item. The same conversion applies to gross sale amounts before the existing fee and weighted average cost calculations.
+
+The portfolio suggests item names from the current market snapshot and that market's named watchlists. Exact names are resolved to numeric IDs at submission. Names shared by multiple IDs are labelled with the ID in the suggestions, and manual ID entry remains available for items absent from the local data.
+
 ## Persistence
 
 The Go service stores `portfolio.json`, `wishlist.json`, `tracked.json`, and `preferences.json` in `%APPDATA%\KazeMarketTrader` on Windows. The service bounds incoming writes, validates JSON syntax, serializes access within one process, backs up an existing file to `.json.bak`, and replaces it via a temporary file. The temporary Edge profile and ephemeral origin make browser storage, including academy progress, unreliable across launches.
 
 ## Source layout
 
-The runtime frontend is one HTML file with inline CSS and JavaScript. The adjacent craft and portfolio modules support Node tests. The browser currently uses inline copies, with a different fallback name in the portfolio implementation. The exposure test also contains a copy of the function it exercises. Build and legacy installation helpers are PowerShell scripts.
+The runtime frontend uses embedded HTML, CSS and JavaScript. Go serves the same craft engine that the Node tests load, and the engine exposes structured fabrication and purchase steps. Recipe views use the item catalogue returned with TK.GG recipes to label materials, including vendor-only items. The portfolio browser implementation still has a separate test copy with different fallback name resolution. The exposure test also contains a copy of the function it exercises. Build and legacy installation helpers are PowerShell scripts.

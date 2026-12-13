@@ -2,7 +2,7 @@ package main
 
 import (
 	"context"
-	_ "embed"
+	"embed"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -21,6 +21,19 @@ import (
 
 //go:embed index.html
 var page []byte
+
+//go:embed assets/kazemarket.ico
+var appIcon []byte
+
+//go:embed craft-engine.js
+var craftScript []byte
+
+//go:embed money.js
+var moneyScript []byte
+
+//go:embed assets/coins/*.png
+var coinAssets embed.FS
+
 var mu sync.Mutex
 var client = &http.Client{Timeout: 45 * time.Second}
 
@@ -30,15 +43,56 @@ func main() {
 		log.Fatal(err)
 	}
 	dir = filepath.Join(dir, "KazeMarketTrader")
+	releaseDesktop, err := claimDesktopInstance(dir)
+	if err != nil {
+		reportError("Could not check the existing KazeMarket Trader window: " + err.Error())
+		return
+	}
+	if releaseDesktop == nil {
+		return
+	}
+	defer releaseDesktop()
 	if err := os.MkdirAll(dir, 0700); err != nil {
 		log.Fatal(err)
 	}
 	mux := http.NewServeMux()
+	session := newDesktopSession()
+	mux.HandleFunc("/desktop-session", func(w http.ResponseWriter, r *http.Request) {
+		if runtime.GOOS != "windows" {
+			w.WriteHeader(http.StatusNoContent)
+			return
+		}
+		session.serve(w, r)
+	})
 
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		w.Write(page)
 	})
+	mux.HandleFunc("GET /favicon.ico", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "image/vnd.microsoft.icon")
+		w.Write(appIcon)
+	})
+	mux.HandleFunc("GET /craft-engine.js", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/javascript; charset=utf-8")
+		w.Write(craftScript)
+	})
+	mux.HandleFunc("GET /money.js", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/javascript; charset=utf-8")
+		w.Write(moneyScript)
+	})
+	for _, metal := range []string{"gold", "silver", "copper"} {
+		path := "assets/coins/" + metal + ".png"
+		icon, err := coinAssets.ReadFile(path)
+		if err != nil {
+			log.Fatal(err)
+		}
+		mux.HandleFunc("GET /"+path, func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Set("Content-Type", "image/png")
+			w.Header().Set("Cache-Control", "public, max-age=3600")
+			w.Write(icon)
+		})
+	}
 	mux.HandleFunc("/api/", func(w http.ResponseWriter, r *http.Request) {
 		p := strings.TrimPrefix(r.URL.Path, "/api/")
 		var u string
@@ -142,13 +196,13 @@ func main() {
 			log.Print(err)
 		}
 	}()
-	if err := desktop(u); err != nil {
-		reportError(err.Error())
-	}
+	launchErr := desktop(u, session)
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 	srv.Shutdown(ctx)
-
+	if launchErr != nil {
+		reportError(launchErr.Error())
+	}
 }
 
 func localGuard(host string, next http.Handler) http.Handler {

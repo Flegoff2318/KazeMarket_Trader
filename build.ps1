@@ -1,8 +1,16 @@
+[CmdletBinding()]
+param([string]$OutputPath = (Join-Path $PSScriptRoot 'KazeMarketTrader.exe'))
+
 $ErrorActionPreference = 'Stop'
-Set-Location $PSScriptRoot
+$output = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputPath)
 $env:CGO_ENABLED='0'
 $env:GOOS='windows'
 $env:GOARCH='amd64'
-go build -trimpath -ldflags '-H=windowsgui' -o KazeMarketTrader.exe .
-if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
-Get-FileHash KazeMarketTrader.exe -Algorithm SHA256
+Push-Location $PSScriptRoot
+try {
+  go build -trimpath -ldflags '-H=windowsgui' -o $output .
+  if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
+  Get-FileHash -LiteralPath $output -Algorithm SHA256
+} finally {
+  Pop-Location
+}
