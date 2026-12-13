@@ -50,6 +50,8 @@ button.item-link:hover,button.sort-link:hover{background:var(--panel)!important;
 .cycle-panel h4 { margin-bottom:8px; }
 .cycle-panel .grid > div { min-width:0; }
 .cycle-panel table { width:100%; }
+.chart-selectable { cursor:crosshair; touch-action:pan-y; user-select:none; }
+.chart-selection { fill:var(--accent); fill-opacity:.2; stroke:var(--accent); pointer-events:none; }
 .wish-toolbar { margin-bottom:12px; }
 .wish-layout { display:grid; grid-template-columns:minmax(205px,.7fr) minmax(0,1.8fr); gap:12px; align-items:start; }
 .wish-list #wishRows { display:grid; gap:5px; margin-top:9px; }
@@ -305,16 +307,18 @@ button.item-link:hover,button.sort-link:hover{background:var(--panel)!important;
         </dl>
         <div class="toolbar"><button type="button" id="detailTrack">Suivre</button><button onclick="addWish(selected)">☆ Ajouter à la wishlist</button></div>
         <div class="polish-panel detail-price"><div class="panel-heading"><h3>Historique du prix minimum (g)</h3><button type="button" id="openPriceChart">Agrandir le graphique</button></div><div id="detailPricePeriods" class="chart-window" role="group" aria-label="Période du prix"></div><canvas id="price" role="img" aria-label="Historique du prix minimum"></canvas><div class="toolbar"><label>Moyenne mobile (relevés) <select id="maPeriod" onchange="chartExtras()"><option>5</option><option>20</option><option>50</option></select></label><button onclick="chartExtras()">Calculer</button></div><div id="maResult"></div></div>
-        <div class="grid"><div><h3>Stock</h3><canvas id="stock"></canvas></div><div><h3>Ventes estimées / corroborées</h3><canvas id="sales"></canvas></div></div>
+        <div class="grid"><div><h3>Stock</h3><div id="stockPeriods" class="chart-window" role="group" aria-label="Période du stock"></div><canvas id="stock"></canvas></div><div><h3>Ventes estimées / corroborées</h3><div id="salesPeriods" class="chart-window" role="group" aria-label="Période des ventes"></div><canvas id="sales"></canvas></div></div>
         <section class="cycle-panel" aria-labelledby="marketCyclesHeading">
           <div class="toolbar">
             <h3 id="marketCyclesHeading">Cycles du marché</h3>
             <label for="cycleLookback">Période des cycles</label>
             <select id="cycleLookback">
-              <option value="7">7 derniers jours</option>
+              <option value="1">24 h</option>
+              <option value="7" selected>7 j</option>
               <option value="14">14 derniers jours</option>
               <option value="21">21 derniers jours</option>
-              <option value="30">30 derniers jours</option>
+              <option value="30">30 j</option>
+              <option value="0">Tout</option>
             </select>
           </div>
           <p id="cycleCoverage" class="muted" role="status"></p>
@@ -403,7 +407,7 @@ button.item-link:hover,button.sort-link:hover{background:var(--panel)!important;
     </section>
   </div>
 </div>
-<div id="guide" hidden><section><h2>KazeMarket Trading Academy</h2><p>Apprends à lire le marché sans risquer tes golds. Tous les exemples du guide sont fictifs.</p><div id="academyProgress"></div><div class="toolbar" id="academyNav"></div><article id="academyLesson"></article></section></div><div id="pulse" hidden><section><h2>Market Pulse</h2><p class="muted">Classements du dernier relevé TK.GG et médiane AHledger si disponible. Ventes inférées, pas garanties.</p><label>Ventes estimées minimum <input id="pulseMin" type="number" min="0" value="100" onchange="renderPulse()"></label><div class="grid" id="pulseGrid"></div></section></div><div id="settings" hidden><section><h2>Fonctionnalités</h2><div class="toolbar"><button onclick="profile(false)">Minimaliste</button><button onclick="profile(true)">Complet</button></div><div id="featureOptions"></div><label>Objectif net (%) <input id="targetROI" type="number" min="0" max="100" step="1" onchange="changeTarget()"></label><p class="muted">Les modules désactivés sont masqués. Les projections et cycles désactivés ne sont pas calculés dans la wishlist. Les données personnelles sont conservées.</p></section></div><div id="sector" hidden><section><h2>Secteurs</h2><button onclick="sectorRender()">Actualiser</button><div id="sectorOut"></div></section></div><div id="alerts" hidden><section><h2>Alertes</h2><input id="alertItem" placeholder="Nom exact ou ID"><input id="alertMax" type="number" step="any" placeholder="Prix max g"><input id="alertQty" type="number" value="1" min="1"><button onclick="addAlert()">Ajouter</button><button onclick="alertsRender()">Vérifier</button><p>Alertes visuelles sur le dernier relevé. La profondeur 5% ne garantit pas la quantité au prix cible.</p><div id="alertsOut"></div></section></div><div id="paper" hidden><section><h2>Paper trading</h2><p>Portefeuille fictif de <span id="paperInitialCapital"></span>. Exécution simulée au prix affiché, sans garantie de liquidité ni slippage.</p><input id="paperItem" placeholder="Nom exact ou ID"><input id="paperQty" type="number" min="1" value="1"><button onclick="paperTrade('achat')">Acheter fictivement</button><button onclick="paperTrade('vente')">Vendre fictivement</button><button onclick="paperRender()">Afficher</button><div id="paperOut"></div></section></div></main><dialog id="chartModal"><div class="toolbar"><h2 id="chartTitle"></h2><button onclick="$('chartModal').close()">Fermer ✕</button></div><div class="toolbar" id="chartRanges"></div><div id="chartModeModal"></div><canvas id="zoomChart"></canvas><div class="toolbar"><button onclick="shiftChart(-1)">← Précédent</button><button onclick="shiftChart(1)">Suivant →</button><button onclick="zoomChartBy(.5)">Zoom +</button><button onclick="zoomChartBy(2)">Zoom −</button><button onclick="exportChart()">CSV</button><span id="chartWindow"></span></div><input id="chartSlider" type="range" min="0" max="100" value="100" style="width:95%"><p class="muted">Molette : zoom · curseur : déplacement · survol : valeurs.</p><div id="chartHover"></div></dialog><script src="/craft-engine.js"></script><script src="/money.js"></script><script>
+<div id="guide" hidden><section><h2>KazeMarket Trading Academy</h2><p>Apprends à lire le marché sans risquer tes golds. Tous les exemples du guide sont fictifs.</p><div id="academyProgress"></div><div class="toolbar" id="academyNav"></div><article id="academyLesson"></article></section></div><div id="pulse" hidden><section><h2>Market Pulse</h2><p class="muted">Classements du dernier relevé TK.GG et médiane AHledger si disponible. Ventes inférées, pas garanties.</p><label>Ventes estimées minimum <input id="pulseMin" type="number" min="0" value="100" onchange="renderPulse()"></label><div class="grid" id="pulseGrid"></div></section></div><div id="settings" hidden><section><h2>Fonctionnalités</h2><div class="toolbar"><button onclick="profile(false)">Minimaliste</button><button onclick="profile(true)">Complet</button></div><div id="featureOptions"></div><label>Objectif net (%) <input id="targetROI" type="number" min="0" max="100" step="1" onchange="changeTarget()"></label><p class="muted">Les modules désactivés sont masqués. Les projections et cycles désactivés ne sont pas calculés dans la wishlist. Les données personnelles sont conservées.</p></section></div><div id="sector" hidden><section><h2>Secteurs</h2><button onclick="sectorRender()">Actualiser</button><div id="sectorOut"></div></section></div><div id="alerts" hidden><section><h2>Alertes</h2><input id="alertItem" placeholder="Nom exact ou ID"><input id="alertMax" type="number" step="any" placeholder="Prix max g"><input id="alertQty" type="number" value="1" min="1"><button onclick="addAlert()">Ajouter</button><button onclick="alertsRender()">Vérifier</button><p>Alertes visuelles sur le dernier relevé. La profondeur 5% ne garantit pas la quantité au prix cible.</p><div id="alertsOut"></div></section></div><div id="paper" hidden><section><h2>Paper trading</h2><p>Portefeuille fictif de <span id="paperInitialCapital"></span>. Exécution simulée au prix affiché, sans garantie de liquidité ni slippage.</p><input id="paperItem" placeholder="Nom exact ou ID"><input id="paperQty" type="number" min="1" value="1"><button onclick="paperTrade('achat')">Acheter fictivement</button><button onclick="paperTrade('vente')">Vendre fictivement</button><button onclick="paperRender()">Afficher</button><div id="paperOut"></div></section></div></main><dialog id="chartModal"><div class="toolbar"><h2 id="chartTitle"></h2><button onclick="$('chartModal').close()">Fermer ✕</button></div><div class="toolbar" id="chartRanges"></div><div id="chartModeModal"></div><canvas id="zoomChart"></canvas><div class="toolbar"><button onclick="shiftChart(-1)">← Précédent</button><button onclick="shiftChart(1)">Suivant →</button><button onclick="zoomChartBy(.5)">Zoom +</button><button onclick="zoomChartBy(2)">Zoom −</button><button onclick="exportChart()">CSV</button><span id="chartWindow"></span></div><input id="chartSlider" type="range" min="0" max="100" value="100" style="width:95%"><p class="muted">Glisser sur le graphique pour zoomer · molette : zoom · curseur : déplacement</p></dialog><script src="/craft-engine.js"></script><script src="/money.js"></script><script>
 const $=id=>document.getElementById(id), watchNames=['Arcane Crystal','Death Lotus','Black Lotus','Essence of Water','Dreamfoil','Elemental Fire','Small Flame Sac','Mountain Silversage','Plaguebloom','Fel Crystal','Thorium Ore','Gromsblood','Large Brilliant Shard','Greater Eternal Essence','Arcanite Bar','Raw Winter Squid','Grilled Squid','Raw Nightfin Snapper','Nightfin Soup','Stonescale Eel','Stonescale Oil'];let houses=[],rows=[],positions=[],last={},busy=false,sort='name',asc=true,selected=null;const gold=moneyHTML,num=v=>v==null?'—':v.toLocaleString('fr-FR'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), get=async p=>{let r=await fetch('/api/'+p);if(!r.ok)throw Error(r.status+' '+await r.text());return r.json()}, map=(f,o)=>Object.fromEntries(f.map((k,i)=>[k,o[i]]));function show(id){for(let x of ['screen','detail','portfolio','craft','wishlist','guide','pulse','settings','sector','alerts','paper'])$(x).hidden=x!==id;if(id==='portfolio')renderPositions()};function market(){return houses.find(h=>h.key===$('market').value)}function ahl(){let h=market();return h&&h.grp===1?`forever.pvp.${h.faction}.${h.region}`:null} async function init(){try{houses=(await get('tk/markets')).houses;for(let h of houses){let o=document.createElement('option');o.value=h.key;o.textContent=`${h.region.toUpperCase()} / Groupe ${h.grp} / ${h.faction} (${h.key})`;$('market').append(o)}let def=houses.find(h=>h.region==='eu'&&h.grp===1&&h.faction==='horde');if(def)$('market').value=def.key;let stored=await fetch('/portfolio').then(r=>{if(!r.ok)throw Error("Portefeuille inaccessible");return r.json()});positions=Array.isArray(stored)?stored:stored.positions;portfolioTrades=Array.isArray(stored)?[]:stored.trades;if(!Array.isArray(positions)||!Array.isArray(portfolioTrades))throw Error("Portefeuille invalide");portfolioReady=true;await refresh()}catch(e){$('status').textContent='Erreur initialisation : '+e.message}}let marketRequest;
 let desktopConnection;
 window.addEventListener('pageshow', () => {
@@ -565,7 +569,7 @@ function render() {
   if (!$('screen').hidden) renderMarketPreview();
 }
 function sortBy(k){asc=sort===k?!asc:true;sort=k;render()}$('search').oninput=()=>{page=0;render()};$('scope').onchange=()=>{page=0;render()};$('pageSize').onchange=()=>{page=0;render()};$('refresh').onclick=refresh;$('market').onchange=()=>{rows=[];selected=null;marketPreviewId=null;dashPreviewId=null;resetDetail();last[$('market').value]=0;craftResults=[];renderCraft();render();refresh()};setInterval(()=>{if($('auto').checked)refresh()},3600000);
-function graph(id,series,labels){if(id!=='zoomChart'){chartData[id]={series,labels};$(id).onclick=()=>openChart(id)}let c=$(id),w=c.clientWidth||350,h=id==='zoomChart'?420:220;c.width=w*devicePixelRatio;c.height=h*devicePixelRatio;let g=c.getContext('2d');g.scale(devicePixelRatio,devicePixelRatio);let all=series.flat().filter(Number.isFinite);if(!all.length){g.fillStyle=themeColor('--muted');g.fillText('Données indisponibles',20,30);return}let lo=Math.min(...all),hi=Math.max(...all);if(lo===hi)hi=lo+1;let X=i=>54+i*(w-65)/Math.max(1,labels.length-1),Y=v=>h-35-(v-lo)/(hi-lo)*(h-55);g.font='11px system-ui';for(let i=0;i<5;i++){let v=lo+(hi-lo)*i/4,y=Y(v);g.strokeStyle=themeColor('--line');g.beginPath();g.moveTo(50,y);g.lineTo(w,y);g.stroke();g.fillStyle=themeColor('--muted');g.fillText(v.toFixed(2),0,y)}series.forEach((s,j)=>{g.strokeStyle=[themeColor('--accent'),themeColor('--secondary')][j%2];g.lineWidth=2;g.beginPath();let started=false;s.forEach((v,i)=>{if(!Number.isFinite(v)){started=false;return}if(!started)g.moveTo(X(i),Y(v));else g.lineTo(X(i),Y(v));started=true});g.stroke()});for(let i=0;i<labels.length;i+=Math.max(1,Math.ceil(labels.length/5))){g.fillStyle=themeColor('--muted');g.fillText(labels[i],X(i)-12,h-12)}}function median(a){a=a.filter(Number.isFinite).sort((a,b)=>a-b);return a.length?(a[(a.length-1)>>1]+a[a.length>>1])/2:null}const historyCache = new Map();
+function median(a){a=a.filter(Number.isFinite).sort((a,b)=>a-b);return a.length?(a[(a.length-1)>>1]+a[a.length>>1])/2:null}const historyCache = new Map();
 const pendingHistory = new Map();
 async function readItemHistory(marketKey, id) {
   const key = marketKey + '/' + id;
@@ -628,6 +632,10 @@ async function detail(id, navigate = true) {
     const labels = t.map(date => date.toLocaleString('fr-FR', {day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}));
     $('itemtitle').textContent = d.item?.name || itemDisplayName(id);
     $('info').innerHTML = `${t.length} relevés · <a href="https://auctionhouse.tk.gg/m/${encodeURIComponent(marketKey)}/${id}">Source TK.GG</a> · <a href="https://ahledger.com" rel="nofollow">Prices from AHledger</a>`;
+    if (switching || priceTimes.length !== t.length || priceTimes[0] !== +t[0]) {
+      detailSelections.clear();
+      for (const id of timelineCharts) markChartPeriod($(inlinePeriods[id]), detailPeriods[id]);
+    }
     priceTimes = t.map(Number);
     const stock = s.listed || [];
     const sales = s.sold || [];
@@ -658,7 +666,6 @@ async function detail(id, navigate = true) {
 
 let cycleSamples;
 const cycleDayNames = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
-$('cycleLookback').addEventListener('change', renderCycles);
 
 function renderCycles() {
   if (!cycleSamples) return;
@@ -667,7 +674,7 @@ function renderCycles() {
   const samples = dates.flatMap((date, index) =>
     Number.isFinite(+date) && Number.isFinite(prices[index]) ? [{ date, price: prices[index] }] : []);
   const latest = samples.reduce((max, { date }) => Math.max(max, +date), -Infinity);
-  const cutoff = latest - lookback * 86400000;
+  const cutoff = lookback ? latest - lookback * 86400000 : -Infinity;
   const period = samples.filter(({ date }) => +date >= cutoff);
   const hours = Array.from({ length: 24 }, () => []);
   const days = Array.from({ length: 7 }, () => []);
@@ -686,7 +693,12 @@ function renderCycles() {
     : 'Aucun prix disponible pour cette période.';
   graph('hour', [hours.map(median)], hours.map((_, hour) => hour + 'h'));
   graph('day', [days.map(median)], cycleDayNames.map(day => day.slice(0, 3)));
-  if ($('chartModal').open && ['hour', 'day'].includes(activeChart)) drawZoom();
+  if ($('chartModal').open && cycleCharts.includes(activeChart)) {
+    chartStart = 0;
+    chartCount = chartData[activeChart].labels.length;
+    markChartPeriod($('chartRanges'), lookback * 24);
+    drawZoom();
+  }
 
   const rank = (groups, minimum) => groups.map((group, i) => ({ i, value: median(group), count: group.length }))
     .filter(group => group.count >= minimum && group.value > 0).sort((a, b) => a.value - b.value);
@@ -860,17 +872,194 @@ $('signalFilter').onchange=render;$('liquid').onchange=render;
 let craftResults=[],craftSort='profit',craftAsc=false;function craftValue(x,k){return k==='name'?x.r.name:k==='prof'?x.r.prof:x[k]};function craftBy(k){craftAsc=craftSort===k?!craftAsc:k==='name'||k==='prof';craftSort=k;renderCraft()}
 function renderCraft(){let q=$('craftSearch').value.toLowerCase(),a=craftResults.filter(x=>(!$('craftProfit').checked||x.profit>0)&&[x.r.name,x.r.prof,x.r.item,x.components].join(' ').toLowerCase().includes(q));a.sort((x,y)=>{let a=craftValue(x,craftSort),b=craftValue(y,craftSort);if(a==null)return b==null?0:1;if(b==null)return -1;return (typeof a==='string'?a.localeCompare(b):a-b)*(craftAsc?1:-1)});let cols=[['name','Recette'],['prof','Métier'],['cost','Coût g'],['profit','Marge nette g'],['roi','ROI'],['vol','Ventes estim.']];$('craftrows').innerHTML=`<p>${a.length} recettes chiffrables</p><table><thead><tr>${cols.map(([k,n])=>`<th tabindex="0" aria-sort="${craftSort===k?(craftAsc?'ascending':'descending'):'none'}" onclick="craftBy('${k}')" onkeydown="if(event.key==='Enter')craftBy('${k}')">${n}</th>`).join('')}</tr></thead><tbody>${a.slice(0,Number($('craftLimit').value)).map(x=>`<tr><td><details><summary>${esc(x.r.name)}</summary>${esc(x.components)}</details></td><td>${esc(x.r.prof)}</td><td>${gold(x.cost)}</td><td class="${x.profit>0?'good':'bad'}">${gold(x.profit)}</td><td>${x.roi.toFixed(1)}%</td><td>${num(x.vol)}</td></tr>`).join('')}</tbody></table>`}
 $('craftSearch').oninput=renderCraft;$('craftProfit').onchange=renderCraft;$('craftLimit').onchange=renderCraft;
-let chartData={},activeChart=null,chartStart=0,chartCount=0;function openChart(id){activeChart=id;let d=chartData[id];chartStart=id==='price'&&detailPriceRange?historyWindowStart(priceTimes,detailPriceRange):0;chartCount=d.labels.length-chartStart;$('chartTitle').textContent=($(id).parentElement.querySelector('h3')?.textContent||id)+' — '+$('itemtitle').textContent;$('chartRanges').innerHTML=['price','stock','sales'].includes(id)?[6,12,24,48,72,168,336,720].map(n=>`<button onclick="setRange(${n})">${n}h</button>`).join('')+'<button onclick="setRange(Infinity)">Tout</button>':'';$('chartModal').showModal();drawZoom()}
-function setRange(n){let len=chartData[activeChart].labels.length;chartCount=Math.min(len,n);chartStart=len-chartCount;drawZoom()}
-function drawZoom(){let d=chartData[activeChart],len=d.labels.length;chartStart=Math.max(0,Math.min(chartStart,len-chartCount));let end=chartStart+chartCount;graph('zoomChart',d.series.map(s=>s.slice(chartStart,end)),d.labels.slice(chartStart,end));$('chartWindow').textContent=`${d.labels[chartStart]||'—'} → ${d.labels[end-1]||'—'} (${chartCount} points)`;$('chartSlider').value=len===chartCount?100:100*chartStart/(len-chartCount)}
-function shiftChart(dir){chartStart+=dir*Math.max(1,Math.floor(chartCount/2));drawZoom()}function zoomChartBy(f){let len=chartData[activeChart].labels.length,mid=chartStart+chartCount/2;chartCount=Math.min(len,Math.max(2,Math.round(chartCount*f)));chartStart=Math.round(mid-chartCount/2);drawZoom()}
-$('chartSlider').oninput=()=>{chartStart=Math.round(Number($('chartSlider').value)/100*(chartData[activeChart].labels.length-chartCount));drawZoom()};$('zoomChart').addEventListener('wheel',e=>{e.preventDefault();zoomChartBy(e.deltaY<0?.7:1.4)},{passive:false});$('zoomChart').onmousemove=e=>{let d=chartData[activeChart],i=chartStart+Math.max(0,Math.min(chartCount-1,Math.round((e.offsetX-54)/(e.currentTarget.clientWidth-65)*(chartCount-1))));$('chartHover').textContent=(d.labels[i]||'')+' : '+d.series.map(s=>s[i]==null?'—':s[i]).join(' / ')};
-function exportChart(){let d=chartData[activeChart],a=document.createElement('a');a.href=URL.createObjectURL(new Blob([['date,serie1,serie2',...d.labels.slice(chartStart,chartStart+chartCount).map((l,i)=>[l,...d.series.map(s=>s[chartStart+i]??'')].join(','))].join('\n')]));a.download=activeChart+'.csv';a.click();URL.revokeObjectURL(a.href)}
+const chartData = {};
+const timelineCharts = ['price', 'stock', 'sales'];
+const cycleCharts = ['hour', 'day'];
+const inlinePeriods = { price: 'detailPricePeriods', stock: 'stockPeriods', sales: 'salesPeriods' };
+const detailPeriods = { price: 168, stock: 168, sales: 168 };
+const detailSelections = new Map();
+const chartDragged = new WeakSet();
+let activeChart = null, chartStart = 0, chartCount = 0;
+const hoverTip = document.createElement('div');
+hoverTip.className = 'chart-tooltip';
 
-const originalGraph=graph;
-let hoverTip=document.createElement('div');hoverTip.className='chart-tooltip';
-graph=function(id,series,labels){originalGraph(id,series,labels);let c=$(id);c.onpointerleave=()=>{hoverTip.style.display='none';originalGraph(id,series,labels)};c.onpointermove=e=>{if(!labels.length)return;originalGraph(id,series,labels);let w=c.clientWidth,h=id==='zoomChart'?420:220,i=Math.max(0,Math.min(labels.length-1,Math.round((e.offsetX-54)/(w-65)*Math.max(1,labels.length-1)))),x=54+i*(w-65)/Math.max(1,labels.length-1),g=c.getContext('2d');g.strokeStyle=themeColor('--muted');g.setLineDash([4,4]);g.beginPath();g.moveTo(x,10);g.lineTo(x,h-35);g.stroke();g.setLineDash([]);let all=series.flat().filter(Number.isFinite),lo=Math.min(...all),hi=Math.max(...all);if(lo===hi)hi=lo+1;series.forEach((a,j)=>{if(!Number.isFinite(a[i]))return;g.fillStyle=[themeColor('--accent'),themeColor('--secondary')][j%2];g.beginPath();g.arc(x,h-35-(a[i]-lo)/(hi-lo)*(h-55),4,0,Math.PI*2);g.fill()});let kind=id==='zoomChart'?activeChart:id;hoverTip.innerHTML=esc(labels[i])+'\n'+series.map((a,j)=>(kind==='sales'?(j?'Corroborées : ':'Estimées : '):'')+(Number.isFinite(a[i])?(a[i].toLocaleString('fr-FR',{maximumFractionDigits:4})+(['price','hour','day'].includes(kind)?' g':'')):'—')).join('\n');(id==='zoomChart'?$('chartModal'):document.body).append(hoverTip);hoverTip.style.display='block';hoverTip.style.left=Math.max(0,Math.min(e.clientX+14,innerWidth-hoverTip.offsetWidth-8))+'px';hoverTip.style.top=Math.max(0,Math.min(e.clientY+14,innerHeight-hoverTip.offsetHeight-8))+'px'}};
-$('chartModal').addEventListener('close',()=>hoverTip.style.display='none');
+function sourceBounds(id, length) {
+  const selected = detailSelections.get(id);
+  if (selected) return selected;
+  const start = timelineCharts.includes(id) ? historyWindowStart(priceTimes, detailPeriods[id]) : 0;
+  return [Math.min(start, length), length];
+}
+
+function openChart(id) {
+  const data = chartData[id];
+  if (!data || !$(id)) return;
+  activeChart = id;
+  const [start, end] = sourceBounds(id, data.labels.length);
+  chartStart = start;
+  chartCount = end - start;
+  const title = $(id).parentElement.querySelector('h3,h4')?.textContent || id;
+  $('chartTitle').textContent = title + ' — ' + $('itemtitle').textContent;
+  const cycles = cycleCharts.includes(id);
+  const period = detailSelections.has(id) ? null : cycles ? Number($('cycleLookback').value) * 24 : detailPeriods[id];
+  const ranges = $('chartRanges');
+  setRangeControls(ranges, period, setModalPeriod);
+  const extra = document.createElement('select');
+  extra.id = 'chartExtraPeriod';
+  extra.setAttribute('aria-label', 'Autres périodes du graphique');
+  extra.add(new Option('Autres durées', ''));
+  for (const [hours, label] of cycles ? [[336,'14 j'],[504,'21 j']]
+    : [[6,'6 h'],[12,'12 h'],[48,'48 h'],[72,'72 h'],[336,'14 j']]) {
+    extra.add(new Option(label, hours));
+  }
+  if ([...extra.options].some(option => option.value === String(period))) extra.value = period;
+  extra.onchange = () => { if (extra.value) setModalPeriod(Number(extra.value)); };
+  ranges.append(extra);
+  $('chartModeModal').replaceChildren(controls(id));
+  if (!$('chartModal').open) $('chartModal').showModal();
+  drawZoom();
+}
+
+function setModalPeriod(hours) {
+  markChartPeriod($('chartRanges'), hours);
+  const extra = $('chartExtraPeriod');
+  if (extra) extra.value = [...extra.options].some(option => option.value === String(hours)) ? hours : '';
+  if (cycleCharts.includes(activeChart)) {
+    $('cycleLookback').value = hours / 24;
+    detailSelections.delete('hour');
+    detailSelections.delete('day');
+    renderCycles();
+    return;
+  }
+  const length = chartData[activeChart].labels.length;
+  chartStart = Math.min(historyWindowStart(priceTimes, hours), length);
+  chartCount = length - chartStart;
+  drawZoom();
+}
+
+function markModalCustom() {
+  markChartPeriod($('chartRanges'), null);
+  if ($('chartExtraPeriod')) $('chartExtraPeriod').value = '';
+}
+
+function drawZoom() {
+  const data = chartData[activeChart];
+  if (!data) return;
+  const length = data.labels.length;
+  chartCount = Math.min(chartCount, length);
+  chartStart = Math.max(0, Math.min(chartStart, length - chartCount));
+  const end = chartStart + chartCount;
+  graph('zoomChart', data.series.map(series => series.slice(chartStart, end)), data.labels.slice(chartStart, end));
+  $('chartWindow').textContent = `${data.labels[chartStart] || '—'} → ${data.labels[end - 1] || '—'} (${chartCount} points)`;
+  $('chartSlider').disabled = length === chartCount;
+  $('chartSlider').value = length === chartCount ? 100 : 100 * chartStart / (length - chartCount);
+}
+
+function shiftChart(direction) {
+  markModalCustom();
+  chartStart += direction * Math.max(1, Math.floor(chartCount / 2));
+  drawZoom();
+}
+
+function zoomChartBy(factor) {
+  const length = chartData[activeChart].labels.length;
+  const center = chartStart + chartCount / 2;
+  markModalCustom();
+  chartCount = Math.min(length, Math.max(2, Math.round(chartCount * factor)));
+  chartStart = Math.round(center - chartCount / 2);
+  drawZoom();
+}
+
+$('chartSlider').oninput = () => {
+  const length = chartData[activeChart].labels.length;
+  chartStart = Math.round(Number($('chartSlider').value) * (length - chartCount) / 100);
+  markModalCustom();
+  drawZoom();
+};
+$('zoomChart').addEventListener('wheel', event => {
+  event.preventDefault();
+  zoomChartBy(event.deltaY < 0 ? .7 : 1.4);
+}, { passive: false });
+$('chartModal').addEventListener('close', () => { hoverTip.style.display = 'none'; });
+let modalChartWidth = 0;
+new ResizeObserver(() => {
+  const width = $('zoomChart').clientWidth;
+  if (!$('chartModal').open || !width || width === modalChartWidth) return;
+  modalChartWidth = width;
+  drawZoom();
+}).observe($('chartModal'));
+$('cycleLookback').addEventListener('change', () => {
+  detailSelections.delete('hour');
+  detailSelections.delete('day');
+  renderCycles();
+});
+
+function exportChart() {
+  const data = chartData[activeChart];
+  const records = data.labels.slice(chartStart, chartStart + chartCount).map((label, index) =>
+    [label, ...data.series.map(series => series[chartStart + index] ?? '')].join(','));
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([['date,serie1,serie2', ...records].join('\n')]));
+  link.download = activeChart + '.csv';
+  link.click();
+  URL.revokeObjectURL(link.href);
+}
+
+// Pointer fractions are relative to the data area, independent of DPR and axes.
+function bindChartSelection(surface, bounds, { paint, select, hover, click }) {
+  let drag = null;
+  function fraction(event) {
+    const rect = surface.getBoundingClientRect();
+    return Math.max(0, Math.min(1, (event.clientX - rect.left - bounds.left) / (bounds.right - bounds.left)));
+  }
+  function clear() {
+    drag = null;
+    paint();
+  }
+  surface.classList.add('chart-selectable');
+  surface.onpointerdown = event => {
+    chartDragged.delete(surface);
+    if (!event.isPrimary || event.button !== 0 || !select) return;
+    const rect = surface.getBoundingClientRect();
+    const x = event.clientX - rect.left, y = event.clientY - rect.top;
+    if (x < bounds.left || x > bounds.right || y < bounds.top || y > bounds.bottom) return;
+    const start = fraction(event);
+    drag = { id: event.pointerId, x: event.clientX, start };
+    hoverTip.style.display = 'none';
+    surface.setPointerCapture(event.pointerId);
+  };
+  surface.onpointermove = event => {
+    if (drag?.id === event.pointerId) {
+      paint(drag.start, fraction(event));
+    } else {
+      hover?.(event);
+    }
+  };
+  surface.onpointerup = event => {
+    if (drag?.id !== event.pointerId) return;
+    const { start, x } = drag;
+    const end = fraction(event);
+    clear();
+    if (Math.abs(event.clientX - x) >= 6 && start !== end) {
+      chartDragged.add(surface);
+      select(Math.min(start, end), Math.max(start, end));
+    }
+  };
+  surface.onpointercancel = surface.onlostpointercapture = () => { if (drag) clear(); };
+  surface.onpointerleave = () => {
+    hoverTip.style.display = 'none';
+    if (!drag) paint();
+  };
+  surface.onclick = () => { if (!chartDragged.has(surface)) click?.(); };
+}
+
+function showChartTooltip(parent, event, html) {
+  hoverTip.innerHTML = html;
+  parent.append(hoverTip);
+  hoverTip.style.display = 'block';
+  hoverTip.style.left = Math.max(0, Math.min(event.clientX + 14, innerWidth - hoverTip.offsetWidth - 8)) + 'px';
+  hoverTip.style.top = Math.max(0, Math.min(event.clientY + 14, innerHeight - hoverTip.offsetHeight - 8)) + 'px';
+}
+
 function trendProjection(t,p,now=Date.now()){let a=t.map((d,i)=>[+d,p[i]]).filter(x=>Number.isFinite(x[0])&&Number.isFinite(x[1])&&x[1]>0).sort((a,b)=>a[0]-b[0]);if(a.length<12)return [];let end=a.at(-1)[0],recent=a.filter(x=>x[0]>=end-48*3600000);if(recent.length<12||end-recent[0][0]<12*3600000||now-end>6*3600000)return [];let base=recent.at(-1)[1],x=recent.map(v=>(v[0]-end)/3600000),y=recent.map(v=>Math.log(v[1])),avg=v=>v.reduce((a,b)=>a+b,0)/v.length,mx=avg(x),my=avg(y),den=x.reduce((s,v)=>s+(v-mx)**2,0);if(!den)return [];let slope=x.reduce((s,v,i)=>s+(v-mx)*(y[i]-my),0)/den,noise=Math.sqrt(avg(y.map((v,i)=>(v-my-slope*(x[i]-mx))**2)));return [2,4,8,16,24].map(h=>({h,price:base*Math.exp(slope*h),lo:base*Math.exp(slope*h-2*noise*Math.sqrt(1+h/24)),hi:base*Math.exp(slope*h+2*noise*Math.sqrt(1+h/24)),change:100*Math.expm1(slope*h)})).filter(v=>Number.isFinite(v.hi))}
 
 function projections(t,p,stock=[],sold=[],now=Date.now()){
@@ -900,6 +1089,7 @@ async function addWish(id) {
     await saveWishes();
   }
   if (market !== $('market').value) return;
+  if (wishMarket !== market || wishSelectedId !== id) wishSelection = null;
   wishMarket = market;
   wishSelectedId = id;
   show('wishlist');
@@ -913,6 +1103,9 @@ let wishSelectedId;
 let wishQuote;
 let wishHistory;
 let wishPlotObserver;
+let wishPeriod = 168;
+let wishCyclePeriod = 0;
+let wishSelection = null;
 const wishPercent = new Intl.NumberFormat('fr-FR', { style: 'percent', signDisplay: 'exceptZero', maximumFractionDigits: 1 });
 const wishDate = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short' });
 
@@ -1007,9 +1200,29 @@ function renderWishAnalysis() {
   if (!wishHistory) return;
 
   const mode = $('wishView').value;
-  const { data, samples, week, latest } = wishHistory;
-  if (mode === 'cycles') {
-    renderWishCycles(container, samples);
+  const { data, samples, latest } = wishHistory;
+  const cycles = mode === 'cycles';
+  const hours = cycles ? wishCyclePeriod : wishPeriod;
+  const periodSamples = lastHistorySamples(samples, hours, latest?.timestamp);
+  if (['reference', 'history', 'daily', 'cycles'].includes(mode)) {
+    const periods = document.createElement('div');
+    periods.className = 'chart-window';
+    periods.setAttribute('role', 'group');
+    periods.setAttribute('aria-label', 'Période de la wishlist');
+    periods.dataset.wishPeriods = '';
+    setRangeControls(periods, wishSelection ? null : hours, range => {
+      if (cycles) wishCyclePeriod = range;
+      else wishPeriod = range;
+      wishSelection = null;
+      renderWishAnalysis();
+      container.querySelector(`[data-wish-periods] [data-hours="${range}"]`)?.focus({ preventScroll:true });
+    });
+    container.append(periods);
+  }
+  if (cycles) {
+    const histogram = document.createElement('div');
+    container.append(histogram);
+    renderWishCycles(histogram, periodSamples);
     return;
   }
   if (mode === 'forecast' || mode === 'book') {
@@ -1035,17 +1248,20 @@ function renderWishAnalysis() {
       </li>`).join('')}</ul><button type="button" onclick="show('guide');lesson(6)">Comprendre les projections</button></details>`;
     return;
   }
-  if (!latest || !week.length) {
-    container.textContent = 'Aucun prix disponible sur les 7 derniers jours observés.';
+  if (!latest || !periodSamples.some(sample => sample.price !== null)) {
+    container.append(wishCaption('Aucun prix disponible sur cette période.'));
     return;
   }
 
   const daily = mode === 'daily';
-  const plotSamples = daily ? wishDailySeries(week, latest.timestamp) : week;
+  const plotSamples = daily ? wishDailySeries(periodSamples, latest.timestamp) : periodSamples;
+  const visible = withinSelection(plotSamples, wishSelection);
   const plot = document.createElement('div');
   plot.className = 'wish-history-plot';
   const heading = document.createElement('h4');
-  heading.textContent = daily ? 'Médianes quotidiennes · 7 jours' : 'Historique des prix · 7 jours';
+  const period = historyRanges.find(([hours]) => hours === wishPeriod)[1];
+  heading.textContent = (daily ? 'Médianes quotidiennes' : 'Historique des prix') +
+    ' · ' + (wishSelection ? 'zone sélectionnée' : wishPeriod === 168 ? '7 jours' : period);
   container.append(heading);
   const line = mode === 'reference' ? reference : null;
   if (line) {
@@ -1060,11 +1276,17 @@ function renderWishAnalysis() {
   } else if (mode === 'reference') {
     container.append(wishCaption('Médiane 7 j indisponible.'));
   }
-  const first = week.find(sample => sample.price !== null);
-  container.append(plot, wishCaption('Relevés du ' + wishDate.format(first.timestamp) + ' au ' + wishDate.format(latest.timestamp)));
-  const options = { height: 224, reference: line ? line.copper / 10000 : null, label: daily ? 'Médianes quotidiennes' : 'Prix minimum' };
+  const first = visible.find(sample => sample.price !== null);
+  const last = visible.findLast(sample => sample.price !== null);
+  if (!first) return;
+  container.append(plot, wishCaption('Relevés du ' + wishDate.format(first.timestamp) + ' au ' + wishDate.format(last.timestamp)));
+  const options = {
+    height: 224, reference: line ? line.copper / 10000 : null,
+    label: daily ? 'Médianes quotidiennes' : 'Prix minimum',
+    select: selection => { wishSelection = selection; renderWishAnalysis(); }
+  };
   const name = $('wishTitle').textContent;
-  const draw = () => drawPriceHistory(plot, name, plotSamples, options);
+  const draw = () => drawPriceHistory(plot, name, visible, options);
   draw();
   wishPlotObserver = new ResizeObserver(draw);
   wishPlotObserver.observe(plot);
@@ -1095,6 +1317,7 @@ async function renderWish(retry = false) {
       ? [{ id, index, name: itemDisplayName(id) }] : [];
   });
   const item = watch.find(item => item.id === wishSelectedId) || watch[0];
+  if (wishSelectedId !== item?.id) wishSelection = null;
   wishSelectedId = item?.id ?? null;
   const quotes = new Map(rows.map(quote => [Number(quote.id), quote]));
   wishQuote = quotes.get(wishSelectedId);
@@ -1126,8 +1349,7 @@ async function renderWish(retry = false) {
     if (run !== wishRun || market !== $('market').value) return;
     const samples = historyPriceSamples(data.series);
     const latest = samples.findLast(sample => sample.price !== null);
-    const week = latest ? samples.filter(sample => sample.timestamp >= latest.timestamp - 168 * 3600000 &&
-      sample.timestamp <= latest.timestamp) : [];
+    const week = lastHistorySamples(samples, 168, latest?.timestamp);
     wishHistory = { data, samples, latest, week };
     status.hidden = true;
     status.dataset.state = '';
@@ -1146,13 +1368,17 @@ async function renderWish(retry = false) {
   }
 }
 
-$('wishView').onchange = renderWishAnalysis;
+$('wishView').onchange = () => {
+  wishSelection = null;
+  renderWishAnalysis();
+};
 $('market').addEventListener('change', () => {
   if (!$('wishlist').hidden) void renderWish();
 });
 $('wishRows').onclick = event => {
   const button = event.target.closest('[data-wish-item]');
   if (!button || Number(button.dataset.wishItem) === wishSelectedId) return;
+  wishSelection = null;
   wishSelectedId = Number(button.dataset.wishItem);
   void renderWish();
 };
@@ -1164,8 +1390,205 @@ function modeFor(k){return chartModes[k]||{type:['sales','hour','day'].includes(
 function controls(k,modal=false){let wrap=document.createElement('div');wrap.className='toolbar';let sel=document.createElement('select'),period=document.createElement('select');sel.setAttribute('aria-label','Type de graphique');period.setAttribute('aria-label','Durée des bougies');for(let [v,n] of modes.filter(x=>k==='price'||!['candle','hollow','ohlc'].includes(x[0])))sel.add(new Option(n,v));for(let h of [1,2,4,8,12,24])period.add(new Option(h+'h',h));let m=modeFor(k);sel.value=m.type;period.value=m.hours;period.hidden=!['candle','hollow','ohlc'].includes(m.type);let update=()=>{chartModes[k]={type:sel.value,hours:+period.value};document.querySelectorAll('[data-chart-mode="'+k+'"]').forEach(el=>{el.children[0].value=sel.value;el.children[1].value=period.value;el.children[1].hidden=!['candle','hollow','ohlc'].includes(sel.value)});let d=chartData[k];if(d)graph(k,d.series,d.labels);if(activeChart===k&&$('chartModal').open)drawZoom()};sel.onchange=period.onchange=update;wrap.dataset.chartMode=k;wrap.append(sel,period);return wrap}
 function aggregateOHLC(times,values,hours){let buckets=new Map(),span=hours*3600000;times.forEach((t,i)=>{let v=values[i];if(!Number.isFinite(t)||!Number.isFinite(v))return;let b=Math.floor(t/span)*span;if(!buckets.has(b))buckets.set(b,[]);buckets.get(b).push([t,v])});return [...buckets].sort((a,b)=>a[0]-b[0]).map(([t,a])=>{a.sort((x,y)=>x[0]-y[0]);let v=a.map(x=>x[1]);return {t,o:v[0],h:Math.max(...v),l:Math.min(...v),c:v.at(-1),n:v.length}})}
 function chartLabel(t){return new Date(t).toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
-graph=function(id,series,labels){let k=id==='zoomChart'?activeChart:id,c=$(id),m=modeFor(k);if(id!=='zoomChart'){chartData[id]={series,labels};c.onclick=()=>openChart(id);if(!c.previousElementSibling?.dataset.chartMode)c.before(controls(k))}let start=id==='zoomChart'?chartStart:0;if(id==='price'&&detailPriceRange){start=historyWindowStart(priceTimes,detailPriceRange);series=series.map(values=>values.slice(start));labels=labels.slice(start)}let candles=['candle','hollow','ohlc'].includes(m.type)&&k==='price',times=priceTimes.slice(start,start+labels.length),bars=candles?aggregateOHLC(times,series[0],m.hours):[];let vals=candles?bars.flatMap(b=>[b.l,b.h]):series.flat().filter(Number.isFinite),n=candles?bars.length:labels.length,w=c.clientWidth||350,h=id==='zoomChart'?420:id==='price'?250:220,ratio=devicePixelRatio||1;c.width=w*ratio;c.height=h*ratio;let g=c.getContext('2d');g.scale(ratio,ratio);let lo=Math.min(...vals),hi=Math.max(...vals);if(m.type==='bar')lo=Math.min(0,lo);if(lo===hi){lo-=Math.max(.0001,Math.abs(lo)*.01);hi+=Math.max(.0001,Math.abs(hi)*.01)}let monetary=['price','hour','day'].includes(k),left=monetary?Math.min(112,w*.36):65,right=w-12,top=15,bottom=h-35,step=(right-left)/Math.max(1,n),X=i=>left+(i+.5)*step,Y=v=>bottom-(v-lo)/(hi-lo)*(bottom-top),colors=[themeColor('--accent'),themeColor('--secondary')];function paint(){g.clearRect(0,0,w,h);g.font='11px system-ui';if(!vals.length){g.fillStyle=themeColor('--muted');g.fillText('Données indisponibles',20,30);return}for(let j=0;j<5;j++){let v=lo+(hi-lo)*j/4,y=Y(v);g.strokeStyle=themeColor('--line');g.beginPath();g.moveTo(left,y);g.lineTo(right,y);g.stroke();g.fillStyle=themeColor('--muted');if(monetary)canvasMoney(g,v,2,y,left-6);else g.fillText(v.toLocaleString('fr-FR',{maximumFractionDigits:2}),2,y)}if(candles){bars.forEach((b,i)=>{let x=X(i),bw=Math.max(1,Math.min(18,step*.65)),up=b.c>=b.o;g.strokeStyle=g.fillStyle=up?themeColor('--accent'):themeColor('--bad');g.lineWidth=1;g.beginPath();g.moveTo(x,Y(b.h));g.lineTo(x,Y(b.l));g.stroke();if(m.type==='ohlc'){g.beginPath();g.moveTo(x-bw/2,Y(b.o));g.lineTo(x,Y(b.o));g.moveTo(x,Y(b.c));g.lineTo(x+bw/2,Y(b.c));g.stroke()}else{let y=Math.min(Y(b.o),Y(b.c)),bh=Math.max(1,Math.abs(Y(b.o)-Y(b.c)));if(m.type==='hollow'&&up){g.fillStyle=themeColor('--panel');g.fillRect(x-bw/2,y,bw,bh);g.strokeRect(x-bw/2,y,bw,bh)}else g.fillRect(x-bw/2,y,bw,bh)}})}else series.forEach((s,j)=>{g.strokeStyle=g.fillStyle=colors[j%2];g.lineWidth=1.6;if(m.type==='bar'){s.forEach((v,i)=>{if(Number.isFinite(v)){let bw=Math.max(1,step*.8/series.length);g.fillRect(X(i)-step*.4+j*bw,Y(v),bw,Math.max(1,bottom-Y(v)))}});return}let run=[];function flush(){if(!run.length)return;g.beginPath();g.moveTo(X(run[0][0]),Y(run[0][1]));for(let a=1;a<run.length;a++){let [i,v]=run[a];if(m.type==='step')g.lineTo(X(i),Y(run[a-1][1]));g.lineTo(X(i),Y(v))}g.stroke();if(m.type==='area'){g.lineTo(X(run.at(-1)[0]),bottom);g.lineTo(X(run[0][0]),bottom);g.closePath();g.globalAlpha=.16;g.fill();g.globalAlpha=1}run=[]}s.forEach((v,i)=>{if(Number.isFinite(v))run.push([i,v]);else flush()});flush()});g.fillStyle=themeColor('--muted');const tickInterval=k==='day'||n<=7?1:Math.ceil(n/5);for(let i=0;i<n;i+=tickInterval){const label=candles?chartLabel(bars[i].t):labels[i],maxWidth=Math.min(75,step*tickInterval-3),width=Math.min(g.measureText(label).width,maxWidth);g.fillText(label,X(i)-width/2,h-12,maxWidth)}}paint();c.onmousemove=null;c.onpointerleave=()=>{hoverTip.style.display='none';paint()};c.onpointermove=e=>{if(!n||!vals.length)return;let i=Math.max(0,Math.min(n-1,Math.floor((e.offsetX-left)/step))),x=X(i);paint();g.strokeStyle=themeColor('--muted');g.setLineDash([4,4]);g.beginPath();g.moveTo(x,top);g.lineTo(x,bottom);g.stroke();g.setLineDash([]);let fmt=v=>monetary?goldHTML(v):Number.isFinite(v)?v.toLocaleString('fr-FR',{maximumFractionDigits:4}):'—';if(candles){let b=bars[i];hoverTip.innerHTML=esc(chartLabel(b.t))+' · '+m.hours+'h (UTC aligné)\nO : '+fmt(b.o)+'\nH : '+fmt(b.h)+'\nL : '+fmt(b.l)+'\nC : '+fmt(b.c)+'\n'+b.n+' relevé(s) observé(s)'}else{hoverTip.innerHTML=esc(labels[i])+'\n'+series.map((s,j)=>(k==='sales'?(j?'Corroborées : ':'Estimées : '):'')+fmt(s[i])).join('\n');series.forEach((s,j)=>{if(Number.isFinite(s[i])){g.fillStyle=colors[j%2];g.beginPath();g.arc(x,Y(s[i]),3,0,Math.PI*2);g.fill()}})}(id==='zoomChart'?$('chartModal'):document.body).append(hoverTip);hoverTip.style.display='block';hoverTip.style.left=Math.max(0,Math.min(e.clientX+14,innerWidth-hoverTip.offsetWidth-8))+'px';hoverTip.style.top=Math.max(0,Math.min(e.clientY+14,innerHeight-hoverTip.offsetHeight-8))+'px'}};
-const openChartOld=openChart;openChart=function(id){openChartOld(id);$('chartModeModal').replaceChildren(controls(id,true))};
+function graph(id, series, labels) {
+  const modal = id === 'zoomChart';
+  const kind = modal ? activeChart : id;
+  const canvas = $(id);
+  const mode = modeFor(kind);
+  let start = chartStart;
+  if (!modal) {
+    chartData[id] = { series, labels };
+    if (!canvas.previousElementSibling?.dataset.chartMode) canvas.before(controls(kind));
+    const [from, to] = sourceBounds(id, labels.length);
+    start = from;
+    series = series.map(values => values.slice(from, to));
+    labels = labels.slice(from, to);
+  }
+  const candles = kind === 'price' && ['candle','hollow','ohlc'].includes(mode.type);
+  const times = priceTimes.slice(start, start + labels.length);
+  const bars = candles ? aggregateOHLC(times, series[0], mode.hours) : [];
+  const values = candles ? bars.flatMap(bar => [bar.l, bar.h]) : series.flat().filter(Number.isFinite);
+  const count = candles ? bars.length : labels.length;
+  const width = canvas.clientWidth || 350, height = modal ? 420 : kind === 'price' ? 250 : 220;
+  const ratio = devicePixelRatio || 1;
+  canvas.width = width * ratio;
+  canvas.height = height * ratio;
+  const context = canvas.getContext('2d');
+  context.scale(ratio, ratio);
+  const money = ['price','hour','day'].includes(kind);
+  const left = money ? Math.min(112, width * .36) : 65, right = width - 12, top = 15, bottom = height - 35;
+  let low = Math.min(...values), high = Math.max(...values);
+  if (mode.type === 'bar') low = Math.min(0, low);
+  if (low === high) {
+    const padding = Math.max(.0001, Math.abs(low) * .01);
+    low -= padding;
+    high += padding;
+  }
+  const step = (right - left) / Math.max(1, count);
+  const x = index => left + (index + .5) * step;
+  const y = value => bottom - (value - low) / (high - low) * (bottom - top);
+  const colors = [themeColor('--accent'), themeColor('--secondary')];
+  const themeLine = themeColor('--line'), muted = themeColor('--muted');
+  function line(a, b, c, d) {
+    context.beginPath();
+    context.moveTo(a, b);
+    context.lineTo(c, d);
+    context.stroke();
+  }
+
+  function paintBars() {
+    bars.forEach((bar, i) => {
+      const center = x(i), width = Math.max(1, Math.min(18, step * .65));
+      const up = bar.c >= bar.o;
+      context.strokeStyle = context.fillStyle = up ? colors[0] : themeColor('--bad');
+      line(center, y(bar.h), center, y(bar.l));
+      if (mode.type === 'ohlc') {
+        line(center - width / 2, y(bar.o), center, y(bar.o));
+        line(center, y(bar.c), center + width / 2, y(bar.c));
+      } else {
+        const top = Math.min(y(bar.o), y(bar.c)), height = Math.max(1, Math.abs(y(bar.o) - y(bar.c)));
+        if (mode.type === 'hollow' && up) {
+          context.fillStyle = themeColor('--panel');
+          context.fillRect(center - width / 2, top, width, height);
+          context.strokeRect(center - width / 2, top, width, height);
+        } else {
+          context.fillRect(center - width / 2, top, width, height);
+        }
+      }
+    });
+  }
+
+  function paintSeries(values, index) {
+    context.strokeStyle = context.fillStyle = colors[index % colors.length];
+    context.lineWidth = 1.6;
+    if (mode.type === 'bar') {
+      const width = Math.max(1, step * .8 / series.length);
+      values.forEach((value, i) => {
+        if (Number.isFinite(value)) context.fillRect(x(i) - step * .4 + index * width, y(value), width, Math.max(1, bottom - y(value)));
+      });
+      return;
+    }
+    let points = [];
+    function flush() {
+      if (!points.length) return;
+      context.beginPath();
+      context.moveTo(x(points[0][0]), y(points[0][1]));
+      for (let i = 1; i < points.length; i++) {
+        const [index, value] = points[i];
+        if (mode.type === 'step') context.lineTo(x(index), y(points[i - 1][1]));
+        context.lineTo(x(index), y(value));
+      }
+      context.stroke();
+      if (mode.type === 'area') {
+        context.lineTo(x(points.at(-1)[0]), bottom);
+        context.lineTo(x(points[0][0]), bottom);
+        context.closePath();
+        context.globalAlpha = .16;
+        context.fill();
+        context.globalAlpha = 1;
+      }
+      points = [];
+    }
+    values.forEach((value, i) => {
+      if (Number.isFinite(value)) points.push([i, value]);
+      else flush();
+    });
+    flush();
+  }
+
+  function paint(from, to) {
+    context.clearRect(0, 0, width, height);
+    context.font = '11px system-ui';
+    context.lineWidth = 1;
+    context.fillStyle = muted;
+    if (!values.length) {
+      context.fillText('Données indisponibles', 20, 30);
+      return;
+    }
+    for (let i = 0; i < 5; i++) {
+      const value = low + (high - low) * i / 4;
+      context.strokeStyle = themeLine;
+      line(left, y(value), right, y(value));
+      if (money) canvasMoney(context, value, 2, y(value), left - 6);
+      else context.fillText(num(value), 2, y(value), left - 6);
+    }
+    if (candles) paintBars();
+    else series.forEach(paintSeries);
+    context.fillStyle = muted;
+    const tickInterval = kind === 'day' || count <= 7 ? 1 : Math.ceil(count / 5);
+    for (let i = 0; i < count; i += tickInterval) {
+      const label = candles ? chartLabel(bars[i].t) : labels[i];
+      const max = Math.min(75, step * tickInterval - 3);
+      context.fillText(label, x(i) - Math.min(context.measureText(label).width, max) / 2, height - 12, max);
+    }
+    if (from !== undefined) {
+      const a = left + Math.min(from, to) * (right - left), b = left + Math.max(from, to) * (right - left);
+      context.fillStyle = context.strokeStyle = colors[0];
+      context.lineWidth = 1;
+      context.globalAlpha = .20;
+      context.fillRect(a, top, b - a, bottom - top);
+      context.globalAlpha = 1;
+      context.strokeRect(a, top, b - a, bottom - top);
+    }
+  }
+
+  function hover(event) {
+    if (!count || !values.length) return;
+    const index = Math.max(0, Math.min(count - 1, Math.floor((event.offsetX - left) / step)));
+    paint();
+    context.strokeStyle = muted;
+    context.setLineDash([4, 4]);
+    line(x(index), top, x(index), bottom);
+    context.setLineDash([]);
+    const fmt = value => money ? goldHTML(value) : num(value);
+    let content;
+    if (candles) {
+      const bar = bars[index];
+      content = esc(chartLabel(bar.t)) + ' · ' + mode.hours + 'h (UTC aligné)\n' +
+        [['O', bar.o], ['H', bar.h], ['L', bar.l], ['C', bar.c]].map(([label, value]) => label + ' : ' + fmt(value)).join('\n') +
+        '\n' + bar.n + ' relevé(s) observé(s)';
+    } else {
+      content = esc(labels[index]) + '\n' + series.map((values, i) =>
+        (kind === 'sales' ? (i ? 'Corroborées : ' : 'Estimées : ') : '') + fmt(values[index])).join('\n');
+      series.forEach((values, i) => {
+        if (!Number.isFinite(values[index])) return;
+        context.fillStyle = colors[i % colors.length];
+        context.beginPath();
+        context.arc(x(index), y(values[index]), 3, 0, Math.PI * 2);
+        context.fill();
+      });
+    }
+    showChartTooltip(modal ? $('chartModal') : document.body, event, content);
+  }
+
+  function select(from, to) {
+    let first = Math.floor(from * count), end = Math.ceil(to * count);
+    if (candles) {
+      const earliest = bars[first].t;
+      const latest = bars[end - 1].t + mode.hours * 3600000;
+      first = times.findIndex(time => time >= earliest);
+      end = times.findLastIndex(time => time >= earliest && time < latest) + 1;
+    }
+    if (first < 0 || end - first < 2) return;
+    if (modal) {
+      chartStart = start + first;
+      chartCount = end - first;
+      markModalCustom();
+      drawZoom();
+    } else {
+      detailSelections.set(id, [start + first, start + end]);
+      if (inlinePeriods[id]) markChartPeriod($(inlinePeriods[id]), null);
+      const data = chartData[id];
+      graph(id, data.series, data.labels);
+    }
+  }
+
+  paint();
+  bindChartSelection(canvas, { left, right, top, bottom }, {
+    paint, hover, select: count >= 2 && values.length ? select : null, click: modal ? null : () => openChart(id)
+  });
+}
+
 
 let tracks=[],page=0,filteredRows=[];
 function isTracked(id){return tracks.some(t=>t.market===$('market').value&&t.id===Number(id))}
@@ -1249,7 +1672,6 @@ function svgMoneyLabel(value, x, centerY, width, centered = false) {
 function thresholdChart(f,last,current){if(!f.length||!last)return '';let base=current/10000,valid=current!=null&&base>0,levels=valid&&enabled('thresholds')?[['Prix marché',base,'var(--muted)'],['Équilibre',base/.95,'#d7a83b'],['Objectif +'+target()+'%',base*(1+target()/100)/.95,'#219b68']]:[];if(target()===0)levels=levels.slice(0,2);let vals=[last.p,...f.flatMap(o=>enabled('band')?[o.lo,o.hi,o.price]:[o.price]),...levels.map(l=>l[1])],lo=Math.min(...vals),hi=Math.max(...vals),pad=(hi-lo||hi*.01)*.12;lo=Math.max(0,lo-pad);hi+=pad;let X=h=>96+h*12,Y=v=>175-150*(v-lo)/(hi-lo||1),pts=a=>a.map(([h,v])=>X(h)+','+Y(v)).join(' ');let band=enabled('band')?`<polygon points="${pts([[0,last.p],...f.map(o=>[o.h,o.hi]),...f.slice().reverse().map(o=>[o.h,o.lo])])}" fill="var(--accent)" opacity=".14"/>`:'';let grid=Array.from({length:5},(_,i)=>lo+(hi-lo)*i/4).map(v=>`<path d="M96 ${Y(v)} H384" stroke="var(--line)"/>${svgMoneyLabel(v,0,Y(v),92)}`).join('');let best=f.reduce((a,b)=>a.price>b.price?a:b),buy=best.price*.95/(1+target()/100);return `<svg class="wish-chart" viewBox="0 0 400 205" role="img" aria-label="Projection et seuils de rentabilité">${grid}${band}${levels.map(l=>`<path d="M96 ${Y(l[1])} H384" stroke="${l[2]}" stroke-dasharray="5 3"/>`).join('')}<polyline points="${pts([[0,last.p],...f.map(o=>[o.h,o.price])])}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 3"/>${f.map(o=>`<circle cx="${X(o.h)}" cy="${Y(o.price)}" r="4" fill="var(--accent)"><title>+${o.h}h : ${goldText(o.price,true)}</title></circle>`).join('')}${[0,...f.map(o=>o.h)].map(h=>`<text x="${X(h)}" y="195" font-size="10" text-anchor="middle" fill="currentColor">${h}h</text>`).join('')}</svg><div class="toolbar"><small style="color:var(--accent)">● Projection</small>${levels.map(l=>`<small style="color:${l[2]}">— ${l[0]} : ${goldHTML(l[1])}</small>`).join('')}</div>${levels.length?`<p>Prix d'achat maximum pour +${target()}% net : <b>${goldHTML(buy)}</b> (projection centrale +${best.h}h).</p>`:''}<small>Hors dépôts perdus, invendus et profondeur. Fourchette non calibrée.</small>`}
 lessons.push(['Seuils de rentabilité','Pour un achat à 10g, revendre à 10 / 0,95 = 10,5263g couvre la commission de 5 %. Pour viser 10 % net, il faut 11,5789g. Le prix cible ne garantit pas une vente.','forecast','À quel prix revendre un objet acheté 10g pour couvrir les frais ?',['10g','10,53g','10,40g'],1,'10,53 × 0,95 ≈ 10g. Les dépôts perdus ne sont pas inclus.']);
 fetch('/preferences').then(r=>r.json()).then(v=>{if(v&&!Array.isArray(v)&&typeof v==='object')Object.assign(prefs,v);if(!Array.isArray(prefs.hidden))prefs.hidden=[];if(!['dark','light','royal','ember','midnight'].includes(prefs.theme))prefs.theme='dark';$('learningMode').value=prefs.learningMode==='expert'?'expert':'simple';document.body.classList.toggle('expert',prefs.learningMode==='expert');columnControls();applyUI();featureUI()}).catch(()=>applyUI()).finally(()=>Promise.all([loadWishes(),loadTracks()]).then(init));
-const priorGraph11=graph;graph=function(id,s,l){priorGraph11(id,s,l);if(id!=='price'&&!(id==='zoomChart'&&activeChart==='price'))return;};
 function chartExtras(){let d=chartData.price;if(!d)return;let a=d.series[0],n=Number($('maPeriod').value),m=a.map((v,i)=>{let b=a.slice(Math.max(0,i-n+1),i+1);return b.length===n&&b.every(Number.isFinite)?b.reduce((x,y)=>x+y,0)/n:null});$('maResult').innerHTML= `<p>Dernier prix : ${goldHTML(a.filter(Number.isFinite).at(-1))} · Moyenne ${n} relevés : ${goldHTML(m.filter(Number.isFinite).at(-1))}</p>`;}
 
 function sectorRender(){let groups=new Map();for(let x of rows){let k=String(x.cls??'Non renseigné');if(!groups.has(k))groups.set(k,[]);groups.get(k).push(x)}$('sectorOut').innerHTML='<table><thead><tr><th>Catégorie (code broker)</th><th>Items</th><th>Variation médiane 24h</th><th>Ventes estimées</th><th>Couverture</th></tr></thead><tbody>'+[...groups].map(([k,a])=>{let v=a.filter(x=>x.ask>0&&x.open24>0).map(x=>100*(x.ask/x.open24-1)),s=a.filter(x=>Number.isFinite(x.vol24));return `<tr><td>${esc(k)}</td><td>${a.length}</td><td>${v.length?median(v).toFixed(2)+'%':'—'}</td><td>${s.length?s.reduce((t,x)=>t+x.vol24,0):'—'}</td><td>${v.length}/${a.length}</td></tr>`}).join('')+'</tbody></table>'}
@@ -1641,9 +2063,9 @@ function renderDashboard() {
   setHistoryPreview(dashboardPreview, quotes.get(dashPreviewId));
 }
 
-const historyRanges = [[24, '24 h'], [168, '7 j'], [0, 'Tout']];
+const historyRanges = [[24, '24 h'], [168, '7 j'], [720, '30 j'], [0, 'Tout']];
 
-let detailPriceRange = 168;
+
 let marketPreviewId = null;
 let dashPreviewId = null;
 let marketRowsOnPage = [];
@@ -1655,15 +2077,32 @@ function historyWindowStart(times, hours) {
   return Math.max(0, start);
 }
 
-function setRangeControls(group, hours, change) {
-  for (const [value, label] of historyRanges) {
+function lastHistorySamples(samples, hours, latest) {
+  if (!Number.isFinite(latest)) return [];
+  const cutoff = hours ? latest - hours * 3600000 : -Infinity;
+  return samples.filter(sample => sample.timestamp >= cutoff && sample.timestamp <= latest);
+}
+
+function withinSelection(samples, selection) {
+  return selection ? samples.filter(sample => sample.timestamp >= selection[0] && sample.timestamp <= selection[1]) : samples;
+}
+
+function markChartPeriod(group, hours) {
+  for (const button of group.querySelectorAll('button[data-hours]')) {
+    button.setAttribute('aria-pressed', Number(button.dataset.hours) === hours);
+  }
+}
+
+function setRangeControls(group, hours, change, ranges = historyRanges) {
+  group.replaceChildren();
+  for (const [value, label] of ranges) {
     const button = document.createElement('button');
     button.type = 'button';
     button.dataset.hours = value;
     button.textContent = label;
     button.setAttribute('aria-pressed', value === hours);
     button.onclick = () => {
-      for (const sibling of group.children) sibling.setAttribute('aria-pressed', sibling === button);
+      markChartPeriod(group, value);
       change(value);
     };
     group.append(button);
@@ -1680,10 +2119,12 @@ function createHistoryPreview(root, placeholder) {
     quotes: root.querySelector('[data-preview-quotes]'),
     placeholder,
     range: 168,
+    selection: null,
     key: null
   };
   setRangeControls(view.periods, view.range, hours => {
     view.range = hours;
+    view.selection = null;
     drawHistoryPreview(view);
   });
   view.open.onclick = () => detail(view.item.id);
@@ -1710,6 +2151,10 @@ async function setHistoryPreview(view, item, retry = false) {
   }
   const request = {};
   view.request = request;
+  if (view.key !== key) {
+    view.selection = null;
+    markChartPeriod(view.periods, view.range);
+  }
   view.key = key;
   view.samples = null;
   view.plot.replaceChildren();
@@ -1748,17 +2193,24 @@ function historyPriceSamples(series) {
 function drawHistoryPreview(view) {
   if (!view.samples) return;
   const start = historyWindowStart(view.samples.map(sample => sample.timestamp), view.range);
-  const samples = view.samples.slice(start);
+  const samples = withinSelection(view.samples.slice(start), view.selection);
   view.status.hidden = samples.some(sample => sample.price !== null);
   if (!view.status.hidden) {
     view.status.textContent = 'Aucun prix disponible sur cette période.';
     view.plot.replaceChildren();
     return;
   }
-  drawPriceHistory(view.plot, view.item.name, samples, { height: view.quotes ? 126 : 145 });
+  drawPriceHistory(view.plot, view.item.name, samples, {
+    height: view.quotes ? 126 : 145,
+    select: selection => {
+      view.selection = selection;
+      markChartPeriod(view.periods, null);
+      drawHistoryPreview(view);
+    }
+  });
 }
 
-function drawPriceHistory(plot, name, samples, { height, reference = null, label = 'Prix minimum' }) {
+function drawPriceHistory(plot, name, samples, { height, reference = null, label = 'Prix minimum', select }) {
   const width = plot.clientWidth;
   if (width < 135) return;
   const values = samples.map(sample => sample.price).filter(Number.isFinite);
@@ -1817,6 +2269,19 @@ function drawPriceHistory(plot, name, samples, { height, reference = null, label
     mark('text', { x: (left + right) / 2, y: height - 5, 'text-anchor': 'middle' }, formatTime((first + last) / 2));
   }
   if (first < last) mark('text', { x: right, y: height - 5, 'text-anchor': 'end' }, formatTime(last));
+  if (select && first < last && values.length >= 2) {
+    const selection = mark('rect', { class: 'chart-selection', x: left, y: top, width: 0, height: bottom - top });
+    bindChartSelection(chart, { left, right, top, bottom }, {
+      paint: (from, to) => {
+        selection.setAttribute('x', left + Math.min(from ?? 0, to ?? 0) * (right - left));
+        selection.setAttribute('width', Math.abs((from ?? 0) - (to ?? 0)) * (right - left));
+      },
+      select: (from, to) => {
+        const interval = [first + (last - first) * from, first + (last - first) * to];
+        if (withinSelection(samples, interval).filter(sample => sample.price !== null).length >= 2) select(interval);
+      }
+    });
+  }
   plot.replaceChildren(chart);
 }
 
@@ -1880,11 +2345,14 @@ function renderDetailWatch() {
 
 const dashboardPreview = createHistoryPreview($('dashPreview'), 'Historique du prix minimum');
 const marketPreview = createHistoryPreview($('marketPreview'), 'Aperçu de l’objet');
-setRangeControls($('detailPricePeriods'), detailPriceRange, range => {
-  detailPriceRange = range;
-  const data = chartData.price;
-  if (data) graph('price', data.series, data.labels);
-});
+for (const id of timelineCharts) {
+  setRangeControls($(inlinePeriods[id]), detailPeriods[id], range => {
+    detailPeriods[id] = range;
+    detailSelections.delete(id);
+    const data = chartData[id];
+    if (data) graph(id, data.series, data.labels);
+  });
+}
 $('detailTrack').onclick = () => toggleTrack(selected);
 $('openPriceChart').onclick = () => openChart('price');
 let detailChartWidth = 0;
