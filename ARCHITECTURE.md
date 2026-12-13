@@ -4,7 +4,7 @@
 
 `main.go` embeds `index.html`, creates a per-user configuration directory, and binds an HTTP server to `127.0.0.1:0`. The server exposes the page, a provider proxy, and four local JSON routes. It applies exact Host and HTTP Origin rules, browser fetch metadata checks, and server timeouts. Its proxy uses a Go HTTP client and the standard library.
 
-`desktop_windows.go` launches Microsoft Edge in app mode with a temporary profile, waits for the Edge process, and returns control to the server for shutdown. `desktop_other.go` supplies non-Windows stubs, and the non-Windows code path serves the page from a foreground process. Windows x64 is the supported build target.
+`desktop_windows.go` launches Microsoft Edge in app mode with a temporary profile. The embedded page opens a loopback event stream so the server can track the window across browser process handoffs and page reloads. The server stops shortly after the final window disconnects. `desktop_other.go` supplies non-Windows stubs, and the non-Windows code path serves the page from a foreground process. Windows x64 is the supported build target.
 
 ## Data flows
 

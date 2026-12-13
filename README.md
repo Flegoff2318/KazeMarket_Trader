@@ -10,7 +10,7 @@ The wizard installs for the Windows account that runs it. To remove the app, ope
 
 ## Run a source build
 
-Run `KazeMarketTrader.exe` after building it from the repository root. This edition opens an isolated Microsoft Edge app-mode window and runs a Go service on a random loopback port. Closing the Edge process ends the service. Market data requires internet access. End users need Microsoft Edge for this baseline.
+Run `KazeMarketTrader.exe` after building it from the repository root. This edition opens an isolated Microsoft Edge app-mode window and runs a Go service on a random loopback port. The service stops shortly after the app window closes. Market data requires internet access. End users need Microsoft Edge for this baseline.
 
 `Backup-KazeMarket.ps1` copies the four JSON files and available backups to a timestamped folder. Keep the backup private if it contains portfolio activity or notes. The original PowerShell installation helper remains available for source checkouts.
 

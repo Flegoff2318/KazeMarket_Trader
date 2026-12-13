@@ -34,6 +34,14 @@ func main() {
 		log.Fatal(err)
 	}
 	mux := http.NewServeMux()
+	session := newDesktopSession()
+	mux.HandleFunc("/desktop-session", func(w http.ResponseWriter, r *http.Request) {
+		if runtime.GOOS != "windows" {
+			w.WriteHeader(http.StatusNoContent)
+			return
+		}
+		session.serve(w, r)
+	})
 
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
@@ -142,13 +150,13 @@ func main() {
 			log.Print(err)
 		}
 	}()
-	if err := desktop(u); err != nil {
-		reportError(err.Error())
-	}
+	launchErr := desktop(u, session)
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 	srv.Shutdown(ctx)
-
+	if launchErr != nil {
+		reportError(launchErr.Error())
+	}
 }
 
 func localGuard(host string, next http.Handler) http.Handler {
