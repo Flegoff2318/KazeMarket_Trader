@@ -21,6 +21,10 @@ import (
 
 //go:embed index.html
 var page []byte
+
+//go:embed assets/kazemarket.ico
+var appIcon []byte
+
 var mu sync.Mutex
 var client = &http.Client{Timeout: 45 * time.Second}
 
@@ -46,6 +50,10 @@ func main() {
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		w.Write(page)
+	})
+	mux.HandleFunc("GET /favicon.ico", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "image/vnd.microsoft.icon")
+		w.Write(appIcon)
 	})
 	mux.HandleFunc("/api/", func(w http.ResponseWriter, r *http.Request) {
 		p := strings.TrimPrefix(r.URL.Path, "/api/")

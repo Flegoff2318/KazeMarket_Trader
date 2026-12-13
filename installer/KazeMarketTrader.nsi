@@ -8,6 +8,8 @@ SetCompressor /SOLID lzma
 
 !define PRODUCT "KazeMarket Trader"
 !define APP_NAME "KazeMarketTrader.exe"
+!define APP_ICON "KazeMarketTrader.ico"
+!define APP_ICON_SOURCE "${__FILEDIR__}\..\assets\kazemarket.ico"
 !define UNINSTALLER_NAME "Uninstall.exe"
 !define PROJECT_URL "https://github.com/Flegoff2318/KazeMarket_Trader"
 
@@ -32,6 +34,8 @@ VIAddVersionKey "ProductVersion" "${APP_VERSION}"
 VIAddVersionKey "LegalCopyright" "Copyright (c) 2026 Flegoff2318"
 
 !define MUI_ABORTWARNING
+!define MUI_ICON "${APP_ICON_SOURCE}"
+!define MUI_UNICON "${APP_ICON_SOURCE}"
 !define MUI_FINISHPAGE_RUN "$INSTDIR\${APP_NAME}"
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_INSTFILES
@@ -102,15 +106,16 @@ Section
   ${EndIf}
 
   ClearErrors
+  File /oname=${APP_ICON} "${APP_ICON_SOURCE}"
   File "${__FILEDIR__}\..\LICENSE"
   File "${__FILEDIR__}\..\THIRD_PARTY_NOTICES.md"
   WriteUninstaller "$INSTDIR\${UNINSTALLER_NAME}"
-  CreateShortcut "${SHORTCUT}" "$INSTDIR\${APP_NAME}"
+  CreateShortcut "${SHORTCUT}" "$INSTDIR\${APP_NAME}" "" "$INSTDIR\${APP_ICON}" 0
   IfErrors failed
 
   WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayName" "${PRODUCT}"
   WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayVersion" "${APP_VERSION}"
-  WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayIcon" "$INSTDIR\${APP_NAME}"
+  WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayIcon" "$INSTDIR\${APP_ICON}"
   WriteRegStr HKCU "${UNINSTALL_KEY}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "${UNINSTALL_KEY}" "URLInfoAbout" "${PROJECT_URL}"
   WriteRegStr HKCU "${UNINSTALL_KEY}" "UninstallString" '"$INSTDIR\${UNINSTALLER_NAME}"'
@@ -136,6 +141,7 @@ Section "Uninstall"
   Delete "$INSTDIR\${APP_NAME}"
   IfErrors failed
   Delete "${SHORTCUT}"
+  Delete "$INSTDIR\${APP_ICON}"
   Delete "$INSTDIR\LICENSE"
   Delete "$INSTDIR\THIRD_PARTY_NOTICES.md"
   Delete "$INSTDIR\${UNINSTALLER_NAME}"
